@@ -3,7 +3,7 @@ import "./ExperienceCard.scss";
 const ExperienceCard = ({ exp }) => {
   return (
     <div>
-      <h3>
+      <h3 className="mb-2 text-lg font-semibold leading-snug sm:text-xl">
         {exp.role} <span className="text-(--secondary)">@ {exp.company}</span>
       </h3>
       <div className="timeline-dot">
@@ -52,7 +52,7 @@ const ExperienceCard = ({ exp }) => {
       </div>
       <div className="timeline-content">
         <div className="timeline-text">
-          <div className="text-(--secondary)">{exp?.location}</div>
+          <div className="mb-1 font-medium text-(--secondary)">{exp?.location}</div>
           <p>{exp.description}</p>
           <div
             className="
@@ -67,7 +67,7 @@ const ExperienceCard = ({ exp }) => {
               px-4 sm:px-5
               py-1 sm:py-0.8
               rounded-full
-              bg-white/80 dark:bg-white/10 backdrop-blur
+              bg-(--card)
               shadow border
               text-xs sm:text-sm
               font-medium text-(--secondary) dark:text-(--accent)

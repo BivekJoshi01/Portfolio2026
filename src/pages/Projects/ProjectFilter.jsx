@@ -15,7 +15,7 @@ const CATEGORIES = ["All", ...new Set(ProjectList.map((p) => p.category))];
 const ProjectFilter = ({ active, onChange }) => {
   const { t } = useTranslation();
   return (
-    <div className="flex flex-wrap gap-2" role="tablist" aria-label="Project categories">
+    <div className="flex min-w-0 gap-1 overflow-x-auto scrollbar-hide sm:flex-wrap sm:gap-2" role="tablist" aria-label="Project categories">
       {CATEGORIES.map((cat) => (
         <button
           key={cat}
@@ -23,7 +23,7 @@ const ProjectFilter = ({ active, onChange }) => {
           onClick={() => onChange(cat)}
           role="tab"
           aria-selected={active === cat}
-          className="relative rounded-full px-3 py-1 text-xs sm:text-sm font-semibold transition-colors"
+          className="relative shrink-0 rounded-full px-3 py-2 text-sm sm:py-1 font-semibold transition-colors"
           style={{ color: active === cat ? "#fff" : "var(--nav-text, currentColor)" }}
         >
           {active === cat && (

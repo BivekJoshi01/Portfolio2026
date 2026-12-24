@@ -6,6 +6,8 @@ import { useTranslation } from "react-i18next";
 
 const ScrollProgress = () => {
   const [progress, setProgress] = useState(0);
+  // Phones: the button would sit on the text, so only while heading back up
+  const [goingUp, setGoingUp] = useState(false);
   const [scroller, setScroller] = useState(null);
   const { t } = useTranslation();
 
@@ -26,6 +28,7 @@ const ScrollProgress = () => {
     };
 
     let target = findScroller();
+    let lastTop = target.scrollTop;
     setScroller(target);
 
     const compute = () => {
@@ -40,7 +43,13 @@ const ScrollProgress = () => {
     };
 
     compute();
-    const onScroll = () => compute();
+    const onScroll = () => {
+      compute();
+      // Snapping settles a few px either way
+      if (Math.abs(target.scrollTop - lastTop) < 24) return;
+      setGoingUp(target.scrollTop < lastTop);
+      lastTop = target.scrollTop;
+    };
     target.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", compute);
 
@@ -50,6 +59,8 @@ const ScrollProgress = () => {
       if (next !== target) {
         target.removeEventListener("scroll", onScroll);
         target = next;
+        lastTop = next.scrollTop;
+        setGoingUp(false);
         setScroller(next);
         target.addEventListener("scroll", onScroll, { passive: true });
         compute();
@@ -96,7 +107,7 @@ const ScrollProgress = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.8 }}
             transition={{ type: "spring", stiffness: 300, damping: 22 }}
-            className="fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full shadow-xl backdrop-blur-md hover:scale-110 active:scale-95 transition-transform"
+            className={`fixed bottom-6 right-6 z-50 ${goingUp ? "flex" : "hidden lg:flex"} h-11 w-11 items-center justify-center rounded-full shadow-xl backdrop-blur-md hover:scale-110 active:scale-95 transition-transform`}
             style={{
               background: "var(--primary, #d9305f)",
               color: "#fff",

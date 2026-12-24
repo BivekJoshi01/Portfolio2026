@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useMotionValue } from "framer-motion";
 
-// Page scroll per pixel the cards move sideways
-const PACE = 0.7;
+// Page scroll per pixel the cards move sideways: the same speed as the page
+const PACE = 1;
+// The scene behind picks up again this long after the last scroll
+const REST_MS = 180;
 // Shorter windows cannot fit the whole section, so there the cards are swiped
 const TALL_ENOUGH = "(min-height: 600px)";
 
@@ -47,8 +49,49 @@ export const useHeldScroll = (resetKey) => {
     };
     update();
     const page = pageOf(wrapRef.current);
-    page.addEventListener("scroll", update, { passive: true });
-    return () => page.removeEventListener("scroll", update);
+    const root = document.documentElement;
+    let lastTop = page.scrollTop;
+    let down = true;
+    let restTimer;
+
+    const rest = () => root.removeAttribute("data-cards-moving");
+    const onScroll = () => {
+      update();
+      if (page.scrollTop !== lastTop) down = page.scrollTop > lastTop;
+      lastTop = page.scrollTop;
+      // Snapping would drag a fast scroll back to the last card, so it is off
+      // from the first card until the next section has arrived
+      const at = passed();
+      const inside = length > 0 && at > 1 && at < length + page.clientHeight - 1;
+      page.style.scrollSnapType = inside ? "none" : "";
+      if (inside) {
+        root.setAttribute("data-cards-moving", "");
+        clearTimeout(restTimer);
+        restTimer = setTimeout(rest, REST_MS);
+      }
+    };
+    // Stopped between the last card and the next section: finish the move, always
+    // the way the visitor was going
+    const onScrollEnd = () => {
+      const over = passed() - length;
+      if (!length || over <= 2 || over >= page.clientHeight - 1) return;
+      if (!window.matchMedia("(min-width: 1024px)").matches) return;
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const next = wrapRef.current.parentElement.nextElementSibling;
+      const by = down
+        ? next.getBoundingClientRect().top - page.getBoundingClientRect().top
+        : -over;
+      page.scrollBy({ top: by, behavior: still ? "auto" : "smooth" });
+    };
+    page.addEventListener("scroll", onScroll, { passive: true });
+    page.addEventListener("scrollend", onScrollEnd);
+    return () => {
+      page.removeEventListener("scroll", onScroll);
+      page.removeEventListener("scrollend", onScrollEnd);
+      clearTimeout(restTimer);
+      rest();
+      page.style.scrollSnapType = "";
+    };
   }, [distance, length, passed, x]);
 
   // Another set of cards starts from its first one

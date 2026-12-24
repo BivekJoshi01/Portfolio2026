@@ -12,6 +12,40 @@
     0 0 0 1px rgba(255, 255, 255, 0.05) inset;
 }
 
+/* Dark fade, so the bar stays readable over page content. After sunrise at
+   Bhoto Jatra it turns into light sky */
+@property --nav-shade {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0d0814;
+}
+
+.hero-nav-shade {
+  background: linear-gradient(
+    color-mix(in srgb, var(--nav-shade) 96%, transparent) 50%,
+    color-mix(in srgb, var(--nav-shade) 75%, transparent) 75%,
+    transparent
+  );
+  transition: --nav-shade 1.2s;
+}
+
+:root[data-noon] .hero-nav-shade {
+  --nav-shade: #86c2f2;
+}
+
+:root[data-noon] .nav-glow {
+  opacity: 0;
+}
+
+:root[data-noon] .day-theme :is(.nav-pill-link, .nav-sidebar-link):hover,
+:root[data-noon] .day-theme .nav-sidebar-close {
+  background: rgba(107, 52, 24, 0.1);
+}
+
+.nav-pill {
+  transition: background-color 1.2s, border-color 1.2s;
+}
+
 .nav-pill-link {
   color: var(--nav-text) !important;
 }

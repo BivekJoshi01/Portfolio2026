@@ -218,7 +218,7 @@ const CommandPalette = () => {
               className="flex items-center gap-3 px-4 py-3 border-b"
               style={{ borderColor: "rgba(255,255,255,0.06)" }}
             >
-              <Search size={18} className="opacity-70" />
+              <Search size={18} className="opacity-90" />
               <input
                 ref={inputRef}
                 value={query}
@@ -229,7 +229,7 @@ const CommandPalette = () => {
                 aria-label={t("cmdk_placeholder")}
               />
               <kbd
-                className="hidden sm:inline-block text-[10px] px-1.5 py-0.5 rounded border opacity-70"
+                className="hidden sm:inline-block text-xs px-1.5 py-0.5 rounded border opacity-90"
                 style={{ borderColor: "rgba(255,255,255,0.15)" }}
               >
                 ESC
@@ -242,13 +242,13 @@ const CommandPalette = () => {
               role="listbox"
             >
               {filtered.length === 0 && (
-                <div className="px-4 py-6 text-center text-sm opacity-60">
+                <div className="px-4 py-6 text-center text-sm opacity-90">
                   {t("cmdk_no_matches")} &quot;{query}&quot;
                 </div>
               )}
               {grouped.map(([group, items]) => (
                 <div key={group} className="px-2 pb-1">
-                  <div className="px-3 pt-2 pb-1 text-[10px] uppercase tracking-wider opacity-50">
+                  <div className="px-3 pt-2 pb-1 text-xs uppercase tracking-wider opacity-90">
                     {group}
                   </div>
                   {items.map((cmd) => {
@@ -277,11 +277,11 @@ const CommandPalette = () => {
                       >
                         <Icon size={16} className="shrink-0 opacity-80" />
                         <span className="flex-1 truncate">{cmd.label}</span>
-                        <span className="text-[11px] opacity-50 truncate">
+                        <span className="text-xs opacity-90 truncate">
                           {cmd.hint}
                         </span>
                         {isActive && (
-                          <ArrowRight size={14} className="opacity-70" />
+                          <ArrowRight size={14} className="opacity-90" />
                         )}
                       </button>
                     );
@@ -291,7 +291,7 @@ const CommandPalette = () => {
             </div>
 
             <div
-              className="flex items-center justify-between px-4 py-2 border-t text-[11px] opacity-60"
+              className="flex items-center justify-between px-4 py-2 border-t text-xs opacity-90"
               style={{ borderColor: "rgba(255,255,255,0.06)" }}
             >
               <span>↑↓ {t("cmdk_navigate")} · ↵ {t("cmdk_select")}</span>

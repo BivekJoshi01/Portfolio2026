@@ -10,7 +10,7 @@ const ProjectCard = ({ project, onHover, onLeave }) => {
 
   return (
     <div
-      className="group bg-(--primary-subtle) rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden"
+      className="group bg-(--card) border border-(--card-border) rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden"
       onMouseEnter={onHover}
       onMouseLeave={onLeave}
     >
@@ -19,6 +19,8 @@ const ProjectCard = ({ project, onHover, onLeave }) => {
         <img
           src={project.img}
           alt={project.title}
+          // Tall screenshots: unpacked in the background, not in the middle of a scroll
+          decoding="async"
           className="
             absolute top-0 left-0 w-full
             transition-transform duration-[9000ms] ease-linear
@@ -52,7 +54,7 @@ const ProjectCard = ({ project, onHover, onLeave }) => {
         <h3 className="text-lg sm:text-xl font-semibold">
           {project?.title}
         </h3>
-        <p className="mt-1 sm:mt-2 text-xs sm:text-sm">
+        <p className="mt-1 text-sm sm:text-base text-(--nav-text-muted)">
           {project?.info || project?.description}
         </p>
       </div>

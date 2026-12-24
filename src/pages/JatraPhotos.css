@@ -1,0 +1,136 @@
+/* Nailed by a corner down the left jamb, clear of the form's fields; on phones,
+   where there is no room beside the form, they hang by strings from the sill */
+.jatra-photos {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+:root:not([data-ropai]) .jatra-photos {
+  display: none;
+}
+
+.jatra-photo {
+  position: absolute;
+  top: var(--top);
+  right: calc(100% + 6px);
+  width: var(--width);
+  transform-origin: calc(100% - 12px) 12px;
+  transform: rotate(var(--rest));
+  animation: photo-hang 2.6s var(--late) cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+.jatra-photo-narasimha { --top: -2%; --width: 27vh; --rest: -2deg; --late: 5s; }
+.jatra-photo-chariot { --top: 27%; --width: 20vh; --rest: 5deg; --late: 5.7s; z-index: 1; }
+.jatra-photo-band { --top: 75%; --width: 29vh; --rest: -3deg; --late: 6.4s; }
+
+/* The nail */
+.jatra-photo::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe09a, #c98316 70%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+.jatra-photo-print {
+  padding: 4% 4% 10%;
+  border-radius: 3px;
+  background: #fffaf0;
+  box-shadow: 0 14px 30px rgba(10, 7, 16, 0.35), 0 2px 5px rgba(10, 7, 16, 0.3);
+}
+
+.jatra-photo-picture {
+  position: relative;
+  overflow: hidden;
+}
+
+.jatra-photo-chariot .jatra-photo-picture {
+  aspect-ratio: 3 / 4.6;
+  padding-top: 5%;
+  background:
+    linear-gradient(transparent 93%, #8a5a34 93%),
+    linear-gradient(#3f97e2, #8accf6 55%, #fdf0cc);
+}
+
+.jatra-photo-narasimha .jatra-photo-picture {
+  aspect-ratio: 5 / 3;
+  background: radial-gradient(circle at 50% 45%, #5f7fc0, #1c3055 55%, #0a1024);
+}
+
+.jatra-photo-band .jatra-photo-picture {
+  aspect-ratio: 2 / 1;
+  background: radial-gradient(circle at 50% 80%, #b0562c, #4a1c2e 55%, #160b1c);
+}
+
+/* Closer in on the wide scenes */
+.jatra-photo-narasimha svg,
+.jatra-photo-band svg {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: auto;
+  max-width: none;
+  transform: translateX(-50%);
+}
+
+.jatra-photo-narasimha svg { width: 142%; bottom: -4%; }
+.jatra-photo-band svg { width: 235%; }
+
+/* A photo does not move */
+.jatra-photo-picture * {
+  animation: none !important;
+}
+
+/* Swings to rest */
+@keyframes photo-hang {
+  0% { opacity: 0; transform: translateY(-30px) rotate(calc(var(--rest) + 14deg)); }
+  25% { opacity: 1; transform: rotate(calc(var(--rest) + 10deg)); }
+  50% { transform: rotate(calc(var(--rest) - 5deg)); }
+  72% { transform: rotate(calc(var(--rest) + 3deg)); }
+  88% { transform: rotate(calc(var(--rest) - 1.5deg)); }
+}
+
+@media (max-width: 1023px) {
+  .jatra-photo {
+    top: calc(100% + 30px);
+    right: auto;
+    left: var(--at);
+    margin-left: calc(var(--width) / -2);
+    padding-top: 20px;
+    transform-origin: 50% 0;
+  }
+
+  .jatra-photo-narasimha { --at: 12%; --width: min(13.5vh, 30vw); --rest: 3deg; }
+  .jatra-photo-chariot { --at: 50%; --width: min(10.5vh, 25vw); --rest: -2deg; }
+  .jatra-photo-band { --at: 88%; --width: min(13.5vh, 30vw); --rest: -4deg; }
+
+  .jatra-photo::before {
+    top: -5px;
+    right: calc(50% - 5px);
+  }
+
+  /* The string */
+  .jatra-photo::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 14%;
+    right: 14%;
+    height: 22px;
+    background: #6b3a10;
+    clip-path: polygon(50% 0, 100% 100%, calc(100% - 3px) 100%, 50% 3px, 3px 100%, 0 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jatra-photo {
+    animation: none;
+  }
+}

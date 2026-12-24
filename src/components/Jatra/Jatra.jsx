@@ -6,6 +6,7 @@ import Crowd from "./Crowd";
 import DhimeBand from "./DhimeBand";
 import Moonrise from "./Moonrise";
 import Narasimha from "./Narasimha";
+import RiceField from "./RiceField";
 import PatanSkyline from "./PatanSkyline";
 import "./Jatra.css";
 
@@ -20,6 +21,18 @@ import "./Jatra.css";
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 // 1 while a section fills the screen, 0 before and after
+// The sun takes at least this long to rise, and to go back down, however fast the
+// page is scrolled (or snaps) to Bhoto Jatra
+const SUNRISE_MS = 3600;
+const NIGHTFALL_MS = 1000;
+// How far up it is at the music player: just over the horizon
+const FIRST_LIGHT = 0.18;
+
+// The bhoto is up 7.5s after the chariot sets off, and is held for a while before
+// people go home; at least the second time passes with the last screen in view
+const BHOTO_SHOWN_MS = 12000;
+const LAST_LOOK_MS = 3500;
+
 const presence = (off) => clamp(1.25 - Math.abs(off) * 2.2, 0, 1);
 
 const Jatra = () => {
@@ -41,30 +54,60 @@ const Jatra = () => {
       blackSky.style.opacity = Math.max(dusk * 0.6, dark);
       glows.style.opacity = 1 - dark;
     };
-    const now = { s: 0, n: 0, band: 0, bhoto: 0, m: still.matches ? 0 : -1, set: 0, dusk: 0, night: 0, dark: 0, mx: 0, my: 0 };
+    const now = { s: 0, n: 0, band: 0, bhoto: 0, dawn: 0, m: still.matches ? 0 : -1, set: 0, dusk: 0, night: 0, dark: 0, mx: 0, my: 0 };
     const goal = { ...now };
     let frame = 0;
     let last = 0;
 
+    let finaleAt = 0;
+    let atEnd = false;
+    let homeTimer = 0;
+    // Bhoto Jatra over: the crowd goes home, chariot and temples fade, and the rice
+    // planting begins. On <html> too, for the photo on the contact form
+    const setRopai = (on) => {
+      root.toggleAttribute("data-ropai", on);
+      document.documentElement.toggleAttribute("data-ropai", on);
+    };
+    const planHome = () => {
+      const finale = root.hasAttribute("data-finale");
+      if (!finale) setRopai(false);
+      if (!finale || !atEnd) {
+        clearTimeout(homeTimer);
+        homeTimer = 0;
+      } else if (!homeTimer && !root.hasAttribute("data-ropai")) {
+        const wait = Math.max(LAST_LOOK_MS, finaleAt + BHOTO_SHOWN_MS - performance.now());
+        homeTimer = setTimeout(() => setRopai(true), wait);
+      }
+    };
+
     const tick = (time = performance.now()) => {
       // Same easing per second at any frame rate
-      const ease = 1 - Math.exp(-Math.min(time - last, 120) / 175);
+      const passed = Math.min(time - last, 120);
+      const ease = 1 - Math.exp(-passed / 175);
       last = time;
       let moving = false;
       for (const key in now) {
         const gap = goal[key] - now[key];
         const settled = still.matches || Math.abs(gap) < 0.0008;
-        now[key] = settled ? goal[key] : now[key] + gap * ease;
+        now[key] = settled ? goal[key] : now[key] + (key === "dawn"
+          ? clamp(gap * ease, -passed / NIGHTFALL_MS, passed / SUNRISE_MS)
+          : gap * ease);
         moving ||= !settled;
         root.style.setProperty(`--${key}`, now[key].toFixed(4));
       }
       // Off stage, Narasimha and the fire are not rendered at all
       root.toggleAttribute("data-stage", now.n > 0.01);
       root.toggleAttribute("data-band", now.band > 0.01);
-      // The chariot sets off once the last screen is in view, and may start over
-      // only after it has been left
-      if (now.bhoto > 0.6) root.setAttribute("data-finale", "");
-      else if (now.bhoto <= 0.01) root.removeAttribute("data-finale");
+      // The chariot sets off once the last screen is in view and the sun is up,
+      // and may start over only after it has been left
+      if (now.bhoto > 0.6 && now.dawn > 0.5) {
+        if (!root.hasAttribute("data-finale")) finaleAt = performance.now();
+        root.setAttribute("data-finale", "");
+      } else if (now.bhoto <= 0.01) root.removeAttribute("data-finale");
+      planHome();
+      // Bhoto Jatra is held by day: the sun rises on the way there
+      root.toggleAttribute("data-dawn", now.dawn > 0.001);
+      document.documentElement.toggleAttribute("data-noon", now.dawn > 0.55);
       root.toggleAttribute("data-night", now.night > 0.5);
       paintSky(now.night, now.dusk, now.dark);
       frame = moving ? requestAnimationFrame(tick) : 0;
@@ -110,9 +153,18 @@ const Jatra = () => {
         // The band waits until the space below the player is on screen
         const below = bandStage.getBoundingClientRect().bottom / window.innerHeight - 1;
         goal.band = clamp(1.25 - Math.abs(below) * 7, 0, 1);
-        goal.bhoto = presence(offset(page.querySelector("[data-bhoto-stage]")));
+        // On phones the section is taller than the screen: up from its top to its end
+        const bhotoStage = page.querySelector("[data-bhoto-stage]");
+        const spare = Math.max(0, bhotoStage.offsetHeight / window.innerHeight - 1) / 2;
+        goal.bhoto = presence(Math.max(0, Math.abs(offset(bhotoStage)) - spare));
+        // The sun shows itself as the music player comes in, waits there, and is
+        // up by the time the last screen has arrived
+        const arrived = (el) => clamp(1 - el.getBoundingClientRect().top / window.innerHeight, 0, 1);
+        goal.dawn = FIRST_LIGHT * arrived(bandStage) + (1 - FIRST_LIGHT) * arrived(bhotoStage);
+        atEnd = bhotoStage.getBoundingClientRect().bottom < window.innerHeight * 1.04;
       } else {
-        goal.n = goal.band = goal.bhoto = 0;
+        atEnd = false;
+        goal.n = goal.band = goal.bhoto = goal.dawn = 0;
       }
       wake();
     };
@@ -129,7 +181,10 @@ const Jatra = () => {
     window.addEventListener("pointermove", onPointer, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
+      clearTimeout(homeTimer);
+      setRopai(false);
       paintSky(0, 0, 0);
+      document.documentElement.removeAttribute("data-noon");
       document.removeEventListener("scroll", onScroll, true);
       window.removeEventListener("pointermove", onPointer);
     };
@@ -140,7 +195,15 @@ const Jatra = () => {
       {isHome && opening && <div className="jatra-day" />}
       <div className="jatra-sun" />
       {isHome && <Moonrise />}
+      {isHome && (
+        <>
+          <div className="jatra-dawn" />
+          <div className="jatra-noon" />
+          <div className="jatra-sunrise" />
+        </>
+      )}
       <PatanSkyline />
+      {isHome && <PatanSkyline className="jatra-skyline-noon" />}
       {isHome && opening && <PatanSkyline className="jatra-skyline-day" />}
 
       {isHome && (
@@ -164,6 +227,7 @@ const Jatra = () => {
       {/* People only on the home page; elsewhere the skyline stands alone */}
       {isHome && (
         <>
+          <RiceField />
           <Crowd />
           <div className="jatra-band">
             <DhimeBand />

@@ -47,7 +47,7 @@ const NotFound = () => {
         <h1 className="text-2xl sm:text-3xl font-bold mt-3">
           {t("notfound_title")}
         </h1>
-        <p className="opacity-70 mt-2 wrap-break-word">
+        <p className="opacity-90 mt-2 wrap-break-word">
           {t("notfound_subtitle")} <code>{pathname}</code> —{" "}
           {t("notfound_subtitle_tail")}
         </p>

@@ -46,7 +46,7 @@ const MobileMenuOption = ({ NAV_ITEMS, closeSidebar, goTo }) => {
   // these fixed elements inside the navbar's own box.
   return createPortal(
     <div
-      className="fixed inset-0 z-100 lg:hidden"
+      className="day-theme fixed inset-0 z-100 lg:hidden"
       style={{ color: "var(--nav-text)" }}
     >
       {/* Overlay */}

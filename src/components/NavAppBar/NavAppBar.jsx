@@ -97,13 +97,13 @@ const NavAppBar = ({ onLogoClick }) => {
             });
             window.dispatchEvent(ev);
           }}
-          className="flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs opacity-80 hover:opacity-100 transition-opacity"
-          style={{ borderColor: "rgba(125,125,125,0.35)" }}
+          className="flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors hover:border-(--accent)!"
+          style={{ borderColor: "var(--nav-pill-border)", background: "var(--nav-pill-bg)" }}
           aria-label="Open command palette"
           title="Quick search (Ctrl+K)"
         >
           <span>{t("nav_search")}</span>
-          <kbd className="px-1 py-0.5 rounded border text-[10px]" style={{ borderColor: "rgba(125,125,125,0.35)" }}>
+          <kbd className="px-1 py-0.5 rounded border text-xs" style={{ borderColor: "rgba(125,125,125,0.35)" }}>
             ⌘K
           </kbd>
         </button>

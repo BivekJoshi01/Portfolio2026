@@ -24,10 +24,10 @@ const EYE_DOTS = EYE_GRID.flatMap((x) =>
 // The round lattice the window is named after
 const Eye = () => (
   <svg className="jhya-eye" viewBox="-24 -24 48 48">
-    <circle r="23" fill="#14181c" stroke="#4b565f" />
-    <circle r="19.5" fill="none" stroke="#6f7c86" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="0 4.08" />
-    <circle r="16.5" fill="#39434b" />
-    <path d="M-12 -11V11M-6 -15V15M0 -16V16M6 -15V15M12 -11V11M-11 -12H11M-15 -6H15M-16 0H16M-15 6H15M-11 12H11" stroke="#14181c" strokeWidth="1.6" />
+    <circle r="23" fill="var(--jhya-wood, #14181c)" stroke="var(--jhya-edge, #4b565f)" />
+    <circle r="19.5" fill="none" stroke="var(--jhya-bead, #6f7c86)" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="0 4.08" />
+    <circle r="16.5" fill="var(--jhya-lattice, #39434b)" />
+    <path d="M-12 -11V11M-6 -15V15M0 -16V16M6 -15V15M12 -11V11M-11 -12H11M-15 -6H15M-16 0H16M-15 6H15M-11 12H11" stroke="var(--jhya-wood, #14181c)" strokeWidth="1.6" />
     {EYE_DOTS.map(([x, y]) => (
       <circle key={`${x},${y}`} cx={x} cy={y} r="1.5" fill="#fff" />
     ))}

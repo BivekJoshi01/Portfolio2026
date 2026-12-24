@@ -20,6 +20,42 @@
   }
 }
 
+/* Daylight at Bhoto Jatra (data-noon, see Jatra.jsx): the navbar and the contact
+   form turn to paper and ink. The theme is set on <html>, so this goes on the
+   parts themselves */
+:root[data-noon] .day-theme {
+  --bg: #ffffff;
+  --text: #2b1420;
+  --card: #fff8ea;
+  --accent: #a34a00;
+  --nav-text: #2b1420;
+  --nav-text-muted: #6a5560;
+  --nav-pill-bg: rgba(255, 248, 234, 0.72);
+  --nav-pill-border: rgba(107, 52, 24, 0.3);
+  --sidebar-bg: #fff8ea;
+  --sidebar-border: rgba(107, 52, 24, 0.25);
+  --field-border: rgba(107, 52, 24, 0.5);
+  --field-border-hover: rgba(107, 52, 24, 0.8);
+  color: var(--text);
+}
+
+/* Cards sliding past under a resting mouse are not being hovered */
+:root[data-cards-moving] [data-cards-track] {
+  pointer-events: none;
+}
+
+/* Text straight on the Jatra scene, with no card behind it */
+.legible :is(h1, h2, h3, p) {
+  text-shadow:
+    0 1px 2px rgba(10, 7, 16, 0.95),
+    0 0 14px rgba(10, 7, 16, 0.85);
+}
+
+/* A shadow would show through letters filled by background-clip */
+.legible .text-transparent {
+  text-shadow: none;
+}
+
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }

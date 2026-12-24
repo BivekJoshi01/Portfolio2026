@@ -12,7 +12,7 @@ const MyAboutInfo = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="w-full">
+    <div className="legible w-full">
       {/* Heading */}
       <h2
         className="
@@ -44,7 +44,7 @@ const MyAboutInfo = () => {
       </p>
 
       {/* Quote */}
-      <p className="mb-1 md:mb-2 text-sm sm:text-base text-(--secondary)">
+      <p className="mb-4 text-base font-medium text-(--accent)">
         “{t("aboutObj")}”
       </p>
 
@@ -70,7 +70,7 @@ const MyAboutInfo = () => {
               px-4 sm:px-5
               py-1.5 sm:py-2
               rounded-full
-              bg-white/80 dark:bg-white/10 backdrop-blur
+              bg-(--card)
               shadow border
               text-xs sm:text-sm
               font-medium text-(--secondary) dark:text-(--accent)
@@ -85,13 +85,12 @@ const MyAboutInfo = () => {
       {/* Stats Strip */}
       <div
         className="
-          flex flex-col sm:flex-row
-          items-center sm:items-stretch
-          gap-4 sm:gap-3
+          flex items-stretch
+          gap-2 sm:gap-3
           mb-10 md:mb-12
-          bg-(--primary-subtle) backdrop-blur
+          bg-(--panel) border border-(--card-border)
           rounded-2xl
-          px-10 sm:px-4
+          px-3 sm:px-4
           py-5
           shadow
           max-w-lg
@@ -107,16 +106,17 @@ const MyAboutInfo = () => {
       {/* CTA Buttons */}
       <div
         className="
-          flex flex-col sm:flex-row
+          flex flex-wrap
           gap-3 sm:gap-4
         "
       >
         <a
           href="#projects"
           className="
-            px-7 sm:px-8
+            flex-auto sm:flex-none
+            px-5 sm:px-8
             py-3.5 sm:py-4
-            text-sm sm:text-base
+            text-base font-semibold
             bg-(--primary) text-white
             rounded-xl
             shadow-lg
@@ -131,9 +131,11 @@ const MyAboutInfo = () => {
         <a
           href="#contact-me"
           className="
-            px-7 sm:px-8
+            flex-auto sm:flex-none
+            px-5 sm:px-8
             py-3.5 sm:py-4
-            text-sm sm:text-base
+            text-base font-semibold
+            bg-(--panel)
             border-2 border-(--secondary)
             rounded-xl
             hover:scale-105
@@ -174,7 +176,7 @@ const Stat = ({ value, suffix = "", label, isLarge = false }) => {
   }, [count, value, isLarge]);
 
   return (
-    <div className="text-center min-w-30 sm:min-w-0 sm:flex-1">
+    <div className="text-center min-w-0 flex-1">
       <motion.div className="text-xl sm:text-2xl font-bold text-(--secondary)">
         {display} {suffix}
       </motion.div>
@@ -184,6 +186,6 @@ const Stat = ({ value, suffix = "", label, isLarge = false }) => {
 };
 
 // Divider Component
-const Divider = () => <div className="hidden sm:block w-px bg-gray-300/50" />;
+const Divider = () => <div className="w-px bg-gray-300/50" />;
 
 export default MyAboutInfo;

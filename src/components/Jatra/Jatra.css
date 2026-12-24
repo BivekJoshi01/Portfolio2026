@@ -2,9 +2,13 @@
    --s screens scrolled, --n Narasimha 0..1, --m moon -1..1, --night 0..1,
    --set sun 0 up..1 down,
    --dark 0 moonlit..1 pitch black at the bottom of the page,
+   --dawn 0..1 sunrise between the music player and the last screen,
    --band and --bhoto 0..1 while the music player and the last screen are up,
    --mx/--my pointer -1..1 */
 .jatra {
+  /* Sunrise before Bhoto Jatra: first light, then blue sky */
+  --light: min(1, var(--dawn) * 3);
+  --noon: clamp(0, (var(--dawn) - 0.4) / 0.6, 1);
   --sun-core: #ffc877;
   --sun-edge: #d9482b;
   --sun-haze: rgba(214, 72, 40, 0.2);
@@ -43,6 +47,27 @@
   --patan-gold: #7288b4;
   --crowd: #060912;
   --crowd-cream: #8595bf;
+}
+
+/* Dims the scene and the circuit lines behind sections that are for reading.
+   Clear where the scene is the show: hero, stats, dhime band and bhoto */
+.jatra::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0a0710;
+  opacity: calc(
+    0.68 * min(1, var(--s) * 1.4) * (1 - max(var(--n), var(--band), var(--light)))
+  );
+}
+
+.jatra[data-home="false"]::after {
+  opacity: 0.6;
+}
+
+/* The project cards need the frames more than the dimmed scene does */
+:root[data-cards-moving] :is(.jatra *, .sphere, .sphere::after) {
+  animation-play-state: paused !important;
 }
 
 .jatra > * {
@@ -167,7 +192,7 @@
   width: 306vh;
   height: 34vh;
   /* Faintness comes from the --patan tones; opacity only for the final dark */
-  opacity: calc(1 - 0.9 * var(--dark));
+  opacity: calc(1 - 0.9 * var(--dark) * (1 - var(--light)));
   transform: translate3d(
     calc(max(var(--walk), 101vw - 306vh) + var(--mx) * -0.5vw),
     0,
@@ -245,6 +270,17 @@
   display: none;
 }
 
+/* Unseen, but there: his photo on the contact form uses the same gradients, and
+   those of an svg that is not displayed do not paint */
+.jatra[data-ropai] .jatra-narasimha {
+  display: block;
+  visibility: hidden;
+}
+
+.jatra[data-ropai] .jatra-narasimha * {
+  animation: none;
+}
+
 .nara-dance {
   transform-origin: 0 360px;
   animation: jatra-dance 1.3s ease-in-out infinite alternate;
@@ -302,8 +338,7 @@
   left: -4vw;
   width: 395.3vh;
   height: 14vh;
-  /* Lamplit again for Bhoto Jatra */
-  opacity: calc(1 - 0.72 * var(--dark) * (1 - 0.75 * var(--bhoto)));
+  opacity: calc(1 - 0.72 * var(--dark) * (1 - var(--light)));
   transform: translate3d(calc(var(--s) * -20vh + var(--mx) * -2vw), 0, 0);
 }
 
@@ -382,6 +417,68 @@
 .band-horn { transform-origin: 0 0; animation-name: band-blow; animation-duration: 1.3s; }
 
 /* ---------- Bhoto Jatra ---------- */
+
+/* Sunrise on the way from the music player, by --dawn: a golden sky behind dark
+   roofs (0-0.4, resting at 0.18 behind the band), then the day of the opening
+   over it (0.4-1). The day's temples are coloured in HeroIntro.css */
+.jatra-dawn {
+  inset: 0;
+  background: linear-gradient(#2b2350, #8a4a78 38%, #e2705a 62%, #ffb45c 82%, #ffd58a);
+  opacity: var(--light);
+}
+
+.jatra-noon {
+  inset: 0;
+  background: linear-gradient(#2f8fe0, #7cc4f5 48%, #d5eefb 78%, #fdf0cc);
+  opacity: var(--noon);
+}
+
+/* From below the roofs up to a quarter from the top, drifting to the right */
+.jatra-sunrise {
+  --size: 17vh;
+  left: calc(50vw - var(--size) / 2);
+  bottom: calc(75vh - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: linear-gradient(#ffd27a, #f0642f 90%);
+  box-shadow: 0 0 8vh 2vh rgba(255, 170, 80, 0.55);
+  opacity: min(1, var(--dawn) * 6);
+  transform: translate3d(calc((1 - var(--dawn)) * -14vw), calc((1 - var(--dawn)) * 78vh), 0);
+}
+
+/* Light around it, then the white-hot disc of noon */
+.jatra-sunrise::before,
+.jatra-sunrise::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+
+.jatra-sunrise::before {
+  inset: -65vh;
+  background: radial-gradient(closest-side, rgba(255, 246, 205, 0.85), rgba(255, 236, 170, 0.3) 45%, transparent);
+  opacity: var(--dawn);
+}
+
+.jatra-sunrise::after {
+  inset: 0;
+  background: radial-gradient(#fffef2 35%, #fff2a8 75%, #ffe06a);
+  box-shadow: 0 0 5vh 2vh rgba(255, 246, 190, 0.95);
+  opacity: var(--noon);
+}
+
+.jatra .jatra-skyline-noon {
+  opacity: var(--noon);
+}
+
+.jatra:not([data-dawn]) :is(.jatra-dawn, .jatra-noon, .jatra-sunrise, .jatra-skyline-noon) {
+  display: none;
+}
+
+.jatra[data-dawn] .jatra-crowd {
+  filter: brightness(calc(1 + 0.7 * var(--noon)));
+}
 
 /* In order: the chariot rolls in from the right (0-4s), turns to face front
    (4-5.6s), two men step out of the shrine (5.6s), the bhoto unfurls between
@@ -475,6 +572,89 @@
 
 .bhoto-sparkle {
   animation: bhoto-sparkle 1.65s ease-in-out infinite alternate;
+}
+
+/* ---------- Rice planting, once Bhoto Jatra is over ---------- */
+
+/* People walk off to both sides, bobbing at a walk. 0-8s */
+.crowd-homeward {
+  transition: transform 1s ease-out, opacity 0.6s, visibility 0s;
+}
+
+.jatra[data-ropai] .crowd-homeward {
+  transform: translateX(calc(var(--way) * 900px));
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 7s var(--late) cubic-bezier(0.45, 0, 0.8, 0.6),
+    opacity 2.2s calc(3.2s + var(--late)) ease-in,
+    visibility 0s calc(5.6s + var(--late));
+}
+
+/* The chariot and the temples go after them. 3-6s */
+.jatra[data-ropai] :is(.jatra-return, .jatra-skyline, .jatra-skyline-noon) {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 2.2s 3s ease-in-out, visibility 0s 5.2s;
+}
+
+/* Only the hills of the valley are left behind the fields */
+.ropai-hills {
+  animation: ropai-arrive 3s 4s ease-out both;
+}
+
+/* Comes up behind them, in the place where they stood. 1.5-5.5s */
+.jatra-field {
+  overflow: visible;
+  left: 50%;
+  height: 17.5vh;
+  width: 273.9vh;
+  margin-left: -137vh;
+  animation: field-rise 4s 1.5s cubic-bezier(0.25, 0.6, 0.3, 1) both;
+}
+
+.jatra:not([data-ropai]) .jatra-field {
+  display: none;
+}
+
+.ropai-person {
+  animation: ropai-arrive 1.8s calc(4.6s + var(--late)) ease-out both;
+}
+
+.ropai-bend {
+  transform-origin: 14px -50px;
+  animation: ropai-plant 1.3s ease-in-out infinite alternate;
+}
+
+/* Planted one row after the other */
+.ropai-row {
+  animation: ropai-arrive 3s calc(6.5s + var(--turn) * 3s) ease-out both;
+}
+
+.ropai-walk {
+  animation: ropai-walk 80s -30s linear infinite;
+}
+
+.ropai-step {
+  animation: crowd-bounce 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes field-rise {
+  from { transform: translateY(100%); }
+}
+
+@keyframes ropai-arrive {
+  from { opacity: 0; }
+}
+
+@keyframes ropai-plant {
+  0%, 25% { transform: rotate(-1deg); }
+  to { transform: rotate(13deg); }
+}
+
+@keyframes ropai-walk {
+  from { transform: translateX(-120px); }
+  to { transform: translateX(3720px); }
 }
 
 .jatra-halo {
@@ -662,11 +842,22 @@
     width: 296.5vh;
     height: 10.5vh;
   }
+
+  .jatra-field {
+    height: 12.5vh;
+    width: 195.7vh;
+    margin-left: -97.8vh;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .jatra * {
     animation: none;
+    transition: none !important;
+  }
+
+  .ropai-walk {
+    transform: translateX(1300px);
   }
 
   .jatra-sun {

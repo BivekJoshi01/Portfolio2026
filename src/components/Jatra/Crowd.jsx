@@ -359,36 +359,48 @@ const Lamp = ({ x, y, delay }) => (
   </g>
 );
 
+// Half go home to the left, half to the right, not all at once. See Jatra.css
+const homeward = (i) => ({
+  className: "crowd-homeward",
+  style: { "--way": i % 2 ? 1 : -1, "--late": `${(i % 5) * 0.55}s` },
+});
+
 const Crowd = () => (
   <svg className="jatra-crowd" viewBox={`0 0 ${WIDTH} ${GROUND}`}>
-    <Layers of={backRow} />
+    <g {...homeward(3)}>
+      <Layers of={backRow} />
+    </g>
     {groups.map((group, g) => (
-      <g key={g} className="crowd-bounce" style={{ animationDelay: `${g * -0.41}s` }}>
-        <Layers of={group} />
-        {handshakes
-          .filter((pair) => pair.group === g)
-          .map(({ x, y }) => (
-            <g key={x} transform={`translate(${x} ${y})`}>
-              <g className="crowd-handshake">
-                <Layers of={clasp} />
+      <g key={g} {...homeward(g)}>
+        <g className="crowd-bounce" style={{ animationDelay: `${g * -0.41}s` }}>
+          <Layers of={group} />
+          {handshakes
+            .filter((pair) => pair.group === g)
+            .map(({ x, y }) => (
+              <g key={x} transform={`translate(${x} ${y})`}>
+                <g className="crowd-handshake">
+                  <Layers of={clasp} />
+                </g>
               </g>
-            </g>
+            ))}
+          {lamps[g].map(([x, y], i) => (
+            <Lamp key={x} x={x} y={y} delay={(i % 5) * -0.37} />
           ))}
-        {lamps[g].map(([x, y], i) => (
-          <Lamp key={x} x={x} y={y} delay={(i % 5) * -0.37} />
-        ))}
+        </g>
       </g>
     ))}
     {dancers.map(({ x, y, kind }, i) => (
-      <g key={x} transform={`translate(${x} ${y})`}>
-        <g className="crowd-dancer" style={{ "--beat": `${(i % 4) * -0.33}s` }}>
-          <g className="crowd-arm crowd-arm-left">
-            <Layers of={DANCERS[kind].left} />
+      <g key={x} {...homeward(i)}>
+        <g transform={`translate(${x} ${y})`}>
+          <g className="crowd-dancer" style={{ "--beat": `${(i % 4) * -0.33}s` }}>
+            <g className="crowd-arm crowd-arm-left">
+              <Layers of={DANCERS[kind].left} />
+            </g>
+            <g className="crowd-arm crowd-arm-right">
+              <Layers of={DANCERS[kind].right} />
+            </g>
+            <Layers of={DANCERS[kind].body} />
           </g>
-          <g className="crowd-arm crowd-arm-right">
-            <Layers of={DANCERS[kind].right} />
-          </g>
-          <Layers of={DANCERS[kind].body} />
         </g>
       </g>
     ))}

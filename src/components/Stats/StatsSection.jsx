@@ -68,8 +68,8 @@ const StatsSection = () => {
               transition={{ duration: 0.5, delay: i * 0.08, ease: "easeOut" }}
               className="group relative overflow-hidden rounded-2xl border p-4 sm:p-5 backdrop-blur-md transition-transform hover:-translate-y-1"
               style={{
-                borderColor: "rgba(125,125,125,0.25)",
-                background: "rgba(255,255,255,0.04)",
+                borderColor: "var(--card-border)",
+                background: "var(--panel)",
               }}
             >
               <div
@@ -77,9 +77,9 @@ const StatsSection = () => {
                 style={{ background: "var(--primary, #d9305f)" }}
                 aria-hidden
               />
-              <div className="flex items-center gap-2 mb-2 opacity-80">
-                <Icon size={16} />
-                <span className="text-[11px] sm:text-xs uppercase tracking-wider">
+              <div className="flex items-center gap-2 mb-2">
+                <Icon size={16} className="shrink-0" />
+                <span className="text-xs font-medium uppercase tracking-wide sm:text-sm">
                   {label}
                 </span>
               </div>

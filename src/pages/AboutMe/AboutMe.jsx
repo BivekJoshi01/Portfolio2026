@@ -65,7 +65,7 @@ const SocialIcons = () => {
           absolute -bottom-8 left-1/2 -translate-x-1/2
           z-30
           flex gap-3
-          bg-white/70 backdrop-blur-xl
+          bg-(--card) border border-(--card-border)
           px-4 py-2
           rounded-full
           shadow-lg
@@ -80,7 +80,7 @@ const SocialIcons = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="
-                w-9 h-9
+                w-10 h-10
                 text-base
                 rounded-full
                 flex items-center justify-center
@@ -104,7 +104,7 @@ const SocialIcons = () => {
 
 const AboutMe = () => {
   return (
-    <section className="relative overflow-hidden py-20 lg:py-28">
+    <section className="relative overflow-hidden py-4 lg:py-28 lg:[@media(max-height:800px)]:py-4">
       <div
         className="
           relative max-w-7xl mx-auto

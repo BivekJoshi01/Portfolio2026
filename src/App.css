@@ -38,32 +38,36 @@ img {
   position: fixed;
   inset: 0;
   z-index: 1;
-  filter: blur(190px);
   pointer-events: none;
 }
 
-/* Base sphere style */
+/* Soft glows. Drawn as gradients, not blurred: a blur this wide had to be redone
+   on every frame and made scrolling lag. Only transform and opacity move */
 .sphere {
   position: absolute;
-  border-radius: 50%;
-  /* Near-black sky: keep the glows as a hint */
-  opacity: 0.22;
-  background: radial-gradient(circle at 30% 30%, var(--c1), var(--c2));
-  animation:
-    float var(--float-time) ease-in-out infinite,
-    colorShift var(--color-time) linear infinite;
+  width: 1080px;
+  height: 980px;
+  /* The positions below are for the middle of a glow */
+  margin: -380px 0 0 -380px;
+  opacity: 0.07;
+  background: radial-gradient(closest-side, var(--c1), transparent);
+  animation: float var(--float-time) ease-in-out infinite;
+}
+
+.sphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(closest-side, var(--c2), transparent);
+  animation: colorShift var(--color-time) ease-in-out infinite alternate;
 }
 
 /* Sphere 1 */
 .sphere:nth-child(1) {
   top: 10%;
   left: 15%;
-  width: 320px;
-  height: 220px;
   --c1: #ffb52e;
   --c2: #d9305f;
-  --c3: #6a4be0;
-  --c4: #ee4c7b;
   --float-time: 22s;
   --color-time: 14s;
 }
@@ -72,12 +76,8 @@ img {
 .sphere:nth-child(2) {
   top: 60%;
   left: 10%;
-  width: 260px;
-  height: 180px;
   --c1: #ee4c7b;
   --c2: #ffc764;
-  --c3: #ff8a4c;
-  --c4: #d9305f;
   --float-time: 26s;
   --color-time: 18s;
 }
@@ -86,12 +86,8 @@ img {
 .sphere:nth-child(3) {
   top: 20%;
   left: 65%;
-  width: 340px;
-  height: 240px;
   --c1: #8f7bff;
   --c2: #4a35b5;
-  --c3: #7d2f68;
-  --c4: #ee4c7b;
   --float-time: 24s;
   --color-time: 16s;
 }
@@ -100,12 +96,8 @@ img {
 .sphere:nth-child(4) {
   top: 65%;
   left: 60%;
-  width: 280px;
-  height: 200px;
   --c1: #7d2f68;
   --c2: #d9305f;
-  --c3: #ffb52e;
-  --c4: #6a4be0;
   --float-time: 28s;
   --color-time: 20s;
 }
@@ -133,23 +125,10 @@ img {
   }
 }
 
-/* Color morphing */
+/* From one colour to the other */
 @keyframes colorShift {
-  0% {
-    background: radial-gradient(circle at 30% 30%, var(--c1), var(--c2));
-  }
-
-  33% {
-    background: radial-gradient(circle at 30% 30%, var(--c2), var(--c3));
-  }
-
-  66% {
-    background: radial-gradient(circle at 30% 30%, var(--c3), var(--c4));
-  }
-
-  100% {
-    background: radial-gradient(circle at 30% 30%, var(--c1), var(--c2));
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* ------------------------- App Content ------------------------- */

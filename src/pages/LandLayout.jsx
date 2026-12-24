@@ -80,7 +80,7 @@ const LandLayout = () => {
 
       {/* Sticky animated navbar */}
       <div className="flex items-center justify-center">
-        <div className="hero-stage fixed top-0 z-50 w-full max-w-7xl mx-auto">
+        <div className="day-theme hero-stage fixed top-0 z-50 w-full max-w-7xl mx-auto">
           {/* Always mounted: an exit animation interrupted by a quick return
               could leave the bar stuck off screen */}
           <div
@@ -89,14 +89,9 @@ const LandLayout = () => {
               showNav ? "" : "-translate-y-28 opacity-0"
             }`}
           >
-            {/* Dark fade, so the bar stays readable over page content */}
             <div
               aria-hidden
               className="hero-nav-shade pointer-events-none absolute top-0 left-1/2 -z-10 h-28 w-screen -translate-x-1/2"
-              style={{
-                background:
-                  "linear-gradient(rgba(13, 8, 20, 0.96) 50%, rgba(13, 8, 20, 0.75) 75%, transparent)",
-              }}
             />
             <NavAppBar onLogoClick={scrollToTop} />
           </div>

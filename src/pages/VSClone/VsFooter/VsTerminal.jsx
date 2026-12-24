@@ -317,7 +317,7 @@ const VsTerminal = () => {
       </div>
 
       {/* Output */}
-      <div ref={scrollRef} className="flex-1 px-3 py-2 overflow-y-auto">
+      <div ref={scrollRef} className="flex-1 px-3 py-2 overflow-y-auto overflow-x-hidden">
         {lines.map((line, i) => (
           <div
             key={i}
@@ -338,8 +338,9 @@ const VsTerminal = () => {
             onKeyDown={handleKeyDown}
             spellCheck={false}
             autoComplete="off"
-            className="bg-transparent outline-none text-[#cccccc] ml-2 flex-1"
-            autoFocus
+            className="bg-transparent outline-none text-[#cccccc] ml-2 min-w-0 flex-1"
+            // On a phone this would open the keyboard over the page
+            autoFocus={window.matchMedia("(pointer: fine)").matches}
           />
         </div>
       </div>

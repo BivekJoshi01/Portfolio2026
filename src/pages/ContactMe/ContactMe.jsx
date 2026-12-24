@@ -16,7 +16,7 @@ const ContactMe = () => {
           {t("contact_title")}{" "}
           <span className="text-(--secondary)">{t("contact_title_accent")}</span>
         </h2>
-        <p className="text-base sm:text-lg max-w-lg leading-relaxed opacity-85 mb-6">
+        <p className="text-base sm:text-lg max-w-lg leading-relaxed opacity-90 mb-6">
           {t("contact_subtitle")}
         </p>
         <ContactLinks />

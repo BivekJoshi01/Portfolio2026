@@ -117,11 +117,13 @@ const GridAnimation = () => {
     }
 
     const animate = () => {
+      animationFrameId = requestAnimationFrame(animate);
+      // Leave the frames to the project cards, see useHeldScroll.js
+      if ("cardsMoving" in document.documentElement.dataset) return;
       // clearRect ensures the 5-second old lines are physically deleted
       ctx.clearRect(0, 0, width, height);
 
       particles.forEach((p) => p.draw());
-      animationFrameId = requestAnimationFrame(animate);
     };
 
     window.addEventListener("resize", init);

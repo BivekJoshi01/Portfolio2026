@@ -7,7 +7,7 @@
 }
 
 .myinfo-link {
-  background: var(--primary-subtle);
+  background: var(--panel);
   border: 1px solid var(--accent);
   color: var(--accent);
 }
@@ -41,7 +41,7 @@
 }
 
 .myinfo-quote-border {
-  border-left: 2px solid color-mix(in srgb, var(--primary) 35%, transparent);
+  border-left: 2px solid color-mix(in srgb, var(--primary) 80%, transparent);
 }
 
 .myinfo-tagline-accent {

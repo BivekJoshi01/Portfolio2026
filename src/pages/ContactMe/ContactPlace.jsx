@@ -57,7 +57,7 @@ const ContactPlace = () => {
       <div className="contact-place-bar">
         <div>
           <p className="font-semibold">{t("contact_place")}</p>
-          <p className="text-sm opacity-75">{t("contact_local_time", { time })}</p>
+          <p className="text-sm opacity-90">{t("contact_local_time", { time })}</p>
         </div>
         <div className="flex gap-2">
           {view === "map" ? (

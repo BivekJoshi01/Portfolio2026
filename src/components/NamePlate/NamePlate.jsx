@@ -146,6 +146,8 @@ const NamePlate = () => {
                   "linear-gradient(to bottom, #fff 40%, #64748b 100%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
+                // It would cover the filled letters
+                textShadow: "none",
               }}
             >
               {t("myName")}

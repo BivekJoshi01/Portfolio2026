@@ -41,13 +41,13 @@ const MyInfo = () => {
   );
 
   return (
-    <div className="relative flex flex-col justify-center gap-8 overflow-visible px-4 py-16">
+    <div className="legible relative flex flex-col justify-center gap-5 overflow-visible px-4 pt-14 pb-2 md:gap-8 md:py-16 lg:[@media(max-height:800px)]:gap-5 lg:[@media(max-height:800px)]:pb-6">
       {/* Floating: greeting tag */}
       <motion.div
         variants={floatVariant(FLOAT_CONFIG[0].x, FLOAT_CONFIG[0].y, FLOAT_CONFIG[0].duration)}
         animate="animate"
         style={turn(5)}
-        className="hero-line myinfo-greeting absolute left-10 top-0 z-10 rounded-full border px-4 py-1.5 text-xs uppercase tracking-widest backdrop-blur-md"
+        className="hero-line myinfo-greeting absolute left-4 top-0 md:left-10 z-10 rounded-full border px-4 py-1.5 text-xs uppercase tracking-widest backdrop-blur-md"
       >
         {t("greeting")}
       </motion.div>
@@ -77,18 +77,18 @@ const MyInfo = () => {
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.98 }}
         style={turn(7)}
-        className="hero-line myinfo-link absolute bottom-51 left-60 z-20 hidden cursor-pointer rounded-full px-6 py-2.5 text-sm font-semibold shadow-md backdrop-blur-sm transition-shadow duration-300 lg:block"
+        className="hero-line myinfo-link absolute bottom-51 lg:[@media(max-height:800px)]:bottom-38 left-60 z-20 hidden cursor-pointer rounded-full px-6 py-2.5 text-sm font-semibold shadow-md backdrop-blur-sm transition-shadow duration-300 lg:block"
       >
         LinkedIn Profile
       </motion.a>
 
       {/* Main heading */}
       <div className="relative z-0 space-y-2">
-        <h1 style={turn(0)} className="hero-line myinfo-heading text-7xl font-black tracking-tight opacity-95 md:text-8xl">
+        <h1 style={turn(0)} className="hero-line myinfo-heading text-6xl font-black tracking-tight sm:text-7xl md:text-8xl">
           {t("hello")}
           <span className="myinfo-heading-accent italic">.</span>
         </h1>
-        <h2 style={turn(1)} className="hero-line myinfo-muted ml-2 text-2xl font-extralight uppercase tracking-[0.3em]">
+        <h2 style={turn(1)} className="hero-line myinfo-muted ml-2 text-xl font-medium uppercase md:text-2xl tracking-[0.3em]">
           {t("I")}
         </h2>
       </div>
@@ -98,7 +98,7 @@ const MyInfo = () => {
       </div>
 
       {/* TypeWriter block */}
-      <div style={turn(3)} className="hero-line group relative mt-4 max-w-fit">
+      <div style={turn(3)} className="hero-line group relative max-w-fit md:mt-4">
         <div className="myinfo-typewriter-inner relative rounded-xl px-4 py-2 text-lg font-semibold tracking-tight md:text-xl">
           <TypeWriter
             text={TYPEWRITER_TEXTS}
@@ -110,12 +110,12 @@ const MyInfo = () => {
       </div>
 
       {/* Tagline & quote */}
-      <div style={turn(4)} className="hero-line myinfo-quote-border mt-6 space-y-4 pl-4">
-        <p className="myinfo-muted text-lg font-medium">
+      <div style={turn(4)} className="hero-line myinfo-quote-border space-y-3 pl-4 md:mt-6 md:space-y-4">
+        <p className="myinfo-muted max-w-[58vw] text-base font-semibold sm:max-w-none md:text-lg">
           React Enthusiast <span className="myinfo-tagline-accent">⚛️</span> | Next.js Explorer
         </p>
         {/* Narrow enough to leave the Jatra chariot its own space */}
-        <p className="myinfo-muted max-w-60 leading-relaxed italic sm:max-w-100">
+        <p className="myinfo-muted max-w-[58vw] leading-relaxed font-medium italic sm:max-w-100">
           "{t("motto")}"
         </p>
       </div>
@@ -126,7 +126,7 @@ const MyInfo = () => {
           href="/#/cv.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="myinfo-link rounded-full px-6 py-2.5 text-sm font-semibold"
+          className="myinfo-link rounded-full px-5 py-3 text-sm font-semibold"
         >
           {t("viewCv")}
         </a>
@@ -134,7 +134,7 @@ const MyInfo = () => {
           href={LINKEDIN_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="myinfo-link rounded-full px-6 py-2.5 text-sm font-semibold"
+          className="myinfo-link rounded-full px-5 py-3 text-sm font-semibold"
         >
           LinkedIn Profile
         </a>

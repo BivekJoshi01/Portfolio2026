@@ -44,9 +44,13 @@
   width: 50px;
   height: 50px;
   margin-top: 0.5rem;
+  // Company logos are drawn for white paper
+  padding: 4px;
+  border-radius: 8px;
+  background: #fff;
 
   @media (max-width: 767px) {
-    width: 32px;
+    width: 44px;
     height: 32px;
     margin: 0 0 0 0.5rem;
   }

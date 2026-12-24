@@ -9,7 +9,6 @@ import {
   Volume2,
   VolumeX,
   Music2,
-  Disc3,
   Heart,
   Shuffle,
   Repeat,
@@ -22,6 +21,8 @@ import { TRACKS } from "./tracks";
 import { useAudioEngine } from "./useAudioEngine";
 import { useFavorites } from "./useFavorites";
 import Visualizer from "./Visualizer";
+import { DrumHead, Instrument } from "./Instruments";
+import "./MusicPlayer.css";
 
 const fmt = (s) => {
   if (!isFinite(s) || s < 0) s = 0;
@@ -188,11 +189,11 @@ const MusicPlayer = () => {
               {t("music_title_while")}
             </span>
           </h2>
-          <p className="opacity-70 mt-2 text-base sm:text-lg max-w-xl">
+          <p className="opacity-90 mt-2 text-base sm:text-lg max-w-xl">
             {t("music_subtitle")}
           </p>
         </div>
-        <div className="flex items-center gap-2 text-xs uppercase tracking-wider opacity-70">
+        <div className="flex items-center gap-2 text-xs uppercase tracking-wider opacity-90">
           <Music2 size={14} />
           <span>{t("music_engine_label")}</span>
         </div>
@@ -203,128 +204,18 @@ const MusicPlayer = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-10%" }}
         transition={{ type: "spring", stiffness: 110, damping: 18 }}
-        className="relative grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_360px] gap-4 rounded-3xl overflow-hidden border backdrop-blur-md p-3 sm:p-5 text-white"
-        style={{
-          borderColor: "rgba(255,255,255,0.08)",
-          background: "rgba(20,14,27,0.92)",
-        }}
+        className="baja relative grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_360px] gap-4 rounded-2xl overflow-hidden px-3 sm:px-5 py-7 sm:py-8"
+        style={{ "--cloth": activeTrack.cloth, "--accent": activeTrack.accent }}
+        data-playing={isPlaying || undefined}
       >
-        {/* Animated mesh background */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <AnimatePresence>
-            <motion.div
-              key={activeTrack.id}
-              className="absolute inset-0"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: isPlaying ? 0.55 : 0.3 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 1.2 }}
-              style={{
-                background: activeTrack.gradient,
-                filter: "blur(80px)",
-                transform: "scale(1.2)",
-              }}
-            />
-          </AnimatePresence>
-          {[0, 1, 2].map((i) => (
-            <motion.div
-              key={`blob-${activeTrack.id}-${i}`}
-              className="absolute rounded-full"
-              style={{
-                width: 240 + i * 60,
-                height: 240 + i * 60,
-                background: activeTrack.gradient,
-                filter: "blur(60px)",
-                opacity: 0.18,
-                top: `${20 + i * 25}%`,
-                left: `${10 + i * 25}%`,
-              }}
-              animate={{
-                x: [0, 40, -30, 0],
-                y: [0, -30, 20, 0],
-              }}
-              transition={{
-                duration: 18 + i * 4,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
-          ))}
-        </div>
+        <span className="baja-lace baja-lace-top" aria-hidden />
+        <span className="baja-lace baja-lace-bottom" aria-hidden />
 
         {/* Now playing column */}
         <div className="relative flex flex-col gap-4 z-10">
           <div className="flex gap-4 items-center">
-            {/* Vinyl cover */}
-            <div className="relative shrink-0">
-              <motion.div
-                className="rounded-full shadow-2xl relative overflow-hidden"
-                style={{
-                  width: "clamp(96px, 28vw, 156px)",
-                  height: "clamp(96px, 28vw, 156px)",
-                  background: activeTrack.gradient,
-                }}
-                animate={{
-                  rotate: isPlaying ? 360 : 0,
-                  scale: isPlaying ? [1, 1.02, 1] : 1,
-                }}
-                transition={{
-                  rotate: {
-                    duration: 14,
-                    repeat: isPlaying ? Infinity : 0,
-                    ease: "linear",
-                  },
-                  scale: {
-                    duration: 3,
-                    repeat: isPlaying ? Infinity : 0,
-                    ease: "easeInOut",
-                  },
-                }}
-              >
-                {/* Concentric grooves */}
-                <div
-                  className="absolute inset-0 rounded-full"
-                  style={{
-                    background:
-                      "repeating-radial-gradient(circle, rgba(0,0,0,0.18) 0 1.2px, transparent 1.2px 5px)",
-                  }}
-                />
-                {/* Inner label */}
-                <div
-                  className="absolute inset-0 m-auto rounded-full flex items-center justify-center shadow-inner"
-                  style={{
-                    width: 60,
-                    height: 60,
-                    background:
-                      "radial-gradient(circle at 30% 30%, rgba(255,255,255,0.18), rgba(0,0,0,0.6))",
-                  }}
-                >
-                  <div
-                    className="rounded-full bg-black flex items-center justify-center"
-                    style={{ width: 42, height: 42 }}
-                  >
-                    <Disc3 size={16} className="text-white/70" />
-                  </div>
-                </div>
-                {/* Reflection */}
-                <div
-                  className="absolute inset-0 rounded-full pointer-events-none"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 35%, rgba(0,0,0,0.25) 100%)",
-                  }}
-                />
-              </motion.div>
-              {/* Tone arm hint */}
-              <motion.div
-                className="absolute -top-1 -right-1 h-2 w-2 rounded-full"
-                style={{ background: activeTrack.accent }}
-                animate={{
-                  scale: isPlaying ? [1, 1.4, 1] : 1,
-                  opacity: isPlaying ? [0.6, 1, 0.6] : 0.4,
-                }}
-                transition={{ duration: 1.6, repeat: Infinity }}
-              />
+            <div className="baja-drum shrink-0">
+              <DrumHead />
             </div>
 
             <div className="min-w-0 flex-1">
@@ -336,7 +227,7 @@ const MusicPlayer = () => {
                   exit={{ opacity: 0, y: -12, filter: "blur(4px)" }}
                   transition={{ duration: 0.35, ease: "easeOut" }}
                 >
-                  <div className="text-[11px] uppercase tracking-wider opacity-60 flex items-center gap-2">
+                  <div className="text-xs uppercase tracking-wider opacity-90 flex items-center gap-2">
                     {isPlaying ? (
                       <>
                         <span className="flex items-end gap-0.5 h-3" aria-hidden>
@@ -365,7 +256,7 @@ const MusicPlayer = () => {
                   <div className="text-xl sm:text-2xl font-bold mt-1 truncate">
                     {activeTrack.title}
                   </div>
-                  <div className="text-sm opacity-70 truncate">
+                  <div className="text-sm opacity-90 truncate">
                     {activeTrack.artist} · {activeTrack.mood}
                   </div>
                 </motion.div>
@@ -380,9 +271,7 @@ const MusicPlayer = () => {
                   whileHover={{ scale: 1.05 }}
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs border transition-colors"
                   style={{
-                    borderColor: isFav
-                      ? activeTrack.accent
-                      : "rgba(255,255,255,0.18)",
+                    borderColor: isFav ? activeTrack.accent : "var(--line)",
                     background: isFav
                       ? `${activeTrack.accent}22`
                       : "transparent",
@@ -405,7 +294,7 @@ const MusicPlayer = () => {
                     {isFav ? t("music_favorited") : t("music_favorite")}
                   </span>
                 </motion.button>
-                <span className="hidden sm:inline-flex text-[11px] opacity-50 items-center gap-1">
+                <span className="hidden sm:inline-flex text-xs opacity-90 items-center gap-1">
                   <Sparkles size={11} />
                   {t("music_save_favorite_hint")}
                 </span>
@@ -414,13 +303,7 @@ const MusicPlayer = () => {
           </div>
 
           {/* Visualizer */}
-          <div
-            className="rounded-xl overflow-hidden border h-20 sm:h-24"
-            style={{
-              borderColor: "rgba(255,255,255,0.06)",
-              background: "rgba(0,0,0,0.3)",
-            }}
-          >
+          <div className="baja-strings rounded-xl overflow-hidden h-20 sm:h-24">
             <Visualizer
               analyserRef={analyserRef}
               isPlaying={isPlaying}
@@ -430,7 +313,7 @@ const MusicPlayer = () => {
 
           {/* Progress */}
           <div className="flex items-center gap-3 text-xs">
-            <span className="tabular-nums opacity-70 w-10 text-right">
+            <span className="tabular-nums opacity-90 w-10 text-right">
               {fmt(elapsed)}
             </span>
             <button
@@ -440,35 +323,26 @@ const MusicPlayer = () => {
               onMouseMove={onSeekHover}
               onMouseLeave={() => setHoverPct(null)}
               aria-label={t("music_seek")}
-              className="relative flex-1 h-2 rounded-full bg-white/10 overflow-visible cursor-pointer group"
+              className="relative flex-1 h-2 baja-seek rounded-full overflow-visible cursor-pointer"
             >
               <div
-                className="absolute inset-y-0 left-0 rounded-full overflow-hidden"
+                className="baja-fill absolute inset-y-0 left-0 rounded-full"
                 style={{ width: `${progress * 100}%` }}
-              >
-                <div
-                  className="absolute inset-0 rounded-full"
-                  style={{
-                    background: activeTrack.gradient,
-                    transition: isPlaying ? "all 100ms linear" : "all 200ms",
-                  }}
-                />
-              </div>
+              />
               {/* Hover preview */}
               {hoverPct != null && activeTrackId && (
                 <div
-                  className="absolute -top-7 -translate-x-1/2 px-1.5 py-0.5 rounded bg-black/80 text-white text-[10px] tabular-nums pointer-events-none"
+                  className="absolute -top-7 -translate-x-1/2 px-1.5 py-0.5 rounded bg-black/80 text-white text-xs tabular-nums pointer-events-none"
                   style={{ left: `${hoverPct * 100}%` }}
                 >
                   {fmt(hoverPct * effectiveDuration)}
                 </div>
               )}
               <motion.div
-                className="absolute top-1/2 -translate-y-1/2 h-3.5 w-3.5 rounded-full bg-white shadow ring-2"
+                className="absolute top-1/2 -translate-y-1/2 baja-knob h-3.5 w-3.5 rounded-full"
                 style={{
                   left: `calc(${progress * 100}% - 7px)`,
                   opacity: activeTrackId ? 1 : 0,
-                  ringColor: activeTrack.accent,
                   transition: isPlaying ? "left 100ms linear" : "left 200ms",
                 }}
                 animate={{
@@ -477,7 +351,7 @@ const MusicPlayer = () => {
                 transition={{ duration: 1.4, repeat: Infinity }}
               />
             </button>
-            <span className="tabular-nums opacity-70 w-10">
+            <span className="tabular-nums opacity-90 w-10">
               {fmt(effectiveDuration)}
             </span>
           </div>
@@ -490,8 +364,8 @@ const MusicPlayer = () => {
               aria-label={shuffle ? t("music_shuffle_on") : t("music_shuffle_off")}
               aria-pressed={shuffle}
               title={shuffle ? t("music_shuffle_on") : t("music_shuffle_off")}
-              className="p-2 rounded-full hover:bg-white/10 transition-colors"
-              style={{ color: shuffle ? activeTrack.accent : "inherit" }}
+              className="baja-icon p-2"
+              data-on={shuffle || undefined}
             >
               <Shuffle size={16} />
             </button>
@@ -500,7 +374,7 @@ const MusicPlayer = () => {
               type="button"
               onClick={prev}
               aria-label={t("music_prev")}
-              className="p-2 rounded-full hover:bg-white/10 transition-colors"
+              className="baja-icon p-2"
             >
               <SkipBack size={20} />
             </button>
@@ -511,14 +385,12 @@ const MusicPlayer = () => {
               aria-label={isPlaying ? t("music_pause") : t("music_play")}
               whileHover={{ scale: 1.06 }}
               whileTap={{ scale: 0.92 }}
-              className="relative h-14 w-14 rounded-full flex items-center justify-center text-white shadow-xl"
-              style={{ background: activeTrack.gradient }}
+              className="baja-play relative h-14 w-14 rounded-full flex items-center justify-center"
             >
               <motion.span
-                className="absolute inset-0 rounded-full"
-                style={{ background: activeTrack.gradient, opacity: 0.6 }}
+                className="baja-ring absolute inset-0 rounded-full"
                 animate={{
-                  scale: isPlaying ? [1, 1.4, 1] : 1,
+                  scale: isPlaying ? [1, 1.18, 1] : 1,
                   opacity: isPlaying ? [0.45, 0, 0.45] : 0,
                 }}
                 transition={{
@@ -559,7 +431,7 @@ const MusicPlayer = () => {
               type="button"
               onClick={next}
               aria-label={t("music_next")}
-              className="p-2 rounded-full hover:bg-white/10 transition-colors"
+              className="baja-icon p-2"
             >
               <SkipForward size={20} />
             </button>
@@ -569,8 +441,8 @@ const MusicPlayer = () => {
               onClick={cycleRepeat}
               aria-label={t(`music_repeat_${repeat}`)}
               title={t(`music_repeat_${repeat}`)}
-              className="p-2 rounded-full hover:bg-white/10 transition-colors"
-              style={{ color: repeat !== "off" ? activeTrack.accent : "inherit" }}
+              className="baja-icon p-2"
+              data-on={repeat !== "off" || undefined}
             >
               {repeat === "one" ? <Repeat1 size={16} /> : <Repeat size={16} />}
             </button>
@@ -580,7 +452,7 @@ const MusicPlayer = () => {
                 type="button"
                 onClick={toggleMute}
                 aria-label={muted ? t("music_unmute") : t("music_mute")}
-                className="p-2 rounded-full hover:bg-white/10 transition-colors"
+                className="baja-icon p-2"
               >
                 {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
               </button>
@@ -591,7 +463,7 @@ const MusicPlayer = () => {
                 step={0.01}
                 value={muted ? 0 : volume}
                 onChange={(e) => setVolume(Number(e.target.value))}
-                className="w-24 accent-(--primary)"
+                className="baja-volume w-24"
                 aria-label={t("music_volume")}
               />
             </div>
@@ -599,11 +471,10 @@ const MusicPlayer = () => {
         </div>
 
         {/* Playlist column */}
-        <div className="relative z-10">
+        <div className="baja-side relative z-10">
           {/* Filter tabs */}
           <div
-            className="relative flex items-center gap-1 mb-3 p-1 rounded-full"
-            style={{ background: "rgba(255,255,255,0.06)" }}
+            className="baja-tabs relative flex items-center gap-1 mb-3 p-1 rounded-full"
           >
             {[
               { id: "all", label: t("music_filter_all"), icon: ListMusic, count: TRACKS.length },
@@ -622,13 +493,12 @@ const MusicPlayer = () => {
                   type="button"
                   onClick={() => setFilter(tab.id)}
                   className="relative flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors z-10"
-                  style={{ color: isActive ? "#fff" : "rgba(255,255,255,0.7)" }}
+                  style={{ color: isActive ? "#2a1208" : "inherit" }}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="music-filter-pill"
-                      className="absolute inset-0 rounded-full"
-                      style={{ background: activeTrack.accent }}
+                      className="baja-brass absolute inset-0 rounded-full"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -638,14 +508,14 @@ const MusicPlayer = () => {
                       fill={tab.id === "favorites" && favorites.count > 0 ? "currentColor" : "transparent"}
                     />
                     <span>{tab.label}</span>
-                    <span className="text-[10px] opacity-70">{tab.count}</span>
+                    <span className="text-xs opacity-90">{tab.count}</span>
                   </span>
                 </button>
               );
             })}
           </div>
 
-          <ul className="flex flex-col gap-1 max-h-85 overflow-y-auto pr-1">
+          <ul className="baja-list flex flex-col gap-1 max-h-85 overflow-y-auto pr-1">
             <AnimatePresence initial={false}>
               {visibleTracks.map((tr, i) => {
                 const isActive = tr.id === activeTrack.id;
@@ -664,33 +534,26 @@ const MusicPlayer = () => {
                     }}
                   >
                     <div
-                      className={`group relative w-full flex items-center gap-3 px-3 py-2 rounded-xl transition-colors cursor-pointer ${
-                        isActive
-                          ? "bg-white/10 text-white"
-                          : "hover:bg-white/5 text-white"
-                      }`}
+                      className="baja-row group relative w-full flex items-center gap-3 px-3 py-2 rounded-xl cursor-pointer"
+                      data-active={isActive || undefined}
                       onClick={() => playTrack(tr)}
                     >
                       <motion.div
-                        className="w-10 h-10 shrink-0 rounded-lg shadow-md relative overflow-hidden"
-                        style={{ background: tr.gradient }}
+                        className="baja-tile w-10 h-10 shrink-0 rounded-lg p-1"
+                        style={{ "--tile": tr.cloth }}
                         whileHover={{ scale: 1.05 }}
                       >
-                        {isActive && isPlaying && (
-                          <div className="absolute inset-0 flex items-center justify-center">
-                            <Disc3 size={18} className="text-white/90 animate-spin" />
-                          </div>
-                        )}
+                        <Instrument name={tr.instrument} />
                       </motion.div>
                       <div className="min-w-0 flex-1">
                         <div className="text-sm font-semibold truncate">
                           {tr.title}
                         </div>
-                        <div className="text-[11px] opacity-60 truncate">
+                        <div className="text-xs opacity-90 truncate">
                           {tr.mood}
                         </div>
                       </div>
-                      <div className="text-[11px] tabular-nums opacity-70 shrink-0">
+                      <div className="text-xs tabular-nums opacity-90 shrink-0">
                         {fmt(tr.duration)}
                       </div>
                       <motion.button
@@ -704,7 +567,7 @@ const MusicPlayer = () => {
                         aria-label={fav ? t("music_unfavorite") : t("music_favorite")}
                         aria-pressed={fav}
                         className={`shrink-0 p-1 rounded-full transition-opacity ${
-                          fav || isActive ? "opacity-100" : "opacity-40 group-hover:opacity-100"
+                          fav || isActive ? "opacity-100" : "opacity-70 group-hover:opacity-100"
                         }`}
                         style={{ color: fav ? tr.accent : "currentColor" }}
                       >
@@ -723,7 +586,7 @@ const MusicPlayer = () => {
               <motion.li
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="px-4 py-8 text-center text-sm opacity-60"
+                className="px-4 py-8 text-center text-sm opacity-90"
               >
                 <Heart size={20} className="mx-auto mb-2 opacity-50" />
                 {t("music_no_favorites")}
@@ -733,7 +596,7 @@ const MusicPlayer = () => {
         </div>
       </motion.div>
 
-      <p className="text-center text-xs opacity-50 mt-4">
+      <p className="mx-auto mt-4 w-fit rounded-full bg-black/60 px-4 py-1 text-center text-xs">
         {t("music_footer_note")}
       </p>
     </section>

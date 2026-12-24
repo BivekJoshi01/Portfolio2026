@@ -1,4 +1,5 @@
 import LRCallerTune from "../../assets/songs/LRCallerTune.mp3";
+import { scheduleDhimeStep } from "./dhimeBaja";
 
 // Note frequencies (Hz) for the chord library
 const N = {
@@ -29,14 +30,30 @@ const N = {
   As4: 466.16,
 };
 
+// accent colours small details, cloth is the lacquer of the drum and the tile,
+// instrument is drawn on the tile, see Instruments.jsx
+// The first track is the one Play starts with
 export const TRACKS = [
+  {
+    id: "dhime-baja",
+    title: "Dhime Baja",
+    artist: "Bivek Synth",
+    mood: "jatra · festive",
+    accent: "#ffb52e",
+    cloth: "#7d2a26",
+    instrument: "dhime",
+    schedule: scheduleDhimeStep,
+    duration: 81.92, // four phrases of eight bars
+    chordSecs: 0.16, // one step
+  },
   {
     id: "lr-caller",
     title: "LR Caller Tune",
     artist: "Legal Remit",
     mood: "signature · brand",
-    gradient: "linear-gradient(135deg, #0ea5e9 0%, #6366f1 50%, #a855f7 100%)",
-    accent: "#6366f1",
+    accent: "#ff8a9f",
+    cloth: "#7d2430",
+    instrument: "ponga",
     src: LRCallerTune,
     duration: 30,
   },
@@ -45,8 +62,9 @@ export const TRACKS = [
     title: "Lofi Sunrise",
     artist: "Bivek Synth",
     mood: "warm · ambient",
-    gradient: "linear-gradient(135deg, #fbbf24 0%, #f97316 45%, #ec4899 100%)",
-    accent: "#f97316",
+    accent: "#ffb52e",
+    cloth: "#87500f",
+    instrument: "muhali",
     waveform: "sine",
     duration: 90,
     chordSecs: 2.4,
@@ -63,8 +81,9 @@ export const TRACKS = [
     title: "Synthwave Drive",
     artist: "Bivek Synth",
     mood: "retro · driving",
-    gradient: "linear-gradient(135deg, #a21caf 0%, #6366f1 50%, #06b6d4 100%)",
-    accent: "#a21caf",
+    accent: "#ff9264",
+    cloth: "#7d2a18",
+    instrument: "damphu",
     waveform: "sawtooth",
     duration: 90,
     chordSecs: 1.6,
@@ -81,8 +100,9 @@ export const TRACKS = [
     title: "Forest Lake",
     artist: "Bivek Synth",
     mood: "soft · meditative",
-    gradient: "linear-gradient(135deg, #10b981 0%, #14b8a6 50%, #0ea5e9 100%)",
-    accent: "#10b981",
+    accent: "#a5cf8c",
+    cloth: "#2f4d2e",
+    instrument: "sarangi",
     waveform: "triangle",
     duration: 90,
     chordSecs: 3.2,
@@ -99,8 +119,9 @@ export const TRACKS = [
     title: "Night Ride",
     artist: "Bivek Synth",
     mood: "dark · pulsing",
-    gradient: "linear-gradient(135deg, #1e293b 0%, #6d28d9 60%, #db2777 100%)",
-    accent: "#6d28d9",
+    accent: "#a9bbf2",
+    cloth: "#28325f",
+    instrument: "bhusya",
     waveform: "square",
     duration: 90,
     chordSecs: 1.2,

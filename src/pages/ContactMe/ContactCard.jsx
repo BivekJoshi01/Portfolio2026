@@ -37,7 +37,7 @@ const ContactCard = ({ compact = false }) => {
     <form onSubmit={onSubmit} className={`contact-form ${compact ? "contact-form-compact" : ""}`}>
       <div>
         <h3 className="text-2xl sm:text-3xl font-extrabold leading-tight">{t("contact_form_title")}</h3>
-        {!compact && <p className="mt-1 opacity-75">{t("contact_form_intro")}</p>}
+        {!compact && <p className="mt-1 opacity-90">{t("contact_form_intro")}</p>}
       </div>
 
       <fieldset>
@@ -119,7 +119,7 @@ const ContactCard = ({ compact = false }) => {
               </button>
             </div>
           ) : (
-            <p className="opacity-70">{t("contact_send_hint")}</p>
+            <p className="opacity-90">{t("contact_send_hint")}</p>
           )}
         </div>
       </div>

@@ -6,7 +6,12 @@ const ProfileCard = () => {
   const { t } = useTranslation();
   return (
     <div
-      style={{ width: "100%", height: "auto", position: "relative" }}
+      style={{
+        width: "100%",
+        height: "auto",
+        position: "relative",
+        backgroundColor: "color-mix(in srgb, var(--card) 80%, transparent)",
+      }}
       className="
       bg-linear-to-tr
       from-[#6a4be0]/20
@@ -40,12 +45,13 @@ const ProfileCard = () => {
         className="
           relative
           px-5 sm:px-6 md:px-8
-          py-7 sm:py-8 md:py-10
+          pt-7 sm:pt-8 md:pt-10
+          pb-12 lg:pb-10
           overflow-hidden
         "
       >
         {/* Header */}
-        <div className="flex items-center gap-2 text-xs mb-5 md:mb-6">
+        <div className="flex items-center gap-2 text-sm mb-5 md:mb-6">
           <span className="relative flex h-3 w-3">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-3 w-3 bg-green-600"></span>
@@ -118,7 +124,7 @@ const ProfileCard = () => {
         <p
           className="
             text-center
-            text-xs sm:text-sm
+            text-sm sm:text-base
             mb-5 md:mb-6
           "
         >
@@ -133,12 +139,12 @@ const ProfileCard = () => {
               className="
                 px-3 sm:px-4
                 py-1 sm:py-1.5
-                text-[11px] sm:text-xs
+                text-xs sm:text-sm
                 rounded-full
-                bg-white/70 backdrop-blur-md
-                border border-white/60
+                bg-(--card)
+                border border-(--card-border)
                 shadow-sm
-                text-gray-700
+                font-medium text-(--text)
               "
             >
               {skill}

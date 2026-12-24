@@ -207,7 +207,7 @@ const Loader = ({ onComplete, waitFor, sun = false }) => {
             <motion.p
               key={quoteIndex}
               initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 0.6, y: 0 }}
+              animate={{ opacity: 0.9, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.3, ease: "easeOut" }}
               className="text-sm tracking-wide text-(--text) text-center"
@@ -219,7 +219,7 @@ const Loader = ({ onComplete, waitFor, sun = false }) => {
       </div>
 
       {/* Bottom Credit */}
-      <div className="absolute bottom-8 text-(--text) opacity-40 text-[10px] tracking-[0.5em] uppercase">
+      <div className="absolute bottom-8 text-(--text) opacity-75 text-xs tracking-[0.5em] uppercase">
         {t("myFullName")} • {new Date().getFullYear()}
       </div>
     </div>

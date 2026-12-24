@@ -128,7 +128,7 @@ const AppRoutes = () => {
                   path="about-me"
                   element={
                     <div className="flex flex-col gap-3">
-                      <div className="mt-30">
+                      <div className="mt-24 lg:mt-30">
                         <AboutMe />
                       </div>
                       <AboutMoreInfo />

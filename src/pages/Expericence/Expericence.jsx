@@ -54,7 +54,7 @@ const Experience = () => {
 
   return (
     <div
-      className="min-w-0 mt-32 mb-20 md:mt-50 md:pl-24 md:mb-50"
+      className="legible min-w-0 mt-28 mb-20 md:mt-50 md:pl-24 md:mb-50"
       style={{ minHeight: "90vh", display: "flex", alignItems: "center" }}
     >
       <section className="experience-section min-w-0" ref={sectionRef} id="experience">
@@ -71,7 +71,7 @@ const Experience = () => {
               {t("experience_title_role")}
             </span>
           </h2>
-          <div>
+          <div className="max-w-3xl text-base leading-relaxed sm:text-lg">
             {t("experience_intro", {
               years: YEARS_OF_EXPERIENCE.toLocaleString(
                 i18n.language === "np" ? "en-u-nu-deva" : "en",
@@ -79,7 +79,7 @@ const Experience = () => {
             })}
           </div>
 
-          <div className="relative pl-8 md:pl-12 mt-20">
+          <div className="relative pl-8 md:pl-12 mt-12 md:mt-20">
             <div className="timeline-line">
               <div
                 ref={progressRef}

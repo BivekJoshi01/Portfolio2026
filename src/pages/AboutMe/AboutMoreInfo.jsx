@@ -7,7 +7,7 @@ const AboutMoreInfo = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="px-5 sm:px-6">
+    <div className="legible px-5 sm:px-6">
       <div className="my-6">
         <h2
           className="

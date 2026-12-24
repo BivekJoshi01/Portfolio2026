@@ -1,0 +1,130 @@
+/* The player is built like the dhime drums of the band below it: a lacquered
+   body, cream lacing between brass bands, brass fittings. --cloth and --accent
+   come from the playing track, see tracks.js */
+.baja {
+  --brass: #e0a83a;
+  --brass-light: #ffdf94;
+  --brass-dark: #8a5a16;
+  --cream: #f8ecd6;
+  --line: rgba(224, 168, 58, 0.28);
+  color: var(--cream);
+  border: 1px solid var(--brass-dark);
+  background:
+    radial-gradient(80% 90% at 12% 0%, color-mix(in srgb, var(--cloth) 50%, transparent), transparent 75%),
+    repeating-linear-gradient(91deg, rgba(255, 214, 160, 0.025) 0 1px, transparent 1px 5px, rgba(0, 0, 0, 0.1) 5px 6px, transparent 6px 13px),
+    linear-gradient(#2c1413, #190b0d);
+  box-shadow:
+    0 24px 60px -20px rgba(0, 0, 0, 0.75),
+    inset 0 0 50px rgba(0, 0, 0, 0.4);
+  transition: --cloth 0.8s;
+}
+
+/* Animates the cloth colour from one track to the next */
+@property --cloth {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #7d2a26;
+}
+
+.baja-lace {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 15px;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 11'%3E%3Cpath d='M0 0.5L11 10.5L22 0.5' fill='none' stroke='%23f0dcc0' stroke-width='1.3'/%3E%3C/svg%3E") center / 22px 11px,
+    var(--cloth);
+  background-repeat: round no-repeat, repeat;
+  border-bottom: 2px solid var(--brass);
+}
+.baja-lace-top { top: 0; }
+.baja-lace-bottom { bottom: 0; transform: scaleY(-1); }
+
+/* Drumhead: the laced rim turns slowly, the skin gives under each beat */
+.baja-drum {
+  width: clamp(96px, 28vw, 156px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+.baja-drum svg { display: block; width: 100%; height: 100%; }
+.baja-rim { animation: baja-turn 24s linear infinite paused; }
+.baja-skin { animation: baja-beat 1.28s ease-out infinite paused; }
+.baja-ripple { opacity: 0; }
+[data-playing] :is(.baja-rim, .baja-skin) { animation-play-state: running; }
+[data-playing] .baja-ripple { animation: baja-ripple 1.28s ease-out infinite; }
+
+@keyframes baja-turn { to { transform: rotate(360deg); } }
+@keyframes baja-beat {
+  0%, 45%, 100% { transform: scale(1); }
+  8% { transform: scale(0.975); }
+  22% { transform: scale(1.008); }
+}
+@keyframes baja-ripple {
+  0% { transform: scale(0.45); opacity: 0.6; }
+  80%, 100% { transform: scale(1); opacity: 0; }
+}
+
+/* Sound box behind the strings */
+.baja-strings {
+  border: 1px solid var(--line);
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.26));
+  box-shadow: inset 0 3px 12px rgba(0, 0, 0, 0.5);
+}
+
+.baja-brass {
+  color: #2a1208;
+  background: linear-gradient(160deg, var(--brass-light), var(--brass) 50%, #b87a20);
+}
+
+.baja-seek { background: rgba(248, 236, 214, 0.16); }
+.baja-fill { background: linear-gradient(90deg, #b87a20, var(--brass-light)); }
+.baja-knob {
+  background: radial-gradient(circle at 35% 30%, #fff6dc, var(--brass) 70%);
+  box-shadow: 0 0 0 2px #2c1413, 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Play is a bhusya cymbal: beaten rings around a raised boss */
+.baja-play {
+  color: #2a1208;
+  background:
+    radial-gradient(circle, var(--brass-light) 0 36%, rgba(90, 50, 8, 0.55) 38%, transparent 42%),
+    repeating-radial-gradient(circle, rgba(90, 50, 8, 0.24) 0 1px, transparent 1px 4px),
+    conic-gradient(from 40deg, #ffe7a8, #c98a26, #ffdf94, #b87a20, #ffe7a8);
+  box-shadow: 0 0 0 1px var(--brass-dark), 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+.baja-ring { border: 2px solid var(--brass-light); }
+
+.baja-icon { border-radius: 999px; transition: background-color 0.2s, color 0.2s; }
+.baja-icon:hover { background: rgba(224, 168, 58, 0.16); color: var(--brass-light); }
+.baja-icon[data-on] { color: var(--brass-light); background: rgba(224, 168, 58, 0.2); }
+
+.baja-volume { accent-color: var(--brass); color-scheme: dark; }
+
+.baja-tabs { border: 1px solid var(--line); background: rgba(0, 0, 0, 0.3); }
+
+.baja-list { scrollbar-width: thin; scrollbar-color: var(--brass-dark) transparent; }
+.baja-row { border: 1px solid transparent; transition: background-color 0.2s, border-color 0.2s; }
+.baja-row:hover { background: rgba(224, 168, 58, 0.08); }
+.baja-row[data-active] { background: rgba(224, 168, 58, 0.13); border-color: var(--line); }
+
+.baja-tile {
+  border: 1px solid var(--brass-dark);
+  background: radial-gradient(circle at 35% 25%, rgba(255, 223, 148, 0.2), transparent 65%), var(--tile);
+}
+[data-playing] .baja-row[data-active] .baja-tile svg { animation: baja-sway 1.28s ease-in-out infinite; }
+@keyframes baja-sway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+.baja :is(button, input):focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+
+@media (min-width: 1024px) {
+  .baja-side { border-left: 1px solid var(--line); padding-left: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .baja :is(.baja-rim, .baja-skin, .baja-ripple, .baja-tile svg) { animation: none !important; }
+}

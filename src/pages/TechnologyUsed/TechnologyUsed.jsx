@@ -172,8 +172,9 @@ const Sphere = () => {
               )}
               <Text
                 position={[0, hoveredItem === i ? -1 : -0.6, 0]}
-                fontSize={0.3}
-                color={tech.color}
+                fontSize={0.36}
+                // Many brand colours are too dark to read on the night sky
+                color="#f4f0ff"
                 anchorX="center"
                 anchorY="top"
                 outlineWidth={0.02}

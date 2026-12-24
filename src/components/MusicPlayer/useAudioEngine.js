@@ -98,53 +98,29 @@ export const useAudioEngine = ({ onEnded } = {}) => {
     if (!isActiveRef.current) return;
     const ctx = ctxRef.current;
     const track = trackRef.current;
-    if (!ctx || !track || !track.chords) return;
+    if (!ctx || !track || !(track.chords || track.schedule)) return;
 
     const horizon = ctx.currentTime + 0.4;
     while (nextChordTimeRef.current < horizon) {
-      const chord = track.chords[chordIdxRef.current % track.chords.length];
-      scheduleChord(
-        ctx,
-        masterRef.current,
-        chord,
-        nextChordTimeRef.current,
-        track.chordSecs,
-        track.waveform,
-        track.bass
-      );
+      const when = nextChordTimeRef.current;
+      if (track.schedule) {
+        track.schedule(ctx, masterRef.current, chordIdxRef.current, when, track.chordSecs);
+      } else {
+        const chord = track.chords[chordIdxRef.current % track.chords.length];
+        scheduleChord(
+          ctx,
+          masterRef.current,
+          chord,
+          when,
+          track.chordSecs,
+          track.waveform,
+          track.bass
+        );
+      }
       nextChordTimeRef.current += track.chordSecs;
       chordIdxRef.current += 1;
     }
     schedulerTimerRef.current = setTimeout(proceduralTick, 80);
-  }, []);
-
-  const startProcedural = useCallback(
-    (track, fromSeconds = 0) => {
-      const ctx = ensureContext();
-      if (ctx.state === "suspended") ctx.resume();
-
-      stopScheduler();
-      trackRef.current = track;
-      modeRef.current = "procedural";
-      chordIdxRef.current = Math.floor(fromSeconds / track.chordSecs);
-      nextChordTimeRef.current = ctx.currentTime + 0.05;
-      startedAtRef.current = ctx.currentTime - fromSeconds;
-      elapsedAtPauseRef.current = fromSeconds;
-      isActiveRef.current = true;
-      setDuration(track.duration || 90);
-      proceduralTick();
-    },
-    [ensureContext, stopScheduler, proceduralTick]
-  );
-
-  // ---------- File ----------
-  const ensureAudioElement = useCallback(() => {
-    if (audioElRef.current) return audioElRef.current;
-    const el = new Audio();
-    el.crossOrigin = "anonymous";
-    el.preload = "auto";
-    audioElRef.current = el;
-    return el;
   }, []);
 
   const detachFileEndedHandler = useCallback(() => {
@@ -165,6 +141,36 @@ export const useAudioEngine = ({ onEnded } = {}) => {
     }
     detachFileEndedHandler();
   }, [detachFileEndedHandler]);
+
+  const startProcedural = useCallback(
+    (track, fromSeconds = 0) => {
+      const ctx = ensureContext();
+      if (ctx.state === "suspended") ctx.resume();
+
+      stopScheduler();
+      stopFile();
+      trackRef.current = track;
+      modeRef.current = "procedural";
+      chordIdxRef.current = Math.floor(fromSeconds / track.chordSecs);
+      nextChordTimeRef.current = ctx.currentTime + 0.05;
+      startedAtRef.current = ctx.currentTime - fromSeconds;
+      elapsedAtPauseRef.current = fromSeconds;
+      isActiveRef.current = true;
+      setDuration(track.duration || 90);
+      proceduralTick();
+    },
+    [ensureContext, stopScheduler, stopFile, proceduralTick]
+  );
+
+  // ---------- File ----------
+  const ensureAudioElement = useCallback(() => {
+    if (audioElRef.current) return audioElRef.current;
+    const el = new Audio();
+    el.crossOrigin = "anonymous";
+    el.preload = "auto";
+    audioElRef.current = el;
+    return el;
+  }, []);
 
   const startFile = useCallback(
     (track, fromSeconds = 0) => {

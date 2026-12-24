@@ -43,11 +43,11 @@ const Projects = () => {
       style={{ height: held ? `calc(99vh + ${length}px)` : undefined }}
     >
       <div
-        className={`w-full flex items-center justify-center px-4 sm:px-6 pt-20 lg:pt-0 ${
+        className={`w-full flex items-center justify-center px-4 sm:px-6 pt-20 lg:pt-0 lg:[@media(max-height:800px)]:pt-20 ${
           held ? "sticky top-0 h-[99vh]" : "min-h-[99vh]"
         }`}
       >
-        <div className="w-full min-w-0 relative">
+        <div className="legible w-full min-w-0 relative">
           {/* Header */}
           <h2
             className="
@@ -66,20 +66,20 @@ const Projects = () => {
           </p>
 
           {/* Filters + Navigation */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div className="flex items-center justify-between gap-3 mb-4">
             <ProjectFilter active={activeCategory} onChange={setActiveCategory} />
 
-            <div className="flex gap-2 sm:gap-3">
+            <div className="flex shrink-0 gap-2 sm:gap-3">
               <button
                 onClick={() => step(-1)}
-                className="bg-(--primary) text-white rounded-full p-2 font-bold"
+                className="bg-(--primary) text-white rounded-full p-3 font-bold sm:p-2"
                 aria-label={t("projects_prev")}
               >
                 <ChevronLeft size={16} />
               </button>
               <button
                 onClick={() => step(1)}
-                className="bg-(--primary) text-white rounded-full p-2 font-bold"
+                className="bg-(--primary) text-white rounded-full p-3 font-bold sm:p-2"
                 aria-label={t("projects_next")}
               >
                 <ChevronRight size={16} />
@@ -97,6 +97,7 @@ const Projects = () => {
           >
             <motion.div
               ref={trackRef}
+              data-cards-track
               style={{ x, touchAction: held ? "pan-y" : undefined }}
               className={`flex gap-5 ${held ? "cursor-grab active:cursor-grabbing select-none" : ""}`}
               onPan={held ? (_, info) => moveBy(-info.delta.x) : undefined}
