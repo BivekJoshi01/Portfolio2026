@@ -60,21 +60,6 @@ const Vs404 = lazy(
 
 const NotFound = lazy(() => import("../pages/NotFound.jsx"));
 
-// ---------- Private Docs ----------
-const MyPrivateDocument = lazyPage(
-  () =>
-    import(
-      "../pages/MyPrivateDocument/MyPrivateDocument.jsx"
-    ),
-);
-
-const AccessDocument = lazyPage(
-  () =>
-    import(
-      "../pages/MyPrivateDocument/AccessDocument.jsx"
-    ),
-);
-
 // Start downloading the landing page's chunk while the intro loader plays.
 const preloadInitialPage = () => {
   const segment = window.location.hash.match(/^#\/?([^/?#]*)/)?.[1] ?? "";
@@ -85,8 +70,6 @@ const preloadInitialPage = () => {
     experience: [Experience],
     "contact-me": [ContactMe],
     "vs-profile": [VSLayout],
-    documents: [MyPrivateDocument],
-    accessDoc: [AccessDocument],
   };
   return Promise.all((pages[segment] ?? []).map((page) => page.preload()));
 };
@@ -159,16 +142,6 @@ const AppRoutes = () => {
                 <Route
                   path="contact-me"
                   element={<ContactMe />}
-                />
-
-                <Route
-                  path="accessDoc"
-                  element={<AccessDocument />}
-                />
-
-                <Route
-                  path="documents"
-                  element={<MyPrivateDocument />}
                 />
 
                 <Route path="*" element={<NotFound />} />
