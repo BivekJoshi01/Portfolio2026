@@ -65,6 +65,10 @@ const ProjectsPage = () => {
   const { t } = useTranslation();
   const shown = ProjectList.filter((p) => category === "All" || p.category === category);
 
+  // One wide window first keeps the last row full; if one is still left over, widen it too
+  const isWide = (i) =>
+    category === "All" && (i === 0 || (i === shown.length - 1 && (shown.length - 1) % 3 === 1));
+
   return (
     <div className="w-full px-4 sm:px-6 pt-28 pb-[18vh]">
       <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-3">
@@ -81,8 +85,7 @@ const ProjectsPage = () => {
       <ul className="mt-9 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
         <AnimatePresence mode="popLayout" initial={false}>
           {shown.map((project, i) => (
-            // One wide window first keeps the last row full
-            <Window key={project.title} project={project} index={i} wide={category === "All" && i === 0} />
+            <Window key={project.title} project={project} index={i} wide={isWide(i)} />
           ))}
         </AnimatePresence>
       </ul>

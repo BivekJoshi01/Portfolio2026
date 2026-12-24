@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2000" viewBox="0 0 1200 2000">
+<!-- Stand-in title card: replace with a real screenshot (FlyLumbiniLand.webp) -->
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12315c"/><stop offset=".5" stop-color="#3f7fb5"/><stop offset="1" stop-color="#f3c98b"/></linearGradient></defs>
+<rect width="1200" height="2000" fill="url(#s)"/>
+<path d="M120 640Q600 380 1080 560" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-dasharray="4 20" stroke-linecap="round"/>
+<g fill="#fff" font-family="Arial, Helvetica, sans-serif" text-anchor="middle"><text x="600" y="270" font-size="120" font-weight="700">Fly Lumbini</text><text x="600" y="350" font-size="48" opacity=".85">Flight ticketing</text></g>
+</svg>

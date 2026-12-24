@@ -13,6 +13,13 @@ export const PROJECTS = [
     url: "https://legalremit.com",
   },
   {
+    title: "Fly Lumbini",
+    category: "Web",
+    stack: [],
+    summary: "Flight ticketing website from the Legal Remit group.",
+    url: "https://flylumbini.com",
+  },
+  {
     title: "BreastScan",
     category: "Web",
     stack: ["Next.js", "TypeScript", "Express", "MySQL"],

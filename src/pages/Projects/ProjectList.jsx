@@ -11,6 +11,7 @@ import BreastScanLand from "../../assets/projects/BreastScanLand.webp";
 import InvestCareLand from "../../assets/projects/InvestCareLand.webp";
 import ProbityLand from "../../assets/projects/ProbityLand.webp";
 import ArdentLand from "../../assets/projects/ArdentLand.webp";
+import FlyLumbiniLand from "../../assets/projects/FlyLumbiniLand.svg";
 /*----------------------------LOGO---------------------------------------*/
 import LRLogo from "../../assets/Office/CompanyLogo/LRLogo.svg";
 import BizarreLogo from "../../assets/Office/CompanyLogo/BizarreLogo.png";
@@ -24,6 +25,7 @@ import BreastScanLogo from "../../assets/Office/CompanyLogo/BreastScanLogo.png";
 import InvestCareLogo from "../../assets/Office/CompanyLogo/InvestCareLogo.svg";
 import ProbityLogo from "../../assets/Office/CompanyLogo/ProbityLogo.svg";
 import ArdentLogo from "../../assets/Office/CompanyLogo/ArdentLogo.svg";
+import FlyLumbiniLogo from "../../assets/Office/CompanyLogo/FlyLumbiniLogo.svg";
 
 export const ProjectList = [
   {
@@ -35,6 +37,16 @@ export const ProjectList = [
     companyLogo: LRLogo,
     category: "Fintech",
     tags: ["React", "Node.js", "Payments"],
+  },
+  {
+    title: "Fly Lumbini",
+    info: "Flight Ticketing Website",
+    description: "Flight ticketing from the Legal Remit group",
+    img: FlyLumbiniLand,
+    redirect_url: "https://flylumbini.com/",
+    companyLogo: FlyLumbiniLogo,
+    category: "Web",
+    tags: ["Flights", "Ticketing", "Travel"],
   },
   {
     title: "BreastScan",
