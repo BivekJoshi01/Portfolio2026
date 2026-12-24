@@ -1,9 +1,10 @@
 /* Opening of the home page, once per load. While things load the scene stands
    still at noon, the sun in the middle of the screen and only the logo above it
-   (data-intro="wait"). Then
-   the sun goes down to its place and day turns to dusk (0.3-3.6s), the chariot
-   is pulled in from the left (2.8-6.8s), the greeting comes line by line (6.2s)
-   and last the terminal (8.2s). Each keyframe only says where a thing comes
+   (data-intro="wait"), and nobody is there yet. Then
+   the sun goes down to its place and day turns to dusk (0.3-5.1s), people
+   walk in one by one from both sides (0.4-16s), the chariot is pulled in from the
+   left (3.8-8.4s), the greeting comes line by line (7.4s) and last the terminal
+   (9.4s). Each keyframe only says where a thing comes
    from, so it ends exactly in its normal place. See useHeroIntro.js. */
 
 :root[data-intro="wait"] :is(.jatra, .hero-stage) *,
@@ -41,22 +42,22 @@
     radial-gradient(75vh 75vh at 50% 50%, rgba(255, 250, 220, 0.95), rgba(255, 244, 190, 0.35) 45%, transparent),
     linear-gradient(#2f8fe0, #7cc4f5 48%, #d5eefb 78%, #fdf0cc);
   opacity: 0;
-  animation: hero-day 2.6s 0.5s ease-in-out both;
+  animation: hero-day 4s 0.7s ease-in-out both;
 }
 
 /* The golden hour in between */
 .jatra-day::after {
   background: linear-gradient(#6a4a86, #d9705a 45%, #ffb45c 80%, #ffd58a);
   opacity: 0;
-  animation: hero-gold 3.1s 0.5s ease-in-out both;
+  animation: hero-gold 4.6s 0.7s ease-in-out both;
 }
 
 /* Across and down at different paces, which makes the path an arc */
 :root[data-intro] .jatra-sun {
   animation:
-    hero-sun-across 3.2s 0.3s cubic-bezier(0.4, 0, 0.3, 1) both,
-    hero-sun-down 3.2s 0.3s cubic-bezier(0.6, 0, 0.4, 1) both,
-    hero-sun-size 3.2s 0.3s ease-in-out both;
+    hero-sun-across 4.8s 0.3s cubic-bezier(0.4, 0, 0.3, 1) both,
+    hero-sun-down 4.8s 0.3s cubic-bezier(0.6, 0, 0.4, 1) both,
+    hero-sun-size 4.8s 0.3s ease-in-out both;
   animation-composition: add, add, replace;
 }
 
@@ -71,7 +72,7 @@
     0 0 5vh 2vh rgba(255, 246, 190, 0.95),
     0 0 22vh 12vh rgba(255, 236, 150, 0.6);
   opacity: 0;
-  animation: hero-day 2.8s 0.5s ease-in-out both;
+  animation: hero-day 4.2s 0.7s ease-in-out both;
 }
 
 /* The same temples in the sun, on top of the evening ones: brick, tile and gilt,
@@ -91,12 +92,20 @@
 
 .jatra .jatra-skyline-day {
   opacity: 0;
-  animation: hero-day 2.8s 0.5s ease-in-out both;
+  animation: hero-day 4.2s 0.7s ease-in-out both;
 }
 
 :root[data-intro] .jatra-crowd {
   will-change: transform, filter;
-  animation: hero-daylight-crowd 2.8s 0.5s ease-in-out both;
+  animation: hero-daylight-crowd 4.2s 0.7s ease-in-out both;
+}
+
+/* The square is empty at first and fills up one by one, everybody walking to their
+   own place from just off the screen: see walk in Crowd.jsx */
+:root[data-intro] .crowd-comes {
+  animation:
+    hero-come var(--walk) var(--start) cubic-bezier(0.4, 0.4, 0.7, 1) both,
+    hero-step calc(var(--walk) / var(--steps)) var(--start) ease-in-out var(--steps);
 }
 
 /* By day only the logo, at the top in the middle. It moves to its place at dusk
@@ -104,15 +113,15 @@
 :root[data-intro] .hero-logo {
   /* Half the bar (max-w-7xl, less its padding), then back by half the logo */
   --middle: calc((min(100vw, 80rem) - 0.5rem) / 2 - 50%);
-  animation: hero-logo 2s 1.3s cubic-bezier(0.5, 0, 0.2, 1) both;
+  animation: hero-logo 2.4s 2s cubic-bezier(0.5, 0, 0.2, 1) both;
 }
 
 :root[data-intro] .hero-nav-item {
-  animation: hero-nav-item 1.3s 2.4s ease-out both;
+  animation: hero-nav-item 1.3s 3.6s ease-out both;
 }
 
 :root[data-intro] .hero-nav-shade {
-  animation: hero-fade 2.4s 0.9s ease-in-out both;
+  animation: hero-fade 3.2s 1.4s ease-in-out both;
 }
 
 /* ---------- Chariot, greeting, terminal ---------- */
@@ -121,21 +130,21 @@
    floating links, and translate runs on the compositor */
 :root[data-intro] .jatra-chariot {
   --away: calc(-50vw - 56vh);
-  animation: hero-pull 4s 2.8s cubic-bezier(0.3, 0.05, 0.25, 1) both;
+  animation: hero-pull 4.6s 3.8s cubic-bezier(0.3, 0.05, 0.25, 1) both;
 }
 
 /* Rolls the same way for the same time: that distance on a wheel this size */
 :root[data-intro] .jatra-chariot .jatra-wheel {
-  animation: hero-wheel 4s 2.8s cubic-bezier(0.3, 0.05, 0.25, 1) both;
+  animation: hero-wheel 4.6s 3.8s cubic-bezier(0.3, 0.05, 0.25, 1) both;
 }
 
 /* --i is the turn of a line */
 :root[data-intro] .hero-line {
-  animation: hero-rise 1.2s calc(6.2s + var(--i) * 0.26s) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: hero-rise 1.2s calc(7.4s + var(--i) * 0.26s) cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 :root[data-intro] .hero-terminal {
-  animation: hero-terminal 1.3s 8.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: hero-terminal 1.3s 9.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 @media (max-width: 1023px) {
@@ -179,6 +188,14 @@
 @keyframes hero-daylight-crowd {
   from { filter: brightness(1.7); }
   to { filter: brightness(1); }
+}
+
+@keyframes hero-come {
+  from { translate: var(--from) 0; }
+}
+
+@keyframes hero-step {
+  50% { transform: translateY(-5px); }
 }
 
 @keyframes hero-pull {

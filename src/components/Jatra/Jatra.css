@@ -56,9 +56,42 @@
   position: absolute;
   inset: 0;
   background: #0a0710;
-  opacity: calc(
+  /* At the hero --calm does it, once the words are there */
+  opacity: max(
+    0.42 * var(--calm) * max(0, 1 - var(--s)),
     0.68 * min(1, var(--s) * 1.4) * (1 - max(var(--n), var(--band), var(--light)))
   );
+}
+
+/* Darker still behind the words of the hero, with no edge to be seen */
+.jatra::before {
+  --words: calc(max(0px, 50vw - 40rem) + 210px);
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: radial-gradient(
+    30rem 58vh at var(--words) 50%,
+    rgba(10, 7, 16, 0.85),
+    rgba(10, 7, 16, 0.65) 50%,
+    transparent
+  );
+  opacity: calc(var(--calm) * max(0, 1 - var(--s) * 1.6));
+}
+
+@property --calm {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.jatra {
+  --calm: 0;
+  transition: --calm 2s ease-out;
+}
+
+:root[data-calm] .jatra {
+  --calm: 1;
 }
 
 .jatra[data-home="false"]::after {
@@ -219,6 +252,67 @@
   opacity: 0.5;
 }
 
+/* ---------- Mist ----------
+   Rolls over the temples wherever there is something to read, and clears for
+   Narasimha, the band and Bhoto Jatra. Dimmed with the scene, since the words
+   on it are light. The crowd stands in front of it */
+.jatra-mist {
+  --mist: 142, 112, 146;
+  left: 0;
+  width: 100%;
+  height: 62vh;
+  overflow: hidden;
+}
+
+.jatra[data-night] .jatra-mist {
+  --mist: 112, 136, 188;
+}
+
+/* Only on the side of the words, clear of the chariot */
+.mist-hero {
+  opacity: calc(var(--calm) * max(0, 1 - var(--s) * 1.6));
+  mask-image: linear-gradient(90deg, #000 24%, transparent 44%);
+}
+
+.mist-reading {
+  opacity: calc(min(1, var(--s) * 1.4) * (1 - max(var(--n), var(--band), var(--light))));
+}
+
+.jatra[data-home="false"] .mist-reading {
+  opacity: 0.6;
+}
+
+/* One screen of soft puffs, repeated, so that the drift has no seam */
+.mist-bank {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  background:
+    radial-gradient(13% 15% at 9% 62%, rgba(var(--mist), 0.85), transparent),
+    radial-gradient(17% 11% at 24% 74%, rgba(var(--mist), 0.8), transparent),
+    radial-gradient(12% 17% at 41% 58%, rgba(var(--mist), 0.75), transparent),
+    radial-gradient(18% 12% at 57% 71%, rgba(var(--mist), 0.85), transparent),
+    radial-gradient(12% 15% at 74% 60%, rgba(var(--mist), 0.75), transparent),
+    radial-gradient(16% 12% at 88% 73%, rgba(var(--mist), 0.8), transparent),
+    linear-gradient(transparent 45%, rgba(var(--mist), 0.5) 76%, rgba(var(--mist), 0.6));
+  background-size: 50% 100%;
+  will-change: transform;
+  animation: mist-drift 90s linear infinite;
+}
+
+.mist-bank-low {
+  height: 70%;
+  opacity: 0.6;
+  animation-duration: 60s;
+  animation-direction: reverse;
+}
+
+@keyframes mist-drift {
+  to { transform: translateX(-50%); }
+}
+
 /* Middle: stands in the gap between the two columns of the hero, eases into
    the same gap in About, then rolls off right before the stats */
 .jatra-chariot {
@@ -279,6 +373,49 @@
 
 .jatra[data-ropai] .jatra-narasimha * {
   animation: none;
+}
+
+/* ---------- After the play ----------
+   Mist rolls in (0-3.5s), under it everything but the musicians goes, the crowd
+   too (2.5-5s), and as it thins out they come together at the front, in the middle (4-13s) */
+.jatra-veil {
+  inset: 0;
+  opacity: var(--n);
+}
+
+.jatra:not([data-after]) .jatra-veil {
+  display: none;
+}
+
+.mist-veil {
+  position: absolute;
+  bottom: 0;
+  height: 72vh;
+  opacity: 0.22;
+  background: linear-gradient(transparent, rgba(var(--mist), 0.8) 38%, rgba(var(--mist), 0.95));
+  animation: veil 13s ease-in-out both;
+}
+
+@keyframes veil {
+  0% { opacity: 0; }
+  27%, 40% { opacity: 1; }
+}
+
+.jatra[data-after] .nara-leaves {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.8s 2.8s ease-in-out, visibility 0s 4.6s;
+}
+
+.jatra[data-after] .nara-musician {
+  transform: translate(var(--gather), 135px);
+  transition: transform 9s 3.6s cubic-bezier(0.4, 0.1, 0.4, 1);
+}
+
+.jatra[data-after]:not([data-ropai]) .crowd-homeward {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.8s calc(1.8s + var(--late) * 0.5) ease-in-out, visibility 0s 4.8s;
 }
 
 /* ---------- The play: pillar, king, Prahlad. See KartikPlay.jsx ----------
@@ -463,25 +600,25 @@
 .crowd-glow { fill: #ffd98a; }
 .crowd-line { fill: none; stroke: var(--crowd-line); stroke-width: 1.3; stroke-linecap: round; }
 
-/* Everyone moves to one dhime beat of 1.3s */
+/* Everyone moves to the dhime beat of 1.3s, at half time */
 .crowd-bounce {
-  animation: crowd-bounce 0.65s ease-in-out infinite alternate;
+  animation: crowd-bounce 1.3s ease-in-out infinite alternate;
 }
 
 .crowd-dancer {
   transform-origin: 0 120px;
-  animation: crowd-dance 0.65s var(--beat) ease-in-out infinite alternate;
+  animation: crowd-dance 1.3s var(--beat) ease-in-out infinite alternate;
 }
 
 .crowd-arm {
-  animation: crowd-wave 0.65s var(--beat) ease-in-out infinite alternate;
+  animation: crowd-wave 1.3s var(--beat) ease-in-out infinite alternate;
 }
 
 .crowd-arm-left { transform-origin: -18px 14px; }
 .crowd-arm-right { transform-origin: 18px 14px; }
 
 .crowd-handshake {
-  animation: crowd-shake 0.33s ease-in-out infinite alternate;
+  animation: crowd-shake 0.65s ease-in-out infinite alternate;
 }
 
 /* ---------- Dhime band, playing only while the music does ---------- */
@@ -686,7 +823,7 @@
 
 /* People walk off to both sides, bobbing at a walk. 0-8s */
 .crowd-homeward {
-  transition: transform 1s ease-out, opacity 0.6s, visibility 0s;
+  transition: transform 1s ease-out, opacity 1.5s, visibility 0s;
 }
 
 .jatra[data-ropai] .crowd-homeward {
@@ -694,7 +831,7 @@
   opacity: 0;
   visibility: hidden;
   transition:
-    transform 7s var(--late) cubic-bezier(0.45, 0, 0.8, 0.6),
+    transform 11s var(--late) cubic-bezier(0.45, 0, 0.8, 0.6),
     opacity 2.2s calc(3.2s + var(--late)) ease-in,
     visibility 0s calc(5.6s + var(--late));
 }

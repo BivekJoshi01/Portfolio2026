@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useRef } from "react";
+import { useComingAndGoing } from "./useComingAndGoing";
 
 /* The jatra crowd. Back row: plain heads. Front row: thirteen kinds of people, with
-   dancers and pairs shaking hands between them. Standing people draw into the
-   shared tone layers of three groups, which bounce out of step with each other;
-   only dancers, handshakes and lamp flames are elements of their own. */
+   dancers and pairs shaking hands between them. Everyone is an element of their own,
+   to come and go alone; standing people share three groups, which bounce out of
+   step with each other. */
 
 const WIDTH = 4800;
 const GROUND = 170;
@@ -12,11 +13,9 @@ const TONES = [
   "back", "indigo", "wine", "teal", "black", "cream", "skin", "hair", "red", "gold", "line", "glow",
 ];
 const blank = () => Object.fromEntries(TONES.map((tone) => [tone, ""]));
-const backRow = blank();
-const groups = [blank(), blank(), blank()];
-const lamps = [[], [], []];
+const backRow = [];
+const groups = [[], [], []];
 const dancers = [];
-const handshakes = [];
 
 const n = (value) => +value.toFixed(1);
 const circle = (x, y, r) => `M${n(x - r)} ${n(y)}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0Z`;
@@ -269,7 +268,10 @@ const people = [
 // Back row: heads and shoulders between the front figures
 for (let i = 0, x = 26; x < WIDTH; i++, x += 33 + ((i * 7) % 12)) {
   const y = 74 + ((i * 13) % 17);
-  backRow.back += `${circle(x, y, 10)}M${x - 20} ${GROUND}V${y + 24}Q${x - 18} ${y + 11} ${x} ${y + 11}Q${x + 18} ${y + 11} ${x + 20} ${y + 24}V${GROUND}Z`;
+  backRow.push({
+    x,
+    d: `${circle(x, y, 10)}M${x - 20} ${GROUND}V${y + 24}Q${x - 18} ${y + 11} ${x} ${y + 11}Q${x + 18} ${y + 11} ${x + 20} ${y + 24}V${GROUND}Z`,
+  });
 }
 
 // Dancers are drawn around their own chin, arms apart so they can swing
@@ -313,31 +315,34 @@ pen(clasp)("line", "M30 30L35 34M31 34L35 37");
 const coats = ["indigo", "teal", "wine", "indigo", "wine", "teal", "black"];
 for (let i = 0, k = 0, x = 30; x < WIDTH; i++, x += 51 + ((i * 11) % 14)) {
   const y = 98 + ((i * 17) % 15);
-  const group = i % 3;
+  const group = groups[i % 3];
+  const body = blank();
   if (i % 9 === 2) {
-    const a = pen(groups[group], x, y);
+    const a = pen(body, x, y);
     waistcoat(a, "teal");
     head(a);
     face(a);
     topi(a, "red");
-    const b = pen(groups[group], x + 64, y, -1);
+    const b = pen(body, x + 64, y, -1);
     torso(b, "indigo");
     marigolds(b);
     head(b);
     face(b);
     shortHair(b);
-    handshakes.push({ x, y, group });
+    group.push({ x, y, body, pair: true, lamps: [] });
     x += 64;
   } else if (i % 3 === 1) {
     dancers.push({ x, y, kind: dancers.length % 3 });
   } else {
     // Step of 4 through thirteen types: neighbours never repeat
     const dir = i % 5 === 2 ? -1 : 1;
+    const lamps = [];
     people[(k * 4) % people.length](
-      pen(groups[group], x, y, dir),
+      pen(body, x, y, dir),
       coats[k % coats.length],
-      (dx, dy) => lamps[group].push([x + dir * dx, y + dy]),
+      (dx, dy) => lamps.push([x + dir * dx, y + dy]),
     );
+    group.push({ x, y, body, lamps });
     k++;
   }
 }
@@ -359,52 +364,92 @@ const Lamp = ({ x, y, delay }) => (
   </g>
 );
 
-// Half go home to the left, half to the right, not all at once. See Jatra.css
-const homeward = (i) => ({
-  className: "crowd-homeward",
-  style: { "--way": i % 2 ? 1 : -1, "--late": `${(i % 5) * 0.55}s` },
+// How far along the drawing the right edge of the screen is. Heights as in Jatra.css,
+// where it also starts 4vw to the left and follows the mouse by 2vw
+const screenful = () => {
+  const height = window.innerWidth < 1024 ? 0.105 : 0.14;
+  return ((window.innerWidth * 1.06) / (window.innerHeight * height)) * GROUND;
+};
+
+const between = (from, to) => from + Math.random() * (to - from);
+
+/* How one person comes to the square in the opening, and leaves it at the end: from
+   either side, mostly the nearer one, at their own pace and moment. They start just
+   off the screen, and those whose place is off the screen do not walk at all.
+   See HeroIntro.css and Jatra.css */
+const VIEW = screenful();
+const ARRIVED = 16;
+const walk = (x) => {
+  const nearer = x < VIEW / 2 ? -1 : 1;
+  const way = Math.random() < 0.9 ? nearer : -nearer;
+  const style = { "--way": way, "--late": `${between(0, 2.2).toFixed(2)}s` };
+  if (x > VIEW + 60) return { className: "crowd-homeward", style };
+
+  const distance = (way < 0 ? x : VIEW - x) + 110;
+  const time = Math.min(distance / between(90, 140), ARRIVED - 1);
+  const steps = Math.max(2, Math.round(time / 1));
+  return {
+    className: "crowd-homeward crowd-comes",
+    style: {
+      ...style,
+      "--from": `${Math.round(way * distance)}px`,
+      "--walk": `${time.toFixed(2)}s`,
+      "--start": `${between(0.4, Math.max(0.5, ARRIVED - time)).toFixed(2)}s`,
+      "--steps": steps,
+    },
+  };
+};
+// In the order they are drawn
+const everyone = [...backRow, ...groups.flat(), ...dancers];
+everyone.forEach((person) => {
+  person.walk = walk(person.x);
 });
 
-const Crowd = () => (
-  <svg className="jatra-crowd" viewBox={`0 0 ${WIDTH} ${GROUND}`}>
-    <g {...homeward(3)}>
-      <Layers of={backRow} />
-    </g>
-    {groups.map((group, g) => (
-      <g key={g} {...homeward(g)}>
-        <g className="crowd-bounce" style={{ animationDelay: `${g * -0.41}s` }}>
-          <Layers of={group} />
-          {handshakes
-            .filter((pair) => pair.group === g)
-            .map(({ x, y }) => (
-              <g key={x} transform={`translate(${x} ${y})`}>
-                <g className="crowd-handshake">
-                  <Layers of={clasp} />
+const Crowd = () => {
+  const svg = useRef(null);
+  useComingAndGoing(svg, everyone, GROUND);
+
+  return (
+    <svg ref={svg} className="jatra-crowd" viewBox={`0 0 ${WIDTH} ${GROUND}`}>
+      {backRow.map(({ x, d, walk }) => (
+        <path key={x} {...walk} className={`crowd-back ${walk.className}`} d={d} />
+      ))}
+      {groups.map((group, g) => (
+        <g key={g} className="crowd-bounce" style={{ animationDelay: `${g * -0.41}s` }}>
+          {group.map(({ x, y, body, pair, lamps, walk }, i) => (
+            <g key={x} {...walk}>
+              <Layers of={body} />
+              {pair && (
+                <g transform={`translate(${x} ${y})`}>
+                  <g className="crowd-handshake">
+                    <Layers of={clasp} />
+                  </g>
                 </g>
-              </g>
-            ))}
-          {lamps[g].map(([x, y], i) => (
-            <Lamp key={x} x={x} y={y} delay={(i % 5) * -0.37} />
+              )}
+              {lamps.map(([lampX, lampY]) => (
+                <Lamp key={lampX} x={lampX} y={lampY} delay={(i % 5) * -0.37} />
+              ))}
+            </g>
           ))}
         </g>
-      </g>
-    ))}
-    {dancers.map(({ x, y, kind }, i) => (
-      <g key={x} {...homeward(i)}>
-        <g transform={`translate(${x} ${y})`}>
-          <g className="crowd-dancer" style={{ "--beat": `${(i % 4) * -0.33}s` }}>
-            <g className="crowd-arm crowd-arm-left">
-              <Layers of={DANCERS[kind].left} />
+      ))}
+      {dancers.map(({ x, y, kind, walk }, i) => (
+        <g key={x} {...walk}>
+          <g transform={`translate(${x} ${y})`}>
+            <g className="crowd-dancer" style={{ "--beat": `${(i % 4) * -0.33}s` }}>
+              <g className="crowd-arm crowd-arm-left">
+                <Layers of={DANCERS[kind].left} />
+              </g>
+              <g className="crowd-arm crowd-arm-right">
+                <Layers of={DANCERS[kind].right} />
+              </g>
+              <Layers of={DANCERS[kind].body} />
             </g>
-            <g className="crowd-arm crowd-arm-right">
-              <Layers of={DANCERS[kind].right} />
-            </g>
-            <Layers of={DANCERS[kind].body} />
           </g>
         </g>
-      </g>
-    ))}
-  </svg>
-);
+      ))}
+    </svg>
+  );
+};
 
 export default Crowd;

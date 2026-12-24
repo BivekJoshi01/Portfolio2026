@@ -186,21 +186,24 @@ const Dabali = () => (
 
 /* ---------- Musicians on both sides ---------- */
 
+// `to` is where they gather once the play is over and the mist has taken the rest
 const MUSICIANS = [
-  { x: -775, play: Dhime, topi: "dhaka" },
-  { x: -905, play: Muhali },
-  { x: -1040, play: Ponga, side: -1, topi: "dhaka" },
-  { x: 775, play: Bhusya, patuka: "#f0e6d8" },
-  { x: 905, play: Dhime, topi: "dhaka" },
-  { x: 1040, play: Ponga },
+  { x: -775, to: -75, play: Dhime, topi: "dhaka" },
+  { x: -905, to: -225, play: Muhali },
+  { x: -1040, to: -365, play: Ponga, side: -1, topi: "dhaka" },
+  { x: 775, to: 75, play: Bhusya, patuka: "#f0e6d8" },
+  { x: 905, to: 225, play: Dhime, topi: "dhaka" },
+  { x: 1040, to: 365, play: Ponga },
 ];
 
-const Musicians = () =>
-  MUSICIANS.map(({ x, side = 1, play, ...dress }, i) => (
-    <g key={x} transform={`translate(${x} 128) scale(${1.6 * side} 1.6)`}>
-      <g className="band-player" style={{ "--beat": `${(i % 2) * -0.65}s` }}>
-        <NewarFigure {...dress} />
-        {play()}
+export const Musicians = () =>
+  MUSICIANS.map(({ x, to, side = 1, play, ...dress }, i) => (
+    <g key={x} className="nara-musician" style={{ "--gather": `${to - x}px` }}>
+      <g transform={`translate(${x} 128) scale(${1.6 * side} 1.6)`}>
+        <g className="band-player" style={{ "--beat": `${(i % 2) * -0.65}s` }}>
+          <NewarFigure {...dress} />
+          {play()}
+        </g>
       </g>
     </g>
   ));
@@ -208,7 +211,6 @@ const Musicians = () =>
 // In front of Narasimha
 const KartikPlay = () => (
   <>
-    <Musicians />
     <King />
     <Prahlad />
     <Dabali />

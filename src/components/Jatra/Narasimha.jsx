@@ -1,6 +1,6 @@
 import React from "react";
 import KartikFire from "./KartikFire";
-import KartikPlay, { PaperPillar } from "./KartikPlay";
+import KartikPlay, { Musicians, PaperPillar } from "./KartikPlay";
 
 /* Narasimha as danced in Patan's Kartik Naach: gilt mukut, flaming mane, roaring
    mask, brocade costume and raised claws, between two fire throwers. The story
@@ -267,19 +267,25 @@ const Narasimha = () => (
       </linearGradient>
     </defs>
 
-    <KartikFire.Glow />
-    <g className="act nara-emerge">
-      <g className="nara-dance">
-        <Mirrored>
-          <Arm />
-        </Mirrored>
-        <Costume />
-        <Mask />
+    {/* The mist takes everything but the musicians, see data-after in Jatra.css */}
+    <g className="nara-leaves">
+      <KartikFire.Glow />
+      <g className="act nara-emerge">
+        <g className="nara-dance">
+          <Mirrored>
+            <Arm />
+          </Mirrored>
+          <Costume />
+          <Mask />
+        </g>
       </g>
+      <PaperPillar />
     </g>
-    <PaperPillar />
-    <KartikPlay />
-    <KartikFire />
+    <Musicians />
+    <g className="nara-leaves">
+      <KartikPlay />
+      <KartikFire />
+    </g>
   </svg>
 );
 

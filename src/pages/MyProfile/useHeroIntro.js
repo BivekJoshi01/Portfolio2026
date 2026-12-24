@@ -23,22 +23,45 @@ export const startHeroIntro = () => {
   if (root.dataset.intro) root.dataset.intro = "play";
 };
 
+/* The scene has its moment first. When the words come in it dims and slows down
+   behind them: data-calm, see Jatra.css and setPace in Jatra.jsx */
+const calmDown = () => {
+  root.toggleAttribute("data-calm", true);
+  window.dispatchEvent(new Event("hero-calm"));
+};
+
 export const useHeroIntro = () => {
   useEffect(() => {
-    if (!root.hasAttribute("data-intro")) return;
+    if (!root.hasAttribute("data-intro")) {
+      calmDown();
+      return () => root.removeAttribute("data-calm");
+    }
+    const onWords = ({ animationName }) => {
+      if (animationName === "hero-rise") calmDown();
+    };
+    document.addEventListener("animationstart", onWords);
 
     // Settles too when the visitor leaves the page halfway
-    Promise.allSettled(introAnimations().map((a) => a.finished)).then(() =>
-      root.removeAttribute("data-intro"),
-    );
+    let left = false;
+    Promise.allSettled(introAnimations().map((a) => a.finished)).then(() => {
+      root.removeAttribute("data-intro");
+      if (!left) calmDown();
+    });
 
-    // Whoever scrolls, clicks or types does not want to wait: play the rest fast
+    // Whoever scrolls does not want to wait: play the rest fast, but nobody runs to
+    // the square. A click or a key may only be for the music, so those change nothing
     const hurry = () => {
       if (root.dataset.intro === "play")
-        introAnimations().forEach((a) => a.updatePlaybackRate(5));
+        introAnimations().forEach((a) =>
+          a.updatePlaybackRate(/come|step/.test(a.animationName) ? 1.5 : 5));
     };
-    const events = ["wheel", "touchmove", "pointerdown", "keydown"];
+    const events = ["wheel", "touchmove"];
     events.forEach((name) => window.addEventListener(name, hurry, { passive: true }));
-    return () => events.forEach((name) => window.removeEventListener(name, hurry));
+    return () => {
+      left = true;
+      root.removeAttribute("data-calm");
+      document.removeEventListener("animationstart", onWords);
+      events.forEach((name) => window.removeEventListener(name, hurry));
+    };
   }, []);
 };

@@ -129,7 +129,7 @@ const MyDetailInfo = () => {
   return (
     <div
       ref={windowRef}
-      className={`hero-terminal font-mono text-sm rounded-md overflow-hidden h-104 flex flex-col cursor-text ${
+      className={`hero-terminal font-mono text-sm rounded-xl overflow-hidden h-80 border border-white/10 opacity-85 hover:opacity-100 focus-within:opacity-100 transition-opacity flex flex-col cursor-text ${
         mode === "bash"
           ? "bg-black text-green-400"
           : "bg-[#300A24] text-gray-200"

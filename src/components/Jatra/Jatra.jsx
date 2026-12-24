@@ -33,7 +33,18 @@ const FIRST_LIGHT = 0.18;
 const BHOTO_SHOWN_MS = 12000;
 const LAST_LOOK_MS = 3500;
 
+// The play takes 5s, and is looked at for as long again before the mist comes
+const PLAY_SEEN_MS = 10000;
+
 const presence = (off) => clamp(1.25 - Math.abs(off) * 2.2, 0, 1);
+
+// Two banks of mist passing each other
+const Mist = ({ className }) => (
+  <div className={`jatra-mist ${className}`}>
+    <div className="mist-bank" />
+    <div className="mist-bank mist-bank-low" />
+  </div>
+);
 
 const Jatra = () => {
   const rootRef = useRef(null);
@@ -80,6 +91,31 @@ const Jatra = () => {
       }
     };
 
+    // Kartik Naach over: mist covers it, and only the musicians are left
+    let mistTimer = 0;
+    const planMist = (watching, left) => {
+      if (left) root.removeAttribute("data-after");
+      if (!watching) {
+        clearTimeout(mistTimer);
+        mistTimer = 0;
+      } else if (!mistTimer && !still.matches) {
+        mistTimer = setTimeout(() => root.setAttribute("data-after", ""), PLAY_SEEN_MS);
+      }
+    };
+
+    // Behind the words of the hero the crowd and the chariot move slowly
+    let slow = false;
+    const setPace = (calm) => {
+      if (calm === slow) return;
+      slow = calm;
+      root.querySelectorAll(".jatra-crowd, .jatra-chariot").forEach((part) => {
+        const pace = part.matches(".jatra-crowd") ? 0.6 : 0.3;
+        part.getAnimations({ subtree: true }).forEach((a) => {
+          if (a.effect.getTiming().iterations === Infinity) a.updatePlaybackRate(calm ? pace : 1);
+        });
+      });
+    };
+
     const tick = (time = performance.now()) => {
       // Same easing per second at any frame rate
       const passed = Math.min(time - last, 120);
@@ -95,11 +131,13 @@ const Jatra = () => {
         moving ||= !settled;
         root.style.setProperty(`--${key}`, now[key].toFixed(4));
       }
+      setPace(document.documentElement.hasAttribute("data-calm") && now.s < 0.4);
       // Off stage, Narasimha and the fire are not rendered at all
       root.toggleAttribute("data-stage", now.n > 0.01);
       // The play waits for its audience, and starts over once it has been left
       if (now.n > 0.7) root.setAttribute("data-act", "");
       else if (now.n <= 0.01) root.removeAttribute("data-act");
+      planMist(now.n > 0.7, now.n <= 0.01);
       root.toggleAttribute("data-band", now.band > 0.01);
       // The chariot sets off once the last screen is in view and the sun is up,
       // and may start over only after it has been left
@@ -182,14 +220,18 @@ const Jatra = () => {
     // Capture phase: pages scroll inside their own containers
     document.addEventListener("scroll", onScroll, true);
     window.addEventListener("pointermove", onPointer, { passive: true });
+    window.addEventListener("hero-calm", wake);
     return () => {
       cancelAnimationFrame(frame);
       clearTimeout(homeTimer);
+      clearTimeout(mistTimer);
+      root.removeAttribute("data-after");
       setRopai(false);
       paintSky(0, 0, 0);
       document.documentElement.removeAttribute("data-noon");
       document.removeEventListener("scroll", onScroll, true);
       window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("hero-calm", wake);
     };
   }, [pathname]);
 
@@ -214,6 +256,7 @@ const Jatra = () => {
           <div className="jatra-chariot">
             <Chariot />
           </div>
+          <Mist className="mist-hero" />
           <div className="jatra-narasimha">
             <Narasimha />
           </div>
@@ -225,6 +268,13 @@ const Jatra = () => {
             </Chariot>
           </div>
         </>
+      )}
+
+      <Mist className="mist-reading" />
+      {isHome && (
+        <div className="jatra-veil">
+          <Mist className="mist-veil" />
+        </div>
       )}
 
       {/* People only on the home page; elsewhere the skyline stands alone */}
