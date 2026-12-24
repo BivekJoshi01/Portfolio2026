@@ -8,7 +8,7 @@ const SocialIcons = () => {
   return (
     <>
       {/* ================= DESKTOP FLOATING ICONS ================= */}
-      <div className="hidden md:block">
+      <div className="hidden lg:block">
         {socials?.map((item, i) => {
           const colors = socialColors[item.name];
 
@@ -61,8 +61,8 @@ const SocialIcons = () => {
       {/* ================= MOBILE FRONT ICON STRIP ================= */}
       <div
         className="
-          md:hidden
-          absolute -bottom-6 left-1/2 -translate-x-1/2
+          lg:hidden
+          absolute -bottom-8 left-1/2 -translate-x-1/2
           z-30
           flex gap-3
           bg-white/70 backdrop-blur-xl
@@ -104,12 +104,12 @@ const SocialIcons = () => {
 
 const AboutMe = () => {
   return (
-    <section className="relative overflow-hidden py-20 md:py-28">
+    <section className="relative overflow-hidden py-20 lg:py-28">
       <div
         className="
           relative max-w-7xl mx-auto
-          grid md:grid-cols-2
-          gap-16 md:gap-24
+          grid lg:grid-cols-2
+          gap-16 lg:gap-24
           items-center
           px-5 sm:px-6
         "
@@ -125,7 +125,7 @@ const AboutMe = () => {
         </div>
 
         {/* Background line (desktop only) */}
-        <div className="absolute top-0 left-0 z-10 w-[567px] h-[600px] pointer-events-none hidden md:block">
+        <div className="absolute top-0 left-0 z-10 w-[567px] h-[600px] pointer-events-none hidden lg:block">
           <img src={AboutLine} alt="" className="w-full h-full" />
         </div>
 

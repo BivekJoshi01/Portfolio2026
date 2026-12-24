@@ -55,7 +55,7 @@ const SAMPLE_FILES = {
 
 const VsTerminal = () => {
   const navigate = useNavigate();
-  const { openFile } = useVs();
+  const { openFile, setTerminalOpen } = useVs();
   const [lines, setLines] = useState([]);
   const [input, setInput] = useState("");
   const [history, setHistory] = useState([]);
@@ -272,7 +272,7 @@ const VsTerminal = () => {
               className={`uppercase tracking-wider text-[11px] py-1 ${
                 t === "terminal"
                   ? "text-white border-b border-white"
-                  : "hover:text-[#cccccc]"
+                  : "hidden sm:block hover:text-[#cccccc]"
               }`}
             >
               {t}
@@ -301,6 +301,7 @@ const VsTerminal = () => {
           </button>
           <button
             type="button"
+            onClick={() => setTerminalOpen(false)}
             title="Hide panel"
             className="p-1 hover:bg-[#3c3c3c] rounded"
           >
@@ -316,6 +317,7 @@ const VsTerminal = () => {
           </button>
           <button
             type="button"
+            onClick={() => setTerminalOpen(false)}
             title="Kill terminal"
             className="p-1 hover:bg-[#3c3c3c] rounded"
           >

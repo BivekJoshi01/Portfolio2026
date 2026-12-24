@@ -53,7 +53,7 @@ const ProjectCard = ({ project, onHover, onLeave }) => {
           {project?.title}
         </h3>
         <p className="mt-1 sm:mt-2 text-xs sm:text-sm">
-          {project?.info}
+          {project?.info || project?.description}
         </p>
       </div>
     </div>

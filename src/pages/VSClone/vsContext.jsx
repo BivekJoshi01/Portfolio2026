@@ -11,6 +11,8 @@ import { VS_FILES, findFileByPath } from "./vsFiles";
 // eslint-disable-next-line react-refresh/only-export-components
 export const VsContext = createContext(null);
 
+const isPhone = () => window.innerWidth < 768;
+
 const DEFAULT_OPEN_IDS = ["about", "projects"];
 
 export const VsProvider = ({ children }) => {
@@ -18,6 +20,8 @@ export const VsProvider = ({ children }) => {
   const navigate = useNavigate();
   const [openFileIds, setOpenFileIds] = useState(DEFAULT_OPEN_IDS);
   const [activityPanel, setActivityPanel] = useState("explorer");
+  // The side panel overlays the editor on phones, so it starts closed there
+  const [sidePanelOpen, setSidePanelOpen] = useState(() => !isPhone());
   const [terminalOpen, setTerminalOpen] = useState(true);
   const [rightPanelOpen, setRightPanelOpen] = useState(true);
 
@@ -47,6 +51,7 @@ export const VsProvider = ({ children }) => {
       if (!file) return;
       setOpenFileIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
       navigate(file.path);
+      if (isPhone()) setSidePanelOpen(false);
     },
     [navigate]
   );
@@ -71,6 +76,15 @@ export const VsProvider = ({ children }) => {
     [activeFile, navigate]
   );
 
+  // Like VS Code: clicking the active icon toggles the side panel
+  const selectActivity = useCallback(
+    (id) => {
+      setSidePanelOpen((open) => !(open && activityPanel === id));
+      setActivityPanel(id);
+    },
+    [activityPanel]
+  );
+
   const value = useMemo(
     () => ({
       openFiles,
@@ -79,6 +93,8 @@ export const VsProvider = ({ children }) => {
       closeFile,
       activityPanel,
       setActivityPanel,
+      selectActivity,
+      sidePanelOpen,
       terminalOpen,
       setTerminalOpen,
       rightPanelOpen,
@@ -90,6 +106,8 @@ export const VsProvider = ({ children }) => {
       openFile,
       closeFile,
       activityPanel,
+      selectActivity,
+      sidePanelOpen,
       terminalOpen,
       rightPanelOpen,
     ]

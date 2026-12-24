@@ -40,7 +40,7 @@ const Experience = () => {
         }
       },
       {
-        threshold: 0.7,
+        threshold: 0.4,
       },
     );
 
@@ -53,10 +53,10 @@ const Experience = () => {
 
   return (
     <div
-      className="mt-50 pl-15 mb-50"
+      className="min-w-0 mt-32 mb-20 md:mt-50 md:pl-24 md:mb-50"
       style={{ minHeight: "90vh", display: "flex", alignItems: "center" }}
     >
-      <section className="experience-section" ref={sectionRef} id="experience">
+      <section className="experience-section min-w-0" ref={sectionRef} id="experience">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <h2
             className="

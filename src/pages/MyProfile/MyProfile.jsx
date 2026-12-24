@@ -11,7 +11,7 @@ const MyProfile = () => {
       </div>
 
       {/* Right — hidden on mobile */}
-      <div className="hidden md:block w-full md:flex-1">
+      <div className="hidden md:block w-full md:flex-1 md:pr-4">
         <MyDetailInfo />
       </div>
     </div>

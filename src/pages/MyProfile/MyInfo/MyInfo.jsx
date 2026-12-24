@@ -56,7 +56,7 @@ const MyInfo = () => {
         animate="animate"
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.98 }}
-        className="myinfo-link absolute right-0 top-20 z-20 cursor-pointer rounded-full px-6 py-2.5 text-sm font-semibold shadow-md backdrop-blur-sm transition-shadow duration-300 md:right-20"
+        className="myinfo-link absolute right-20 top-20 z-20 hidden cursor-pointer rounded-full px-6 py-2.5 text-sm font-semibold shadow-md backdrop-blur-sm transition-shadow duration-300 lg:block"
       >
         {t("viewCv")}
       </motion.a>
@@ -70,7 +70,7 @@ const MyInfo = () => {
         animate="animate"
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.98 }}
-        className="myinfo-link absolute bottom-51 left-10 z-20 cursor-pointer rounded-full px-6 py-2.5 text-sm font-semibold shadow-md backdrop-blur-sm transition-shadow duration-300 md:left-60"
+        className="myinfo-link absolute bottom-51 left-60 z-20 hidden cursor-pointer rounded-full px-6 py-2.5 text-sm font-semibold shadow-md backdrop-blur-sm transition-shadow duration-300 lg:block"
       >
         LinkedIn Profile
       </motion.a>
@@ -110,6 +110,26 @@ const MyInfo = () => {
         <p className="myinfo-muted leading-relaxed italic">
           "{t("motto")}"
         </p>
+      </div>
+
+      {/* Small screens: static links, no room for the floating ones */}
+      <div className="flex flex-wrap gap-3 lg:hidden">
+        <a
+          href="/#/cv.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="myinfo-link rounded-full px-6 py-2.5 text-sm font-semibold"
+        >
+          {t("viewCv")}
+        </a>
+        <a
+          href="https://www.linkedin.com/in/bivek-joshi-68b02b239/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="myinfo-link rounded-full px-6 py-2.5 text-sm font-semibold"
+        >
+          LinkedIn Profile
+        </a>
       </div>
     </div>
   );

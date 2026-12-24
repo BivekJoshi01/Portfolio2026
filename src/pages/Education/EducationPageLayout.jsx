@@ -51,10 +51,10 @@ const EducationPageLayout = () => {
 
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="px-3 py-1 bg-(--secondary) text-[10px] font-bold uppercase tracking-widest rounded-full">
+                    <span className="px-3 py-1 bg-(--secondary) text-white text-[10px] font-bold uppercase tracking-widest rounded-full">
                       {t("latest")}
                     </span>
-                    <span className="text-(--primary) font-semibold tracking-wide text-sm">
+                    <span className="text-(--accent) font-semibold tracking-wide text-sm">
                       {featured.year}
                     </span>
                   </div>

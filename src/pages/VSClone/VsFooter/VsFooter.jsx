@@ -68,7 +68,7 @@ const VsFooter = () => {
         </Item>
       </div>
 
-      <div className="flex items-center h-full">
+      <div className="hidden md:flex items-center h-full">
         <Item title="Cursor position">Ln 1, Col 1</Item>
         <Item title="Indentation">Spaces: 2</Item>
         <Item title="Encoding">UTF-8</Item>

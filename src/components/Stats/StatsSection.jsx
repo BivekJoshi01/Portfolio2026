@@ -80,7 +80,7 @@ const StatsSection = () => {
               </div>
               <div
                 className="text-3xl sm:text-4xl font-extrabold leading-none"
-                style={{ color: "var(--primary, #7c3aed)" }}
+                style={{ color: "var(--accent, #7c3aed)" }}
               >
                 <Counter to={s.value} suffix={s.suffix} run={inView} />
               </div>

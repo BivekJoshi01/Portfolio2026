@@ -8,13 +8,13 @@
 
 .myinfo-link {
   background: var(--primary-subtle);
-  border: 1px solid var(--primary);
-  color: var(--primary);
+  border: 1px solid var(--accent);
+  color: var(--accent);
 }
 
 .myinfo-link:hover {
   box-shadow: 0 0 24px var(--glow-color);
-  color: var(--primary);
+  color: var(--accent);
 }
 
 .myinfo-heading {
@@ -22,7 +22,7 @@
 }
 
 .myinfo-heading-accent {
-  color: var(--primary);
+  color: var(--accent);
 }
 
 .myinfo-muted {
@@ -45,5 +45,5 @@
 }
 
 .myinfo-tagline-accent {
-  color: var(--primary);
+  color: var(--accent);
 }

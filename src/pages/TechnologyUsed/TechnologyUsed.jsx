@@ -1,4 +1,4 @@
-import React, { useRef, useMemo, useState } from "react";
+import React, { Suspense, useRef, useMemo, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Text, Image, Line } from "@react-three/drei";
 import * as THREE from "three";
@@ -11,7 +11,11 @@ const TechnologyUsed = () => {
       <Canvas camera={{ position: [0, 0, 15], fov: 40 }}>
         <ambientLight intensity={1} />
         <pointLight position={[10, 10, 10]} intensity={2} />
-        <Sphere />
+        {/* Without this boundary, loading the icon textures suspends the whole
+            page and leaves its entrance animations stuck at opacity 0 */}
+        <Suspense fallback={null}>
+          <Sphere />
+        </Suspense>
       </Canvas>
     </div>
   );
@@ -27,7 +31,6 @@ const Sphere = () => {
   const rotationSpeed = useRef({ x: 0.002, y: 0.005 });
   const theme = useSelector((state) => state.theme.mode);
   const isDark = theme === "dark";
-  console.log("🚀 ~ Sphere ~ isDark:", isDark);
 
   const positions = useMemo(() => {
     const pos = [];

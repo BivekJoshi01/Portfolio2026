@@ -21,7 +21,7 @@ export const ProjectList = [
   {
     title: "Legal Remit",
     info: "Remittance Service Provider",
-    description: "This is the first project card description.",
+    description: "Remittance Service Provider",
     img: LegalLand,
     redirect_url: "https://legalremit.com/",
     companyLogo: LRLogo,
@@ -31,7 +31,7 @@ export const ProjectList = [
   {
     title: "HRMS",
     info: "Human Resource Management System",
-    description: "This is the second project card description.",
+    description: "Human Resource Management System",
     img: HRMSLand,
     redirect_url: "https://dghub.io/",
     companyLogo: DGLogo,
@@ -51,7 +51,7 @@ export const ProjectList = [
   {
     title: "KYC System",
     info: "",
-    description: "This is the fourth project card description.",
+    description: "KYC and Compliance System",
     img: KYCLand,
     redirect_url: "",
     companyLogo: DGTrade,
@@ -61,7 +61,7 @@ export const ProjectList = [
   {
     title: "Bizarre Cafe",
     info: "",
-    description: "This is the fifth project card description.",
+    description: "Cafe Marketing Website",
     img: CafeBizarre,
     redirect_url: "https://cafebizarre.com.np/",
     companyLogo: BizarreLogo,
@@ -71,7 +71,7 @@ export const ProjectList = [
   {
     title: "Render Education Consultancy",
     info: "",
-    description: "This is the fifth project card description.",
+    description: "Education Consultancy Website",
     img: RenderLand,
     redirect_url: "https://render.edu.np/?i=1",
     companyLogo: RenderLogo,
@@ -101,7 +101,7 @@ export const ProjectList = [
   {
     title: "Universal Stationery Suppliers",
     info: "",
-    description: "Inventery and Accounting",
+    description: "Inventory and Accounting",
     img: UniversalLand,
     redirect_url: "https://universalstationery.com.np/",
     companyLogo: UniversalLogo,

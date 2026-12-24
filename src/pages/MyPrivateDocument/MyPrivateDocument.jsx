@@ -164,11 +164,11 @@ const MyPrivateDocument = () => {
   const activeDoc = documents?.find((d) => d.id === selectedCategory);
 
   return (
-    <div className="w-full max-w-7xl mx-auto flex flex-col gap-4">
+    <div className="w-full max-w-7xl mx-auto flex flex-col gap-4 px-4 sm:px-6 py-24">
       <DocumentHeader />
       {!selectedCategory && <InitalDocLoad />}
 
-      <div className="flex flex-col lg:flex-row gap-8 overflow-hidden max-h-[70vh] w-full">
+      <div className="flex flex-col lg:flex-row gap-8 lg:overflow-hidden lg:max-h-[70vh] w-full">
         <DocumentSidebar
           documents={documents}
           selectedCategory={selectedCategory}
@@ -177,7 +177,7 @@ const MyPrivateDocument = () => {
 
         <AnimatePresence mode="wait">
           {selectedCategory && (
-            <div className="w-[90%]">
+            <div className="w-full lg:w-[90%]">
               <DocumentPreview
                 activeDoc={activeDoc}
                 onClose={() => setSelectedCategory(null)}

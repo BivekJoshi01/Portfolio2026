@@ -6,84 +6,34 @@ import EducationPageLayout from "./Education/EducationPageLayout";
 import StatsSection from "../components/Stats/StatsSection";
 import MusicPlayer from "../components/MusicPlayer/MusicPlayer";
 
+// Top padding keeps the fixed logo off the headings on small screens
+const SECTION =
+  "min-h-[99vh] snap-start flex items-center justify-center pt-20 lg:pt-0";
+
 const Home = () => {
   return (
-    <div
-      style={{
-        scrollSnapType: "y mandatory",
-        height: "99vh",
-      }}
-      className="overflow-y-scroll scrollbar-hide"
-    >
-      <section
-        style={{
-          minHeight: "99vh",
-          scrollSnapAlign: "start",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
+    <div className="h-[99vh] w-full overflow-y-scroll scrollbar-hide snap-y snap-proximity lg:snap-mandatory">
+      <section className={SECTION}>
         <MyProfile />
       </section>
 
-      <section
-        style={{
-          minHeight: "99vh",
-          scrollSnapAlign: "start",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
+      <section className={SECTION}>
         <AboutMe />
       </section>
 
-      <section
-        style={{
-          minHeight: "99vh",
-          scrollSnapAlign: "start",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
+      <section className={SECTION}>
         <StatsSection />
       </section>
 
-      <section
-        style={{
-          minHeight: "99vh",
-          scrollSnapAlign: "start",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
+      <section className={SECTION}>
         <EducationPageLayout />
       </section>
 
-      <section
-        style={{
-          minHeight: "99vh",
-          scrollSnapAlign: "start",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
+      <section className={SECTION}>
         <Projects />
       </section>
 
-      <section
-        style={{
-          minHeight: "99vh",
-          scrollSnapAlign: "start",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
+      <section className={SECTION}>
         <MusicPlayer />
       </section>
     </div>

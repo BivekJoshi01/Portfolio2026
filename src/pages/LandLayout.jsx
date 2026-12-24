@@ -1,38 +1,53 @@
 import React, { Suspense, useRef, useState, useEffect } from "react";
 import NavAppBar from "../components/NavAppBar/NavAppBar";
 import InnerLoader from "../components/Loader/InnerLoader";
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 
 const LandLayout = () => {
   const scrollContainerRef = useRef(null);
   const [showNav, setShowNav] = useState(true);
-  const lastScrollY = useRef(0);
+  const lastScroll = useRef({ target: null, top: 0 });
+  const { pathname } = useLocation();
   const { t } = useTranslation();
 
   useEffect(() => {
     const el = scrollContainerRef.current;
     if (!el) return;
 
-    const handleScroll = () => {
-      const current = el.scrollTop;
+    const handleScroll = ({ target }) => {
+      // Ignore small nested scrollers (playlist, textarea, ...)
+      if (target.clientHeight < window.innerHeight * 0.9) return;
 
-      // Hide when scrolling down
-      if (current > lastScrollY.current && current > 60) {
-        setShowNav(false);
-      }
-      // Show when scrolling up
-      else {
+      const current = target.scrollTop;
+      const last = lastScroll.current;
+      const previous = last.target === target ? last.top : 0;
+
+      // Near the top the navbar is always visible
+      if (current <= 60) {
         setShowNav(true);
+      } else {
+        // Ignore tiny moves: scroll snapping settles a few px backwards, which
+        // would otherwise read as a change of direction
+        if (Math.abs(current - previous) < 24) return;
+        // Hide when scrolling down, show when scrolling up
+        setShowNav(current < previous);
       }
 
-      lastScrollY.current = current;
+      lastScroll.current = { target, top: current };
     };
 
-    el.addEventListener("scroll", handleScroll);
-    return () => el.removeEventListener("scroll", handleScroll);
+    // Capture phase: the home page scrolls inside its own container
+    el.addEventListener("scroll", handleScroll, true);
+    return () => el.removeEventListener("scroll", handleScroll, true);
   }, []);
+
+  useEffect(() => {
+    scrollContainerRef.current?.scrollTo({ top: 0 });
+    lastScroll.current = { target: null, top: 0 };
+    setShowNav(true);
+  }, [pathname]);
 
   return (
     <div
@@ -87,7 +102,7 @@ const LandLayout = () => {
         </Suspense>
       </div>
 
-      <div className="flex justify-center text-center">
+      <div className="px-16 pb-2 text-center text-sm sm:text-base">
         {t("footer_email")} | {t("footer_location")}
       </div>
     </div>

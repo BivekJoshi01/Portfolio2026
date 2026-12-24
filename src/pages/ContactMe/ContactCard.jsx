@@ -133,7 +133,7 @@ const ContactCard = () => {
           {/* Heading */}
           <div className="space-y-1.5">
             <h3 className="text-2xl sm:text-3xl font-extrabold leading-tight">
-              Open a <span style={{ color: "var(--primary)" }}>channel</span>
+              Open a <span style={{ color: "var(--accent)" }}>channel</span>
               <span
                 aria-hidden
                 className="ml-1 inline-block w-[10px] h-[22px] align-[-2px] animate-pulse"
@@ -301,7 +301,7 @@ const FieldLabel = ({ htmlFor, icon: Icon, label, required }) => (
   >
     <Icon size={11} />
     <span>{label}</span>
-    {required && <span style={{ color: "var(--primary)" }}>*</span>}
+    {required && <span style={{ color: "var(--accent)" }}>*</span>}
   </label>
 );
 

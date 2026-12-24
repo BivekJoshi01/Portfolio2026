@@ -37,7 +37,7 @@ const VsNavHead = () => {
       </div>
 
       {/* Menu bar */}
-      <div className="flex items-center h-full">
+      <div className="hidden md:flex items-center h-full">
         {MENUS.map((m) => (
           <button
             key={m}
@@ -54,7 +54,7 @@ const VsNavHead = () => {
       </div>
 
       {/* Center search box */}
-      <div className="flex-1 flex justify-center px-4">
+      <div className="flex-1 min-w-0 flex justify-center px-2 md:px-4">
         <button
           type="button"
           onClick={triggerCommandPalette}

@@ -3,6 +3,9 @@
 @import "swiper/css/navigation";
 @import "swiper/css/pagination";
 
+/* Make `dark:` follow the in-app theme toggle instead of the OS setting */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 
 /* global.css */
 .scrollbar-hide::-webkit-scrollbar {

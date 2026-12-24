@@ -6,7 +6,7 @@ const AboutMoreInfo = () => {
   const { t } = useTranslation();
 
   return (
-    <div>
+    <div className="px-5 sm:px-6">
       <div className="my-6">
         <h2
           className="
@@ -40,7 +40,7 @@ const AboutMoreInfo = () => {
           mb-5 md:mb-6
         "
         >
-          Carrier{" "}
+          Career{" "}
           <span className="bg-(--secondary) bg-clip-text text-transparent">
             Objective
           </span>

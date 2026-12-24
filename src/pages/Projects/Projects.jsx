@@ -107,17 +107,17 @@ const Projects = () => {
           <div className="flex gap-2 sm:gap-3">
             <button
               onClick={() => swiperRef.current?.swiper?.slidePrev()}
-              className="bg-(--primary) rounded-full p-1 sm:p-2 font-bold"
+              className="bg-(--primary) text-white rounded-full p-2 font-bold"
               aria-label={t("projects_prev")}
             >
-              <ChevronLeft size={16} sm={20} />
+              <ChevronLeft size={16} />
             </button>
             <button
               onClick={() => swiperRef.current?.swiper?.slideNext()}
-              className="bg-(--primary) 0 rounded-full p-1 sm:p-2 font-bold"
+              className="bg-(--primary) text-white rounded-full p-2 font-bold"
               aria-label={t("projects_next")}
             >
-              <ChevronRight size={16} sm={20} />
+              <ChevronRight size={16} />
             </button>
           </div>
         </div>

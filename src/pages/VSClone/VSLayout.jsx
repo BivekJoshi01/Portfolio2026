@@ -13,7 +13,7 @@ import { useVs } from "./useVs";
 import "./VSLayout.css";
 
 const VSLayoutInner = () => {
-  const { terminalOpen, rightPanelOpen } = useVs();
+  const { terminalOpen, rightPanelOpen, sidePanelOpen } = useVs();
 
   return (
     <div className="w-full h-screen text-white bg-[#1E1E1E] flex flex-col overflow-hidden">
@@ -23,16 +23,18 @@ const VSLayoutInner = () => {
       </div>
 
       {/* Body */}
-      <div className="flex flex-1 min-h-0">
+      <div className="relative flex flex-1 min-h-0">
         {/* Activity bar */}
         <div className="w-12 shrink-0 border-r border-[#1c1c1c] bg-[#333333]">
           <VsSideShowBar />
         </div>
 
         {/* Side panel (Explorer / Search / etc) */}
-        <div className="w-64 shrink-0 border-r border-[#1c1c1c] bg-[#252526]">
-          <VsSidePanel />
-        </div>
+        {sidePanelOpen && (
+          <div className="absolute inset-y-0 left-12 z-20 w-64 shrink-0 border-r border-[#1c1c1c] bg-[#252526] shadow-2xl md:static md:shadow-none">
+            <VsSidePanel />
+          </div>
+        )}
 
         {/* Editor stack */}
         <div className="flex-1 flex flex-col min-w-0 min-h-0">
@@ -60,7 +62,7 @@ const VSLayoutInner = () => {
 
           {/* Terminal */}
           {terminalOpen && (
-            <div className="h-56 shrink-0 border-t border-[#1c1c1c] bg-[#1E1E1E]">
+            <div className="h-40 md:h-56 shrink-0 border-t border-[#1c1c1c] bg-[#1E1E1E]">
               <VsTerminal />
             </div>
           )}
