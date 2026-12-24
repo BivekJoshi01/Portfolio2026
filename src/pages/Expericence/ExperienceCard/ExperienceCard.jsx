@@ -12,11 +12,11 @@ const ExperienceCard = ({ exp }) => {
       <div className="timeline-duration">
         <span className="text-lg">{exp?.startDate}</span> {" - "}
         <span className="text-lg">{exp?.endDate}</span>
-        <div className="w-[50px] h-[50px] mt-2">
+        <div className="timeline-logo">
           <img
             src={exp?.companyLogo}
             alt={exp?.company}
-            className="w-full h-full"
+            className="w-full h-full object-contain"
           />
         </div>
       </div>
@@ -37,8 +37,8 @@ const ExperienceCard = ({ exp }) => {
             </div>
           )}
         </div>
-        <div className="timeline-image2" data-alt={`${exp?.role} illustration`}>
-          {exp?.image2 ? (
+        {exp?.image2 ? (
+          <div className="timeline-image2">
             <img
               src={exp.image2}
               alt={exp.role}
@@ -47,8 +47,8 @@ const ExperienceCard = ({ exp }) => {
                 target.style.display = "none";
               }}
             />
-          ) : null}
-        </div>
+          </div>
+        ) : null}
       </div>
       <div className="timeline-content">
         <div className="timeline-text">
@@ -67,10 +67,10 @@ const ExperienceCard = ({ exp }) => {
               px-4 sm:px-5
               py-1 sm:py-0.8
               rounded-full
-              bg-white/80 backdrop-blur
+              bg-white/80 dark:bg-white/10 backdrop-blur
               shadow border
               text-xs sm:text-sm
-              font-medium text-(--secondary)
+              font-medium text-(--secondary) dark:text-(--accent)
               hover:scale-105 transition
             "
               >

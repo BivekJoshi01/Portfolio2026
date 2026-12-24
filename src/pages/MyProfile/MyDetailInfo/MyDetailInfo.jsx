@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { CONTACT_EMAIL, LINKEDIN_LABEL } from "../../../data/profile";
 
 const MyDetailInfo = () => {
   const [lines, setLines] = useState([]);
@@ -76,10 +77,10 @@ const MyDetailInfo = () => {
         ];
       case "contact":
         return [
-          "📧 Email: bvkjosi03@gmail.com",
+          `📧 Email: ${CONTACT_EMAIL}`,
           "📞 Phone: 9865466989",
           "🔗 GitHub: github.com/BivekJoshi01",
-          "💼 LinkedIn: linkedin.com/in/bivekjoshi",
+          `💼 LinkedIn: ${LINKEDIN_LABEL}`,
         ];
       case "code .":
         setTimeout(() => {

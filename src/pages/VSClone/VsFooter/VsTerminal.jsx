@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Plus, ChevronDown, Trash2, X } from "lucide-react";
 import { useVs } from "../useVs";
 import { VS_FILES } from "../vsFiles";
+import { CONTACT_EMAIL, LINKEDIN_LABEL } from "../../../data/profile";
 
 const PROMPT = "bivek@portfolio:~/portfolio2026$";
 
@@ -24,7 +25,6 @@ const HELP_LINES = [
   "  cat <file>        show file content",
   "  open <page>       open about|projects|experience|education|contact",
   "  goto <route>      navigate to a route (e.g. goto /projects)",
-  "  theme [light|dark] toggle or set theme",
   "  history           show command history",
   "  echo <text>       echo text",
   "  npm start         go to portfolio home",
@@ -47,15 +47,15 @@ const SAMPLE_FILES = {
   ],
   "Experience.json": [
     "[",
-    '  { "role": "Frontend Developer", "company": "Legal Remit", "years": 2 },',
-    '  { "role": "Full Stack Developer", "company": "DGHub", "years": 2 }',
+    '  { "role": "Mid Level Frontend Developer", "company": "Legal Remit", "start": "2024-07" },',
+    '  { "role": "Frontend Intern > Associate Jr", "company": "DG HUB", "start": "2022-12", "end": "2024-05" }',
     "]",
   ],
 };
 
 const VsTerminal = () => {
   const navigate = useNavigate();
-  const { openFile } = useVs();
+  const { openFile, setTerminalOpen } = useVs();
   const [lines, setLines] = useState([]);
   const [input, setInput] = useState("");
   const [history, setHistory] = useState([]);
@@ -111,9 +111,9 @@ const VsTerminal = () => {
         break;
       case "contact":
         append([
-          "📧 bvekjoshi03@gmail.com",
+          `📧 ${CONTACT_EMAIL}`,
           "🔗 github.com/BivekJoshi01",
-          "💼 linkedin.com/in/bivekjoshi",
+          `💼 ${LINKEDIN_LABEL}`,
         ]);
         break;
       case "ls": {
@@ -173,16 +173,6 @@ const VsTerminal = () => {
         const target = arg.startsWith("/") ? arg : `/${arg}`;
         append(`Navigating to ${target}...`);
         setTimeout(() => navigate(target), 200);
-        break;
-      }
-      case "theme": {
-        const ev = new KeyboardEvent("keydown", {
-          key: "k",
-          ctrlKey: true,
-          bubbles: true,
-        });
-        append("Open the theme picker via Ctrl+K → 'theme'.");
-        window.dispatchEvent(ev);
         break;
       }
       case "code":
@@ -272,7 +262,7 @@ const VsTerminal = () => {
               className={`uppercase tracking-wider text-[11px] py-1 ${
                 t === "terminal"
                   ? "text-white border-b border-white"
-                  : "hover:text-[#cccccc]"
+                  : "hidden sm:block hover:text-[#cccccc]"
               }`}
             >
               {t}
@@ -301,6 +291,7 @@ const VsTerminal = () => {
           </button>
           <button
             type="button"
+            onClick={() => setTerminalOpen(false)}
             title="Hide panel"
             className="p-1 hover:bg-[#3c3c3c] rounded"
           >
@@ -316,6 +307,7 @@ const VsTerminal = () => {
           </button>
           <button
             type="button"
+            onClick={() => setTerminalOpen(false)}
             title="Kill terminal"
             className="p-1 hover:bg-[#3c3c3c] rounded"
           >

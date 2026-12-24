@@ -29,7 +29,7 @@
   "whatIStudiedSEE": "Secondary School (SEE)",
   "schoolName": "Pragati Adarsha English School",
   "schoolLocation": "Lagankhel, Lalitpur.",
-  "uniyear": "2020 — 2024",
+  "uniyear": "2021 — 2025",
   "higherYear": "2018 — 2020",
   "secondaryYear": "2005 — 2018",
   "latest": "LATEST",
@@ -42,7 +42,7 @@
   "nav_experience": "Experience",
   "nav_contact": "Contact",
 
-  "footer_email": "📧 bvekjoshi03@gmail.com",
+  "footer_email": "📧 {{email}}",
   "footer_location": "📍 Tangal Lalitpur-19, Nepal",
 
   "scroll_back_to_top": "Scroll to top",
@@ -50,7 +50,6 @@
   "stats_title": "By the numbers",
   "stats_years_experience": "Years of Experience",
   "stats_projects_shipped": "Projects Shipped",
-  "stats_happy_clients": "Happy Clients",
   "stats_technologies": "Technologies",
 
   "projects_title_my": "My",
@@ -63,12 +62,13 @@
   "projects_filter_ecommerce": "E-commerce",
   "projects_prev": "Previous project",
   "projects_next": "Next project",
+  "projects_view": "View",
 
   "experience_title_journey": "My Journey as a",
   "experience_title_role": "Frontend Developer",
-  "experience_intro": "I started my journey at Fintech Industry and spent 1 year building strong skills in designing scalable applications, handling complex business logic, and delivering secure, user-centric solutions. Here's a timeline of my journey.",
+  "experience_intro": "I started my journey in the fintech industry and have spent over {{years}} years building strong skills in designing scalable applications, handling complex business logic, and delivering secure, user-centric solutions. Here's a timeline of my journey.",
 
-  "cmdk_placeholder": "Type a command or search… (try 'projects', 'theme')",
+  "cmdk_placeholder": "Type a command or search… (try 'projects', 'contact')",
   "cmdk_no_matches": "No matches for",
   "cmdk_group_navigation": "Navigation",
   "cmdk_group_actions": "Actions",
@@ -87,9 +87,6 @@
   "cmdk_open_vs_hint": "Developer-style profile",
   "cmdk_download_cv": "Download CV",
   "cmdk_download_cv_hint": "PDF resume",
-  "cmdk_switch_to_light": "Switch to Light theme",
-  "cmdk_switch_to_dark": "Switch to Dark theme",
-  "cmdk_toggle_appearance": "Toggle appearance",
   "cmdk_switch_to_nepali": "Switch language to Nepali",
   "cmdk_switch_to_english": "Switch language to English",
   "cmdk_toggle_language": "Toggle language",
@@ -139,4 +136,3 @@
   "music_repeat_one": "Repeat one",
   "music_footer_note": "No audio files were harmed in the making of this section. Sound is synthesized live."
 }
-

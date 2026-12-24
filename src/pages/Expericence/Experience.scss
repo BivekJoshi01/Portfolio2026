@@ -15,11 +15,11 @@
   width: 100%;
   background: linear-gradient(to bottom,
       transparent 0%,
-      rgba(99, 102, 241, 0.2) 10%,
-      rgba(99, 102, 241, 1) 15%,
-      rgba(139, 92, 246, 1) 50%,
-      rgba(217, 70, 239, 1) 85%,
-      rgba(217, 70, 239, 0.2) 95%,
+      rgba(255, 181, 46, 0.2) 10%,
+      rgba(255, 181, 46, 1) 15%,
+      rgba(236, 114, 70, 1) 50%,
+      rgba(217, 48, 95, 1) 85%,
+      rgba(217, 48, 95, 0.2) 95%,
       transparent 100%);
   transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   mask-image: linear-gradient(to bottom, black 0%, black 98%, transparent 100%);
@@ -44,9 +44,10 @@
 
     .timeline-dot {
       background: var(--primary);
-      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2),
-        0 0 0 8px rgba(59, 130, 246, 0.1),
-        0 0 20px rgba(59, 130, 246, 0.5);
+      color: #fff;
+      box-shadow: 0 0 0 4px rgba(217, 48, 95, 0.2),
+        0 0 0 8px rgba(217, 48, 95, 0.1),
+        0 0 20px rgba(217, 48, 95, 0.5);
     }
   }
 

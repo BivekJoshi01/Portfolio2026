@@ -3,13 +3,14 @@ import "./Experience.scss";
 import { experiences } from "./ExperienceData";
 import ExperienceCard from "./ExperienceCard/ExperienceCard";
 import { useTranslation } from "react-i18next";
+import { YEARS_OF_EXPERIENCE } from "../../data/profile";
 
 const Experience = () => {
   const sectionRef = useRef(null);
   const progressRef = useRef(null);
   const itemRefs = useRef([]);
   const [activeIndices, setActiveIndices] = useState([]);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -40,7 +41,7 @@ const Experience = () => {
         }
       },
       {
-        threshold: 0.7,
+        threshold: 0.4,
       },
     );
 
@@ -53,10 +54,10 @@ const Experience = () => {
 
   return (
     <div
-      className="mt-50 pl-15 mb-50"
+      className="min-w-0 mt-32 mb-20 md:mt-50 md:pl-24 md:mb-50"
       style={{ minHeight: "90vh", display: "flex", alignItems: "center" }}
     >
-      <section className="experience-section" ref={sectionRef} id="experience">
+      <section className="experience-section min-w-0" ref={sectionRef} id="experience">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <h2
             className="
@@ -70,7 +71,13 @@ const Experience = () => {
               {t("experience_title_role")}
             </span>
           </h2>
-          <div>{t("experience_intro")}</div>
+          <div>
+            {t("experience_intro", {
+              years: YEARS_OF_EXPERIENCE.toLocaleString(
+                i18n.language === "np" ? "en-u-nu-deva" : "en",
+              ),
+            })}
+          </div>
 
           <div className="relative pl-8 md:pl-12 mt-20">
             <div className="timeline-line">

@@ -9,44 +9,44 @@ const SOURCE = `{
   "experience": [
     {
       "company": "Legal Remit",
-      "role": "Frontend Developer",
+      "role": "Mid Level Frontend Developer",
       "type": "Full-time",
-      "start": "2024-01",
+      "start": "2024-07",
       "end": "present",
       "stack": ["React", "Redux Toolkit", "Tailwind", "REST"],
       "highlights": [
-        "Built KYC and remittance flows used by thousands of customers",
-        "Owned the design system upgrade — components, tokens, docs",
-        "Improved Lighthouse perf score from 62 to 91 on key pages"
+        "Built a real-time chat with WebSockets (Socket.IO / STOMP)",
+        "Uses Redux for complex state management",
+        "Works with backend teams to optimize API responses"
       ]
     },
     {
-      "company": "DGHub",
-      "role": "Full-Stack Developer",
+      "company": "DG HUB",
+      "role": "Frontend Intern > Associate Jr",
       "type": "Full-time",
-      "start": "2022-06",
-      "end": "2023-12",
-      "stack": ["React", "Node.js", "Express", "PostgreSQL"],
+      "start": "2022-12",
+      "end": "2024-05",
+      "stack": ["React", "TypeScript", "Redux", "REST"],
       "highlights": [
-        "Designed and shipped HRMS modules: payroll, attendance, leaves",
-        "Wrote integration tests for billing logic — caught 4 prod bugs early",
-        "Mentored two junior devs through code review and pairing"
+        "Worked on the Clients Portal, HRMS and KYC System",
+        "Built frontends with React, TypeScript, Formik, Yup and Redux",
+        "Improved the UI with styled-components and component libraries"
       ]
     },
     {
-      "company": "Freelance",
-      "role": "Web Developer",
-      "type": "Contract",
-      "start": "2021-01",
-      "end": "2022-05",
-      "stack": ["React", "Tailwind", "Firebase"],
+      "company": "Tribhuvan University",
+      "role": "Campus Summer Project",
+      "type": "Project",
+      "start": "2021-03",
+      "end": "2024-04",
+      "stack": ["React", "Tailwind"],
       "highlights": [
-        "Delivered marketing sites for cafes, consultancies, and clinics",
-        "Set up CI/CD on Render and Vercel for hands-off deploys"
+        "Render Education Consultancy: landing page with login portal",
+        "Pet Care and Adoption E-commerce"
       ]
     }
   ],
-  "languages": ["English", "Nepali", "Hindi"],
+  "languages": ["Nepali", "English", "Nepal Bhasa"],
   "interests": ["Open source", "3D on the web", "Coffee"]
 }
 `;

@@ -9,28 +9,15 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { ProjectList } from "./ProjectList";
 import ProjectCard from "./ProjectCard";
+import ProjectFilter from "./ProjectFilter";
 import { AnimatePresence, motion } from "framer-motion";
 import TypeWriter from "../../components/TypeWriter/TypeWriter";
-
-const CATEGORY_KEYS = {
-  All: "projects_filter_all",
-  Fintech: "projects_filter_fintech",
-  Enterprise: "projects_filter_enterprise",
-  Web: "projects_filter_web",
-  "E-commerce": "projects_filter_ecommerce",
-};
 
 const Projects = () => {
   const swiperRef = useRef(null);
   const [hoveredProject, setHoveredProject] = useState(null);
   const [activeCategory, setActiveCategory] = useState("All");
   const { t } = useTranslation();
-
-  const categories = useMemo(() => {
-    const set = new Set(["All"]);
-    ProjectList.forEach((p) => p.category && set.add(p.category));
-    return Array.from(set);
-  }, []);
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === "All") return ProjectList;
@@ -70,54 +57,22 @@ const Projects = () => {
 
         {/* Filters + Navigation */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div
-            className="flex flex-wrap gap-2"
-            role="tablist"
-            aria-label="Project categories"
-          >
-            {categories.map((cat) => {
-              const isActive = activeCategory === cat;
-              const label = CATEGORY_KEYS[cat] ? t(CATEGORY_KEYS[cat]) : cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setActiveCategory(cat)}
-                  role="tab"
-                  aria-selected={isActive}
-                  className="relative rounded-full px-3 py-1 text-xs sm:text-sm font-semibold transition-colors"
-                  style={{
-                    color: isActive ? "#fff" : "var(--nav-text, currentColor)",
-                  }}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="project-filter-pill"
-                      className="absolute inset-0 rounded-full"
-                      style={{ background: "var(--primary)" }}
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative z-10">{label}</span>
-                </button>
-              );
-            })}
-          </div>
+          <ProjectFilter active={activeCategory} onChange={setActiveCategory} />
 
           <div className="flex gap-2 sm:gap-3">
             <button
               onClick={() => swiperRef.current?.swiper?.slidePrev()}
-              className="bg-(--primary) rounded-full p-1 sm:p-2 font-bold"
+              className="bg-(--primary) text-white rounded-full p-2 font-bold"
               aria-label={t("projects_prev")}
             >
-              <ChevronLeft size={16} sm={20} />
+              <ChevronLeft size={16} />
             </button>
             <button
               onClick={() => swiperRef.current?.swiper?.slideNext()}
-              className="bg-(--primary) 0 rounded-full p-1 sm:p-2 font-bold"
+              className="bg-(--primary) text-white rounded-full p-2 font-bold"
               aria-label={t("projects_next")}
             >
-              <ChevronRight size={16} sm={20} />
+              <ChevronRight size={16} />
             </button>
           </div>
         </div>
@@ -178,13 +133,13 @@ const Projects = () => {
                 </div>
               </motion.div>
 
-              <div className="relative bg-amber-300 border border-white/5 px-2 sm:px-4 py-0.5 sm:py-1 rounded-xl tracking-tight text-violet-500 text-xs sm:text-sm">
+              <div className="relative bg-(--highlight) border border-white/5 px-2 sm:px-4 py-0.5 sm:py-1 rounded-xl tracking-tight text-(--on-highlight) text-xs sm:text-sm">
                 <TypeWriter
                   text={[hoveredProject?.description]}
                   typingSpeed={75}
                   pauseDuration={1500}
                   showCursor={true}
-                  textColors={"blue"}
+                  textColors={["currentColor"]}
                 />
               </div>
             </div>

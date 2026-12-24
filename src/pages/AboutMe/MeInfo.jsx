@@ -5,6 +5,7 @@ import {
   FaGithub,
   FaTwitter,
 } from "react-icons/fa";
+import { LINKEDIN_URL } from "../../data/profile";
 
 export const socials = [
   {
@@ -20,7 +21,7 @@ export const socials = [
   {
     name: "linkedin",
     icon: <FaLinkedinIn />,
-    link: "https://www.linkedin.com/in/bivek-joshi-68b02b239/",
+    link: LINKEDIN_URL,
   },
   { name: "github", icon: <FaGithub />, link: "https://github.com/BivekJoshi" },
   { name: "twitter", icon: <FaTwitter />, link: "https://x.com/Bvkjosi03Joshi" },

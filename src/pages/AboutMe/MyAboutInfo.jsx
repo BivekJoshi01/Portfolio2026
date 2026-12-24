@@ -1,6 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { motion, useMotionValue, animate } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import {
+  PROJECT_COUNT,
+  USERS_IMPACTED,
+  YEARS_OF_EXPERIENCE,
+} from "../../data/profile";
 
 // Main Component
 const MyAboutInfo = () => {
@@ -65,10 +70,10 @@ const MyAboutInfo = () => {
               px-4 sm:px-5
               py-1.5 sm:py-2
               rounded-full
-              bg-white/80 backdrop-blur
+              bg-white/80 dark:bg-white/10 backdrop-blur
               shadow border
               text-xs sm:text-sm
-              font-medium text-(--secondary)
+              font-medium text-(--secondary) dark:text-(--accent)
               hover:scale-105 transition
             "
           >
@@ -82,21 +87,21 @@ const MyAboutInfo = () => {
         className="
           flex flex-col sm:flex-row
           items-center sm:items-stretch
-          gap-4 sm:gap-6 md:gap-8
+          gap-4 sm:gap-3
           mb-10 md:mb-12
           bg-(--primary-subtle) backdrop-blur
           rounded-2xl
-          px-10 sm:px-8
+          px-10 sm:px-4
           py-5
           shadow
           max-w-lg
         "
       >
-        <Stat value={3} suffix="+" label={t("yearExperience")} />
+        <Stat value={YEARS_OF_EXPERIENCE} suffix="+" label={t("yearExperience")} />
         <Divider />
-        <Stat value={10} suffix="+" label={t("project")} />
+        <Stat value={PROJECT_COUNT} suffix="+" label={t("project")} />
         <Divider />
-        <Stat value={10000} suffix="+" label={t("userImpacted")} isLarge />
+        <Stat value={USERS_IMPACTED} suffix="+" label={t("userImpacted")} isLarge />
       </div>
 
       {/* CTA Buttons */}
@@ -112,7 +117,7 @@ const MyAboutInfo = () => {
             px-7 sm:px-8
             py-3.5 sm:py-4
             text-sm sm:text-base
-            bg-(--primary)
+            bg-(--primary) text-white
             rounded-xl
             shadow-lg
             hover:scale-105
@@ -169,7 +174,7 @@ const Stat = ({ value, suffix = "", label, isLarge = false }) => {
   }, [count, value, isLarge]);
 
   return (
-    <div className="text-center min-w-30">
+    <div className="text-center min-w-30 sm:min-w-0 sm:flex-1">
       <motion.div className="text-xl sm:text-2xl font-bold text-(--secondary)">
         {display} {suffix}
       </motion.div>

@@ -3,9 +3,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Globe2, ExternalLink } from "lucide-react";
 import ContactCard from "./ContactCard";
 import GlobeLoader from "./GlobeLoader";
+import JhyaFrame from "./JhyaFrame";
 import "./ContactMeMap.css";
 import { useTranslation } from "react-i18next";
-import { useSelector } from "react-redux";
 
 // three.js + textures live in their own chunk so the form renders immediately.
 const EarthScene = lazy(() => import("./EarthScene"));
@@ -19,16 +19,13 @@ const ContactMe = () => {
 
   const [openMap, setOpenMap] = useState(false);
 
-  const theme = useSelector((state) => state.theme.mode);
-  const isDark = theme === "dark";
-
   return (
     <div className="w-full px-4 sm:px-6 pt-28 pb-12">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
-        className="mb-6 md:mb-8"
+        className="mb-10"
       >
         <p className="font-mono text-[10px] tracking-[0.35em] uppercase opacity-60 mb-2">
           {"// Get in touch"}
@@ -39,20 +36,22 @@ const ContactMe = () => {
             {t("me")}
           </span>
         </h2>
-        <p className="text-base sm:text-lg lg:text-xl max-w-2xl leading-relaxed opacity-80">
+        <p className="text-base sm:text-lg lg:text-xl max-w-2xl lg:max-w-[44%] leading-relaxed opacity-80">
           Idea Into Product — have a project in mind? Send a message, or spin
           the globe to see where I build from.
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-stretch">
         {/* LEFT — Contact */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
         >
-          <ContactCard />
+          <JhyaFrame className="h-full">
+            <ContactCard />
+          </JhyaFrame>
         </motion.div>
 
         {/* RIGHT — Earth / Map */}
@@ -60,59 +59,68 @@ const ContactMe = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
-          className="relative h-[380px] sm:h-[440px] lg:h-auto lg:min-h-[480px] rounded-2xl overflow-hidden"
-          style={{
-            background:
-              "radial-gradient(circle at 50% 45%, var(--glow-color), transparent 70%)",
-            border: "1px solid var(--card-border)",
-          }}
+          className="mt-28 lg:mt-0"
         >
-          <AnimatePresence mode="wait" initial={false}>
-            {openMap ? (
-              <motion.div
-                key="map"
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4 }}
-                className="absolute inset-0"
-              >
-                <iframe
-                  title="Google Map — Tangal, Lalitpur"
-                  src={MAP_EMBED_URL}
-                  width="100%"
-                  height="100%"
-                  style={{
-                    border: 0,
-                    filter: isDark ? "invert(90%) hue-rotate(180deg)" : "none",
-                  }}
-                  allowFullScreen
-                  loading="lazy"
-                />
-                <div className="absolute top-3 right-3 flex gap-2">
-                  <MapButton as="a" href={MAP_LINK_URL} target="_blank" rel="noreferrer">
-                    <ExternalLink size={13} />
-                    Open
-                  </MapButton>
-                  <MapButton onClick={() => setOpenMap(false)}>
-                    <Globe2 size={13} />
-                    Globe
-                  </MapButton>
-                </div>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="globe"
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
-                className="absolute inset-0"
-              >
-                <Suspense fallback={<GlobeLoader />}>
-                  <EarthScene onOpenMap={setOpenMap} />
-                </Suspense>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          <JhyaFrame
+            toran
+            className="h-[380px] sm:h-[440px] lg:h-full lg:min-h-[480px]"
+          >
+            <div
+              className="relative h-full rounded-2xl overflow-hidden"
+              style={{
+                background:
+                  "radial-gradient(circle at 50% 45%, var(--glow-color), transparent 70%)",
+                border: "1px solid var(--card-border)",
+              }}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                {openMap ? (
+                  <motion.div
+                    key="map"
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.4 }}
+                    className="absolute inset-0"
+                  >
+                    <iframe
+                      title="Google Map — Tangal, Lalitpur"
+                      src={MAP_EMBED_URL}
+                      width="100%"
+                      height="100%"
+                      style={{
+                        border: 0,
+                        filter: "invert(90%) hue-rotate(180deg)",
+                      }}
+                      allowFullScreen
+                      loading="lazy"
+                    />
+                    <div className="absolute top-3 right-3 flex gap-2">
+                      <MapButton as="a" href={MAP_LINK_URL} target="_blank" rel="noreferrer">
+                        <ExternalLink size={13} />
+                        Open
+                      </MapButton>
+                      <MapButton onClick={() => setOpenMap(false)}>
+                        <Globe2 size={13} />
+                        Globe
+                      </MapButton>
+                    </div>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="globe"
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="absolute inset-0"
+                  >
+                    <Suspense fallback={<GlobeLoader />}>
+                      <EarthScene onOpenMap={setOpenMap} />
+                    </Suspense>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </JhyaFrame>
         </motion.div>
       </div>
     </div>

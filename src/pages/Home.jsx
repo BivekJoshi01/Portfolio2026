@@ -5,86 +5,51 @@ import Projects from "./Projects/Projects";
 import EducationPageLayout from "./Education/EducationPageLayout";
 import StatsSection from "../components/Stats/StatsSection";
 import MusicPlayer from "../components/MusicPlayer/MusicPlayer";
+import JatraFinale from "./JatraFinale";
+
+// Top padding keeps the fixed logo off the headings on small screens
+const SECTION =
+  "min-h-[99vh] snap-start flex items-center justify-center pt-20 lg:pt-0";
 
 const Home = () => {
   return (
-    <div
-      style={{
-        scrollSnapType: "y mandatory",
-        height: "99vh",
-      }}
-      className="overflow-y-scroll scrollbar-hide"
-    >
-      <section
-        style={{
-          minHeight: "99vh",
-          scrollSnapAlign: "start",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
+    <div className="h-[99vh] w-full overflow-y-scroll scrollbar-hide snap-y snap-proximity lg:snap-mandatory">
+      {/* Short windows: keep the hero badge below the navbar logo */}
+      <section className={`${SECTION} lg:[@media(max-height:800px)]:pt-20`}>
         <MyProfile />
       </section>
 
-      <section
-        style={{
-          minHeight: "99vh",
-          scrollSnapAlign: "start",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
+      <section className={SECTION}>
         <AboutMe />
       </section>
 
-      <section
-        style={{
-          minHeight: "99vh",
-          scrollSnapAlign: "start",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
+      {/* Narasimha rises behind this section, see Jatra.jsx */}
+      <section className={SECTION} data-jatra-stage>
         <StatsSection />
       </section>
 
-      <section
-        style={{
-          minHeight: "99vh",
-          scrollSnapAlign: "start",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
+      <section className={SECTION}>
         <EducationPageLayout />
       </section>
 
-      <section
-        style={{
-          minHeight: "99vh",
-          scrollSnapAlign: "start",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
+      <section className={SECTION}>
         <Projects />
       </section>
 
+      {/* Phones and short windows: room for the dhime band below the player */}
       <section
-        style={{
-          minHeight: "99vh",
-          scrollSnapAlign: "start",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
+        className={`${SECTION} pb-[14vh] lg:pb-0 lg:[@media(max-height:860px)]:pb-[20vh]`}
+        data-band-stage
       >
         <MusicPlayer />
+      </section>
+
+      {/* Phones: form on top, the bhoto is held up below it */}
+      <section
+        className="min-h-[99vh] snap-start flex items-start lg:items-center justify-center pt-24 pb-[30vh] lg:pt-0 lg:pb-[6vh]"
+        data-bhoto-stage
+      >
+        <JatraFinale />
       </section>
     </div>
   );

@@ -1,5 +1,10 @@
 import React from "react";
 import VSBodyHelper from "../VSBodyHelper";
+import {
+  CONTACT_EMAIL,
+  LINKEDIN_URL,
+  YEARS_OF_EXPERIENCE,
+} from "../../../../data/profile";
 
 const SOURCE = `import React from "react";
 
@@ -12,8 +17,8 @@ const About_Me = () => {
     name: "Bivek Joshi",
     role: "Full-Stack Developer",
     location: "Lalitpur, Nepal",
-    email: "bvekjoshi03@gmail.com",
-    yearsOfExperience: 4,
+    email: "${CONTACT_EMAIL}",
+    yearsOfExperience: ${YEARS_OF_EXPERIENCE},
     available: true,
   };
 
@@ -25,8 +30,8 @@ const About_Me = () => {
 
   const socials = [
     { label: "GitHub",   href: "https://github.com/BivekJoshi01" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/bivekjoshi" },
-    { label: "Email",    href: "mailto:bvekjoshi03@gmail.com" },
+    { label: "LinkedIn", href: "${LINKEDIN_URL}" },
+    { label: "Email",    href: "mailto:${CONTACT_EMAIL}" },
   ];
 
   return (

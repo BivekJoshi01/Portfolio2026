@@ -14,8 +14,8 @@ import {
   MapPin,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { CONTACT_EMAIL, LINKEDIN_URL } from "../../data/profile";
 
-const CONTACT_EMAIL = "bvekjoshi03@gmail.com";
 const MESSAGE_LIMIT = 500;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const EMPTY_FORM = { name: "", email: "", subject: "", message: "" };
@@ -28,10 +28,11 @@ const FIELDS = [
 
 const CHANNELS = [
   { label: "GitHub", href: "https://github.com/BivekJoshi01", icon: FaGithub },
-  { label: "LinkedIn", href: "https://linkedin.com/in/bivekjoshi", icon: FaLinkedin },
+  { label: "LinkedIn", href: LINKEDIN_URL, icon: FaLinkedin },
 ];
 
-const ContactCard = () => {
+// compact: just the form, for the end of the home page
+const ContactCard = ({ compact = false }) => {
   const [form, setForm] = useState(EMPTY_FORM);
   const [focused, setFocused] = useState(null);
   const [status, setStatus] = useState("idle"); // idle | sending | sent
@@ -129,21 +130,23 @@ const ContactCard = () => {
           </div>
         </div>
 
-        <form onSubmit={onSubmit} className="relative p-5 sm:p-7 space-y-5">
+        <form onSubmit={onSubmit} className={`relative ${compact ? "p-5 space-y-3" : "p-5 sm:p-7 space-y-5"}`}>
           {/* Heading */}
           <div className="space-y-1.5">
             <h3 className="text-2xl sm:text-3xl font-extrabold leading-tight">
-              Open a <span style={{ color: "var(--primary)" }}>channel</span>
+              Open a <span style={{ color: "var(--accent)" }}>channel</span>
               <span
                 aria-hidden
                 className="ml-1 inline-block w-[10px] h-[22px] align-[-2px] animate-pulse"
                 style={{ background: "var(--primary)" }}
               />
             </h3>
-            <p className="text-sm opacity-70">
-              I usually reply within a day. Freelance, full-time, or just a
-              chat — all welcome.
-            </p>
+            {!compact && (
+              <p className="text-sm opacity-70">
+                I usually reply within a day. Freelance, full-time, or just a
+                chat — all welcome.
+              </p>
+            )}
           </div>
 
           {/* Row inputs */}
@@ -174,7 +177,7 @@ const ContactCard = () => {
             <FieldShell focused={focused === "message"}>
               <textarea
                 id="contact-message"
-                rows="4"
+                rows={compact ? 3 : 4}
                 required
                 maxLength={MESSAGE_LIMIT}
                 value={form.message}
@@ -203,7 +206,7 @@ const ContactCard = () => {
               className="relative overflow-hidden flex-1 group rounded-lg font-mono text-sm tracking-[0.2em] font-bold py-3.5 px-5 disabled:opacity-90"
               style={{
                 background:
-                  "linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 55%, var(--secondary)))",
+                  "linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 75%, #4a35b5))",
                 color: "white",
                 boxShadow:
                   "0 8px 30px -6px color-mix(in srgb, var(--primary) 70%, transparent), inset 0 1px 0 rgba(255,255,255,0.25)",
@@ -263,25 +266,27 @@ const ContactCard = () => {
         </form>
 
         {/* Direct channels */}
-        <div
-          className="relative flex flex-wrap items-center gap-2 px-5 sm:px-7 py-4 border-t"
-          style={{ borderColor: "var(--card-border)" }}
-        >
-          <span className="font-mono text-[10px] tracking-[0.25em] uppercase opacity-60 mr-1">
-            Or directly
-          </span>
-          <CopyEmailChip />
-          {CHANNELS.map(({ label, href, icon: Icon }) => (
-            <Chip key={label} as="a" href={href} target="_blank" rel="noreferrer">
-              <Icon size={13} />
-              {label}
+        {!compact && (
+          <div
+            className="relative flex flex-wrap items-center gap-2 px-5 sm:px-7 py-4 border-t"
+            style={{ borderColor: "var(--card-border)" }}
+          >
+            <span className="font-mono text-[10px] tracking-[0.25em] uppercase opacity-60 mr-1">
+              Or directly
+            </span>
+            <CopyEmailChip />
+            {CHANNELS.map(({ label, href, icon: Icon }) => (
+              <Chip key={label} as="a" href={href} target="_blank" rel="noreferrer">
+                <Icon size={13} />
+                {label}
+              </Chip>
+            ))}
+            <Chip as="span">
+              <MapPin size={13} />
+              Lalitpur, Nepal
             </Chip>
-          ))}
-          <Chip as="span">
-            <MapPin size={13} />
-            Lalitpur, Nepal
-          </Chip>
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -301,7 +306,7 @@ const FieldLabel = ({ htmlFor, icon: Icon, label, required }) => (
   >
     <Icon size={11} />
     <span>{label}</span>
-    {required && <span style={{ color: "var(--primary)" }}>*</span>}
+    {required && <span style={{ color: "var(--accent)" }}>*</span>}
   </label>
 );
 
@@ -358,7 +363,7 @@ const FieldInput = ({ field, value, onChange, focused, setFocused }) => {
 const Chip = ({ as: Tag = "button", children, ...props }) => (
   <Tag
     {...props}
-    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs transition-colors hover:text-(--primary)"
+    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs transition-colors hover:text-(--accent)"
     style={{
       background: "color-mix(in srgb, var(--bg) 50%, transparent)",
       border: "1px solid var(--card-border)",

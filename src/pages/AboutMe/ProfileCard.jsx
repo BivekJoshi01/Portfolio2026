@@ -9,12 +9,12 @@ const ProfileCard = () => {
       style={{ width: "100%", height: "auto", position: "relative" }}
       className="
       bg-linear-to-tr
-      from-indigo-400/20
-      via-amber-100/20
-      to-purple-800/20
+      from-[#6a4be0]/20
+      via-[#ffc764]/15
+      to-[#d9305f]/20
       backdrop-blur-xl
       rounded-4xl
-      shadow-[0_8px_32px_0_rgba(31,38,135,0.37)]
+      shadow-[0_8px_32px_0_rgba(26,21,69,0.35)]
       w-full max-w-[340px] sm:max-w-[360px] md:w-[380px]
       mx-auto overflow-hidden
       p-[1.2px] md:p-[1.5px]
@@ -69,7 +69,7 @@ const ProfileCard = () => {
           <div
             className="
               absolute inset-0 rounded-full
-              bg-linear-to-br from-indigo-400 to-purple-400
+              bg-linear-to-br from-(--highlight) to-(--primary)
               blur-xl md:blur-2xl
               opacity-30
             "

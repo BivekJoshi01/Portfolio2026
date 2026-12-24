@@ -1,0 +1,648 @@
+/* Sits behind page content (inside .content) and above the circuit grid.
+   --s screens scrolled, --n Narasimha 0..1, --m moon -1..1, --night 0..1,
+   --set sun 0 up..1 down,
+   --dark 0 moonlit..1 pitch black at the bottom of the page,
+   --band and --bhoto 0..1 while the music player and the last screen are up,
+   --mx/--my pointer -1..1 */
+.jatra {
+  --sun-core: #ffc877;
+  --sun-edge: #d9482b;
+  --sun-haze: rgba(214, 72, 40, 0.2);
+  --patan-body: #170f1c;
+  --patan-shade: #110b15;
+  --patan-roof: #211527;
+  --patan-hollow: #0a060d;
+  --patan-line: #38243a;
+  --patan-gold: #7d5426;
+  --crowd: #0a070e;
+  --crowd-indigo: #262043;
+  --crowd-wine: #481b30;
+  --crowd-teal: #1d4050;
+  --crowd-black: #120d18;
+  --crowd-cream: #8f84a8;
+  --crowd-skin: #855647;
+  --crowd-hair: #08050a;
+  --crowd-red: #9c2949;
+  --crowd-gold: #b9812f;
+  --crowd-line: rgba(12, 8, 30, 0.65);
+  --window: #ffb52e;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Moonlit: gilt and cloth turn silver-blue, torches and windows stay warm */
+.jatra[data-night] {
+  --patan-body: #111a2e;
+  --patan-shade: #0c1323;
+  --patan-roof: #1a2742;
+  --patan-hollow: #060a14;
+  --patan-line: #3a4f7a;
+  --patan-gold: #7288b4;
+  --crowd: #060912;
+  --crowd-cream: #8595bf;
+}
+
+.jatra > * {
+  position: absolute;
+  bottom: 0;
+  max-width: none;
+  will-change: transform;
+}
+
+/* Setting sun with its haze. Down behind the roofs on the right by About */
+.jatra-sun {
+  --size: 17vh;
+  left: 74vw;
+  bottom: 13vh;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: linear-gradient(var(--sun-core), var(--sun-edge) 85%);
+  box-shadow:
+    0 0 6vh 1vh var(--sun-haze),
+    0 0 26vh 12vh var(--sun-haze);
+  opacity: calc((0.85 - 0.35 * var(--set)) * (1 - var(--night)));
+  transform: translate3d(
+    calc(var(--mx) * -0.2vw),
+    calc(var(--set) * 24vh),
+    0
+  );
+}
+
+/* ---------- Night of Kartik Naach ---------- */
+
+.jatra-stars {
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: calc(var(--night) * 0.75 * (1 - var(--dark)));
+}
+
+.jatra-stars-twinkle {
+  animation: moon-twinkle 3.4s ease-in-out infinite alternate;
+}
+
+/* Pool of light around the moon, and behind Narasimha */
+.jatra-moonlight {
+  inset: 0;
+  background:
+    radial-gradient(60vh 52vh at 50% 23%, rgba(150, 184, 255, 0.24), transparent),
+    radial-gradient(75vh 42vh at 50% 82%, rgba(150, 184, 255, 0.3), transparent);
+  opacity: var(--n);
+}
+
+/* One arc: up on the left, opposite the sunset, over Narasimha, down on the right */
+.jatra-moon {
+  --size: 21vh;
+  --low: min(1, max(var(--m), 0 - var(--m)) * 1.4);
+  top: 12vh;
+  bottom: auto;
+  left: 50%;
+  width: var(--size);
+  height: var(--size);
+  /* Comes in with the night, and has faded out before it reaches the roofs again */
+  opacity: clamp(0, min(var(--night) * 3, (0.85 - var(--m)) * 2.5), 1);
+  transform: translate3d(
+    calc(-50% + var(--m) * 54vw + var(--mx) * -0.4vw),
+    calc(var(--low) * var(--low) * 66vh),
+    0
+  );
+}
+
+.moon-disc {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 4vh 0.5vh rgba(196, 215, 255, 0.45),
+    0 0 16vh 5vh rgba(140, 175, 255, 0.22);
+}
+
+/* Low on the horizon the moon is still amber */
+.moon-amber {
+  position: absolute;
+  inset: 1%;
+  border-radius: 50%;
+  background: linear-gradient(rgba(255, 176, 84, 0.75), rgba(222, 84, 40, 0.85));
+  opacity: var(--low);
+  will-change: opacity;
+}
+
+.moon-cloud {
+  position: absolute;
+  max-width: none;
+  animation: moon-drift 16s ease-in-out infinite alternate;
+}
+
+.moon-cloud-low {
+  left: -62%;
+  bottom: 2%;
+  width: 135%;
+}
+
+.moon-cloud-high {
+  left: 62%;
+  top: 22%;
+  width: 92%;
+  animation-duration: 23s;
+  animation-direction: alternate-reverse;
+}
+
+/* Inner pages run text down here: keep the haze, drop the disc */
+.jatra[data-home="false"] .jatra-sun {
+  background: none;
+  opacity: 0.4;
+}
+
+/* Far: slowest. 3600 x 400 artwork at a fixed 9:1, sized by height so roofs are
+   never cropped; max() stops the walk at the last temple on very wide screens. */
+.jatra-skyline {
+  --walk: calc(var(--s) * -12vh);
+  left: 0;
+  bottom: 3vh;
+  width: 306vh;
+  height: 34vh;
+  /* Faintness comes from the --patan tones; opacity only for the final dark */
+  opacity: calc(1 - 0.9 * var(--dark));
+  transform: translate3d(
+    calc(max(var(--walk), 101vw - 306vh) + var(--mx) * -0.5vw),
+    0,
+    0
+  );
+}
+
+.patan-body { fill: var(--patan-body); }
+.patan-shade { fill: var(--patan-shade); }
+.patan-roof { fill: var(--patan-roof); }
+.patan-hollow,
+.patan-inlay { fill: var(--patan-hollow); fill-rule: evenodd; }
+.patan-gold { fill: var(--patan-gold); }
+.patan-glow { fill: var(--window); opacity: 0.75; }
+.patan-line { fill: none; stroke: var(--patan-line); stroke-width: 1.3; }
+
+/* Inner pages have content all the way down, and start further along: from the
+   palace to Mahabouddha */
+.jatra[data-home="false"] .jatra-skyline {
+  --walk: calc(-85vh + var(--s) * -4vh);
+  opacity: 0.5;
+}
+
+/* Middle: stands in the gap between the two columns of the hero, eases into
+   the same gap in About, then rolls off right before the stats */
+.jatra-chariot {
+  --roll: calc(3.5 * min(var(--s), 1) + 62 * max(0, var(--s) - 1));
+  left: calc(50vw - 69px);
+  bottom: 3vh;
+  height: 82vh;
+  aspect-ratio: 540 / 985;
+  margin-left: calc(82vh * -0.228);
+  opacity: calc(0.75 - 0.2 * min(1, var(--s)));
+  transform: translate3d(calc(var(--roll) * 1vw + var(--mx) * -0.6vw), 0, 0);
+}
+
+.jatra-chariot-art,
+.jatra-narasimha-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Matches ground speed: 1vw of travel on a wheel 6.7vh in radius, at 16:10 */
+.jatra-wheel {
+  transform: rotate(calc(var(--roll) * 13.7deg));
+}
+
+.jatra-spire {
+  transform-origin: 205px 600px;
+  animation: jatra-sway 5s ease-in-out infinite alternate;
+}
+
+.jatra-streamer {
+  transform-origin: 205px 80px;
+  animation: jatra-flutter 1.6s ease-in-out infinite alternate;
+}
+
+/* Rises from behind the crowd at the stats section */
+.jatra-narasimha {
+  left: 50%;
+  bottom: 2vh;
+  height: 43vh;
+  aspect-ratio: 1400 / 640;
+  opacity: var(--n);
+  transform: translate3d(calc(-50% + var(--mx) * 1.2vw), calc((1 - var(--n)) * 130%), 0)
+    scale(calc(0.8 + var(--n) * 0.2));
+}
+
+.jatra:not([data-stage]) .jatra-narasimha {
+  display: none;
+}
+
+.nara-dance {
+  transform-origin: 0 360px;
+  animation: jatra-dance 1.3s ease-in-out infinite alternate;
+}
+
+.nara-head {
+  transform-origin: 0 170px;
+  animation: nara-toss 2.6s ease-in-out infinite alternate;
+}
+
+.nara-arm {
+  transform-origin: 150px 210px;
+  animation: nara-claw 1.3s ease-in-out infinite alternate;
+}
+
+/* Fire: a 5s cycle per side. --at offsets the side, --late each part of it */
+.fire-puff,
+.fire-spark,
+.fire-powder,
+.fire-glow {
+  opacity: 0;
+  animation: fire-puff 5s calc(1s + var(--at) + var(--late, 0s)) ease-out infinite;
+}
+
+.fire-puff {
+  transform-origin: 0 30px;
+}
+
+.fire-spark {
+  fill: #ffc83d;
+  animation-name: fire-spark;
+}
+
+.fire-powder {
+  fill: #ffe9b8;
+  animation-name: fire-powder;
+}
+
+.fire-glow {
+  opacity: 0.35;
+  animation-name: fire-glow;
+}
+
+.fire-torch {
+  transform-origin: 0 6px;
+  animation: jatra-flicker 0.45s ease-in-out infinite alternate;
+}
+
+.jatra-pupils {
+  transform: translate(calc(var(--mx) * 17px), calc(var(--my) * 8px));
+}
+
+/* Near: fastest */
+.jatra-crowd {
+  left: -4vw;
+  width: 395.3vh;
+  height: 14vh;
+  /* Lamplit again for Bhoto Jatra */
+  opacity: calc(1 - 0.72 * var(--dark) * (1 - 0.75 * var(--bhoto)));
+  transform: translate3d(calc(var(--s) * -20vh + var(--mx) * -2vw), 0, 0);
+}
+
+.crowd-back { fill: var(--crowd); }
+.crowd-indigo { fill: var(--crowd-indigo); }
+.crowd-wine { fill: var(--crowd-wine); }
+.crowd-teal { fill: var(--crowd-teal); }
+.crowd-black { fill: var(--crowd-black); }
+.crowd-cream { fill: var(--crowd-cream); }
+.crowd-skin { fill: var(--crowd-skin); }
+.crowd-hair { fill: var(--crowd-hair); }
+.crowd-red { fill: var(--crowd-red); }
+.crowd-gold { fill: var(--crowd-gold); }
+.crowd-glow { fill: #ffd98a; }
+.crowd-line { fill: none; stroke: var(--crowd-line); stroke-width: 1.3; stroke-linecap: round; }
+
+/* Everyone moves to one dhime beat of 1.3s */
+.crowd-bounce {
+  animation: crowd-bounce 0.65s ease-in-out infinite alternate;
+}
+
+.crowd-dancer {
+  transform-origin: 0 120px;
+  animation: crowd-dance 0.65s var(--beat) ease-in-out infinite alternate;
+}
+
+.crowd-arm {
+  animation: crowd-wave 0.65s var(--beat) ease-in-out infinite alternate;
+}
+
+.crowd-arm-left { transform-origin: -18px 14px; }
+.crowd-arm-right { transform-origin: 18px 14px; }
+
+.crowd-handshake {
+  animation: crowd-shake 0.33s ease-in-out infinite alternate;
+}
+
+/* ---------- Dhime band, playing only while the music does ---------- */
+
+.jatra-band {
+  left: 50%;
+  bottom: 0;
+  height: 20vh;
+  aspect-ratio: 7;
+  opacity: var(--band);
+  transform: translate3d(calc(-50% + var(--mx) * -1vw), calc((1 - var(--band)) * 100%), 0);
+}
+
+.jatra:not([data-band]) .jatra-band,
+.jatra:not([data-finale]) :is(.jatra-bhoto, .jatra-return) {
+  display: none;
+}
+
+.jatra-band-art,
+.jatra-bhoto-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.band-player,
+.band-arm,
+.band-cymbal,
+.band-horn {
+  animation: 0.65s var(--beat) ease-in-out infinite alternate paused;
+}
+
+:root[data-music] :is(.band-player, .band-arm, .band-cymbal, .band-horn) {
+  animation-play-state: running;
+}
+
+.band-player { animation-name: band-step; }
+.band-arm { animation-name: band-beat; animation-duration: 0.325s; }
+.band-arm-off { animation-direction: alternate-reverse; }
+.band-cymbal { animation-name: band-clash; animation-duration: 0.325s; }
+.band-horn { transform-origin: 0 0; animation-name: band-blow; animation-duration: 1.3s; }
+
+/* ---------- Bhoto Jatra ---------- */
+
+/* In order: the chariot rolls in from the right (0-4s), the platform rises
+   (3.6s), the bhoto unfurls between the two men (4.6s) */
+@property --trip {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+.jatra-return {
+  --tall: 80vh;
+  --stop: 15vw;
+  --trip: 1;
+  /* Mirrored, so the wheels turn the right way on their own */
+  --roll: calc(var(--trip) * 95);
+  left: var(--stop);
+  bottom: 3vh;
+  height: var(--tall);
+  aspect-ratio: 540 / 985;
+  margin-left: calc(var(--tall) * -0.32);
+  opacity: var(--bhoto);
+  transform: translate3d(calc((1 - var(--trip)) * 95vw + var(--mx) * -0.6vw), 0, 0);
+  animation: chariot-return 4s cubic-bezier(0.25, 0.1, 0.3, 1) both;
+}
+
+.jatra-return .jatra-chariot-art {
+  transform: scaleX(-1);
+}
+
+.jatra-bhoto {
+  /* The contact form stands over its right edge */
+  left: 45vw;
+  bottom: 5vh;
+  height: min(42vh, 34vw);
+  aspect-ratio: 900 / 520;
+  opacity: var(--bhoto);
+  transform: translate3d(calc(-50% + var(--mx) * 0.8vw), 0, 0);
+}
+
+.jatra-bhoto-art {
+  animation: bhoto-rise 1s 3.6s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.bhoto-unfurl {
+  animation: bhoto-unfurl 0.9s 4.6s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+.bhoto-light {
+  animation: bhoto-light 1.6s 4.6s ease-out both;
+}
+
+.bhoto-vest {
+  transform-origin: 0 80px;
+  animation: bhoto-show 2.6s ease-in-out infinite alternate;
+}
+
+.bhoto-sparkle {
+  animation: bhoto-sparkle 1.65s ease-in-out infinite alternate;
+}
+
+.jatra-halo {
+  fill: #ffb52e;
+  opacity: 0.22;
+}
+
+.jatra-flame {
+  fill: #ffd98a;
+  transform-origin: 0 0;
+  animation: jatra-flicker 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes band-step {
+  from { transform: translateY(2px) rotate(-1.5deg); }
+  to { transform: translateY(-4px) rotate(1.5deg); }
+}
+
+@keyframes band-beat {
+  from { transform: rotate(-9deg); }
+  to { transform: rotate(7deg); }
+}
+
+@keyframes band-clash {
+  from { transform: translateX(9px); }
+  to { transform: translateX(-3px); }
+}
+
+@keyframes band-blow {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(4deg); }
+}
+
+@keyframes chariot-return {
+  from { --trip: 0; }
+}
+
+@keyframes bhoto-rise {
+  from { transform: translateY(115%); }
+}
+
+@keyframes bhoto-unfurl {
+  from { transform: scaleY(0); }
+}
+
+@keyframes bhoto-light {
+  from { opacity: 0; }
+}
+
+@keyframes bhoto-show {
+  from { transform: rotate(-1.6deg); }
+  to { transform: rotate(1.6deg) translateY(-5px); }
+}
+
+@keyframes bhoto-sparkle {
+  from { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  60%, to { opacity: 1; transform: scale(1) rotate(30deg); }
+}
+
+@keyframes moon-twinkle {
+  to { opacity: calc(var(--night) * 0.15 * (1 - var(--dark))); }
+}
+
+@keyframes moon-drift {
+  from { transform: translateX(-9%); }
+  to { transform: translateX(9%); }
+}
+
+@keyframes jatra-sway {
+  from { transform: rotate(-0.9deg); }
+  to { transform: rotate(0.9deg); }
+}
+
+@keyframes jatra-flutter {
+  from { transform: skewY(-5deg) scaleX(0.94); }
+  to { transform: skewY(6deg) scaleX(1.05); }
+}
+
+@keyframes jatra-dance {
+  from { transform: rotate(-2.5deg); }
+  to { transform: rotate(2.5deg) translateY(-6px); }
+}
+
+@keyframes nara-toss {
+  from { transform: rotate(3.5deg); }
+  to { transform: rotate(-3.5deg); }
+}
+
+@keyframes nara-claw {
+  from { transform: rotate(7deg); }
+  to { transform: rotate(-6deg); }
+}
+
+@keyframes fire-puff {
+  0% { opacity: 0; transform: translateY(40px) scale(0.1); }
+  4% { opacity: 1; }
+  12% { opacity: 1; transform: translateY(0) scale(1); }
+  20% { opacity: 0.85; transform: translateY(-22px) scale(1.12) rotate(6deg); }
+  32%, 100% { opacity: 0; transform: translateY(-60px) scale(0.75) rotate(14deg); }
+}
+
+@keyframes fire-spark {
+  0% { opacity: 0; transform: translateY(70px); }
+  5% { opacity: 1; }
+  40%, 100% { opacity: 0; transform: translateY(-90px); }
+}
+
+@keyframes fire-powder {
+  0% { opacity: 0; }
+  2%, 5% { opacity: 1; }
+  9%, 100% { opacity: 0; }
+}
+
+@keyframes fire-glow {
+  0%, 45%, 100% { opacity: 0.35; }
+  14% { opacity: 1; }
+}
+
+@keyframes crowd-bounce {
+  from { transform: translateY(2px); }
+  to { transform: translateY(-3px); }
+}
+
+@keyframes crowd-dance {
+  from { transform: translateY(3px) rotate(-6deg); }
+  to { transform: translateY(-7px) rotate(6deg); }
+}
+
+@keyframes crowd-wave {
+  from { transform: rotate(-20deg); }
+  to { transform: rotate(16deg); }
+}
+
+@keyframes crowd-shake {
+  from { transform: translateY(-3px); }
+  to { transform: translateY(4px); }
+}
+
+@keyframes jatra-flicker {
+  from { transform: scale(0.85, 0.8); }
+  to { transform: scale(1.05, 1.15); }
+}
+
+/* One column: a smaller chariot to the right of the quote, gone by About */
+@media (max-width: 1023px) {
+  .jatra-chariot {
+    --roll: calc(75 * var(--s));
+    left: 85vw;
+    height: 40vh;
+    margin-left: calc(40vh * -0.228);
+  }
+
+  .jatra-narasimha {
+    height: 30vh;
+    bottom: 1vh;
+  }
+
+  .jatra-moon {
+    --size: 17vh;
+  }
+
+  .jatra-band {
+    height: 13vh;
+  }
+
+  /* No room side by side: the chariot stops behind the bhoto */
+  .jatra-return {
+    --tall: 60vh;
+    --stop: 50vw;
+  }
+
+  .jatra-bhoto {
+    left: 50vw;
+    bottom: 4vh;
+    height: min(38vh, 56vw);
+  }
+
+  .jatra-skyline {
+    height: 26vh;
+    width: 234vh;
+    transform: translate3d(max(var(--walk), 101vw - 234vh), 0, 0);
+  }
+
+  .jatra-crowd {
+    width: 296.5vh;
+    height: 10.5vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jatra * {
+    animation: none;
+  }
+
+  .jatra-sun {
+    transform: none;
+  }
+
+  /* The moon stays put, so it fades with Narasimha instead of passing by */
+  .jatra-moon {
+    opacity: var(--n);
+  }
+
+  /* Cannot roll away, so it leaves with the sunset */
+  .jatra-chariot {
+    opacity: calc(0.75 * (1 - var(--night)));
+  }
+}

@@ -1,13 +1,18 @@
 import React from "react";
 import VSBodyHelper from "../VSBodyHelper";
+import {
+  CONTACT_EMAIL,
+  LINKEDIN_LABEL,
+  LINKEDIN_URL,
+} from "../../../../data/profile";
 
 const SOURCE = `import React, { useState } from "react";
 
 const CHANNELS = [
-  { label: "Email",    value: "bvekjoshi03@gmail.com",
-    href: "mailto:bvekjoshi03@gmail.com" },
-  { label: "LinkedIn", value: "linkedin.com/in/bivekjoshi",
-    href: "https://linkedin.com/in/bivekjoshi" },
+  { label: "Email",    value: "${CONTACT_EMAIL}",
+    href: "mailto:${CONTACT_EMAIL}" },
+  { label: "LinkedIn", value: "${LINKEDIN_LABEL}",
+    href: "${LINKEDIN_URL}" },
   { label: "GitHub",   value: "github.com/BivekJoshi01",
     href: "https://github.com/BivekJoshi01" },
   { label: "Location", value: "Lalitpur, Nepal" },

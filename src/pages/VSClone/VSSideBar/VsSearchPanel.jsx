@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { CaseSensitive, Regex, WholeWord, ChevronDown } from "lucide-react";
 import { VS_FILES, getFileIcon } from "../vsFiles";
 import { useVs } from "../useVs";
+import { CONTACT_EMAIL, YEARS_OF_EXPERIENCE } from "../../../data/profile";
 
 // Synthetic search corpus — quick, demo-grade hit list per file
 const CORPUS = {
@@ -11,7 +12,7 @@ const CORPUS = {
     "Loves React, Tailwind, and fine micro-interactions.",
   ],
   education: [
-    "Tribhuvan University — BSc CSIT",
+    "Tribhuvan University — BIM",
     "Self-taught: React, Three.js, Node.js",
   ],
   projects: [
@@ -19,12 +20,12 @@ const CORPUS = {
     "Filter projects by category: Fintech, Web, E-commerce",
   ],
   experience: [
-    '"role": "Frontend Developer"',
+    '"role": "Mid Level Frontend Developer"',
     '"company": "Legal Remit"',
-    '"years": 4',
+    `"years": ${YEARS_OF_EXPERIENCE}`,
   ],
   contact: [
-    "bvekjoshi03@gmail.com",
+    CONTACT_EMAIL,
     "Lalitpur, Nepal — open to remote",
   ],
 };

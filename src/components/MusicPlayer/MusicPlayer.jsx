@@ -99,6 +99,12 @@ const MusicPlayer = () => {
     toggleMute,
   } = useAudioEngine({ onEnded: handleEnded });
 
+  // The dhime band behind the page plays along, see Jatra.css
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-music", isPlaying);
+    return () => document.documentElement.removeAttribute("data-music");
+  }, [isPlaying]);
+
   // Wire refs after engine is created
   const enginePlayTrackRef = useRef(playTrack);
   const engineStopRef = useRef(stop);
@@ -197,10 +203,10 @@ const MusicPlayer = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-10%" }}
         transition={{ type: "spring", stiffness: 110, damping: 18 }}
-        className="relative grid lg:grid-cols-[minmax(0,1fr)_360px] gap-4 rounded-3xl overflow-hidden border backdrop-blur-md p-3 sm:p-5"
+        className="relative grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_360px] gap-4 rounded-3xl overflow-hidden border backdrop-blur-md p-3 sm:p-5 text-white"
         style={{
           borderColor: "rgba(255,255,255,0.08)",
-          background: "rgba(20,20,28,0.6)",
+          background: "rgba(20,14,27,0.92)",
         }}
       >
         {/* Animated mesh background */}
@@ -254,8 +260,8 @@ const MusicPlayer = () => {
               <motion.div
                 className="rounded-full shadow-2xl relative overflow-hidden"
                 style={{
-                  width: 156,
-                  height: 156,
+                  width: "clamp(96px, 28vw, 156px)",
+                  height: "clamp(96px, 28vw, 156px)",
                   background: activeTrack.gradient,
                 }}
                 animate={{
@@ -399,7 +405,7 @@ const MusicPlayer = () => {
                     {isFav ? t("music_favorited") : t("music_favorite")}
                   </span>
                 </motion.button>
-                <span className="text-[11px] opacity-50 inline-flex items-center gap-1">
+                <span className="hidden sm:inline-flex text-[11px] opacity-50 items-center gap-1">
                   <Sparkles size={11} />
                   {t("music_save_favorite_hint")}
                 </span>
@@ -661,7 +667,7 @@ const MusicPlayer = () => {
                       className={`group relative w-full flex items-center gap-3 px-3 py-2 rounded-xl transition-colors cursor-pointer ${
                         isActive
                           ? "bg-white/10 text-white"
-                          : "hover:bg-white/5 text-(--nav-text,#fff)"
+                          : "hover:bg-white/5 text-white"
                       }`}
                       onClick={() => playTrack(tr)}
                     >

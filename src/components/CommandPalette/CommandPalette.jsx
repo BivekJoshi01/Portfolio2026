@@ -11,15 +11,13 @@ import {
   FolderGit2,
   Mail,
   FileText,
-  Sun,
-  Moon,
   Languages,
   Code2,
   ArrowRight,
 } from "lucide-react";
-import { setTheme } from "../../redux/Reducer/themeSlice";
 import { setLanguage } from "../../redux/Reducer/languageSlice";
 import { useTranslation } from "react-i18next";
+import { CONTACT_EMAIL } from "../../data/profile";
 
 const CommandPalette = () => {
   const [open, setOpen] = useState(false);
@@ -29,7 +27,6 @@ const CommandPalette = () => {
   const listRef = useRef(null);
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const mode = useSelector((s) => s.theme.mode);
   const lang = useSelector((s) => s.lang.lang);
   const { t } = useTranslation();
 
@@ -92,17 +89,6 @@ const CommandPalette = () => {
         run: () => window.open("#/cv.pdf", "_blank"),
       },
       {
-        id: "action-theme",
-        label:
-          mode === "dark"
-            ? t("cmdk_switch_to_light")
-            : t("cmdk_switch_to_dark"),
-        hint: t("cmdk_toggle_appearance"),
-        group: t("cmdk_group_preferences"),
-        icon: mode === "dark" ? Sun : Moon,
-        run: () => dispatch(setTheme(mode === "dark" ? "light" : "dark")),
-      },
-      {
         id: "action-lang",
         label:
           lang === "en"
@@ -116,13 +102,13 @@ const CommandPalette = () => {
       {
         id: "action-email",
         label: t("cmdk_email_bivek"),
-        hint: "bvekjoshi03@gmail.com",
+        hint: CONTACT_EMAIL,
         group: t("cmdk_group_actions"),
         icon: Mail,
-        run: () => (window.location.href = "mailto:bvekjoshi03@gmail.com"),
+        run: () => (window.location.href = `mailto:${CONTACT_EMAIL}`),
       },
     ],
-    [navigate, dispatch, mode, lang, t]
+    [navigate, dispatch, lang, t]
   );
 
   const filtered = useMemo(() => {

@@ -6,21 +6,21 @@ const SOURCE = `import React from "react";
 const EDUCATION = [
   {
     level: "Bachelor's",
-    degree: "BCA — Bachelor of Computer Application",
+    degree: "BIM — Bachelor of Information Management",
     institution: "Shankerdev Campus, Tribhuvan University",
     location: "Kathmandu, Nepal",
     startedAt: 2021,
     finishedAt: 2025,
     highlights: [
       "Web Development, DSA, Software Engineering",
-      "Capstone: Real-time chat with WebSockets",
+      "Campus project: Pet Care and Adoption E-commerce",
     ],
   },
   {
     level: "+2",
     degree: "Higher Secondary — Science",
-    institution: "Trinity International College",
-    location: "Kathmandu, Nepal",
+    institution: "Moonlight Secondary School",
+    location: "Lalitpur, Nepal",
     startedAt: 2018,
     finishedAt: 2020,
     highlights: ["Physics, Computer Science"],

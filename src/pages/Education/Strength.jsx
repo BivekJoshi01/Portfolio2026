@@ -8,12 +8,12 @@ const Strength = () => {
     <div
       className="
       bg-linear-to-tr
-      from-indigo-400/20
-      via-amber-100/20
-      to-purple-800/20
+      from-[#6a4be0]/20
+      via-[#ffc764]/15
+      to-[#d9305f]/20
       backdrop-blur-xl
       rounded-4xl
-      shadow-[0_8px_32px_0_rgba(31,38,135,0.37)]
+      shadow-[0_8px_32px_0_rgba(26,21,69,0.35)]
       mx-auto overflow-hidden
       p-[1.2px] md:p-[1.5px]
   "

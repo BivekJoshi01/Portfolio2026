@@ -1,12 +1,13 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import TechnicalSkillsDetail from "./TechnicalSkillsDetail";
+import { YEARS_OF_EXPERIENCE } from "../../data/profile";
 
 const AboutMoreInfo = () => {
   const { t } = useTranslation();
 
   return (
-    <div>
+    <div className="px-5 sm:px-6">
       <div className="my-6">
         <h2
           className="
@@ -26,8 +27,9 @@ const AboutMoreInfo = () => {
         "
         >
           I am a Technology Specialist with a passion for frontend development.
-          I have a Bachelor degree in Information Management (BIM) and over 2
-          years of experience in building responsive and user friendly websites.
+          I have a Bachelor degree in Information Management (BIM) and over{" "}
+          {YEARS_OF_EXPERIENCE} years of experience in building responsive and
+          user friendly websites.
           I have good skills in React JS, API integration, UI design, and Figma.
           I enjoy learning new technologies and solving challenging problems.
         </p>
@@ -40,7 +42,7 @@ const AboutMoreInfo = () => {
           mb-5 md:mb-6
         "
         >
-          Carrier{" "}
+          Career{" "}
           <span className="bg-(--secondary) bg-clip-text text-transparent">
             Objective
           </span>

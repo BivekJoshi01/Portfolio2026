@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Play, Square, RotateCcw, Bug } from "lucide-react";
+import { YEARS_OF_EXPERIENCE } from "../../../data/profile";
 
 const BREAKPOINTS = [
   { file: "Projects.jsx", line: 42, enabled: true },
@@ -37,7 +38,7 @@ const VsDebugPanel = () => {
       <div className="mt-1 font-mono text-[12px] text-[#cccccc] space-y-0.5">
         <div><span className="text-[#9ca3af]">name:</span> <span className="text-[#ce9178]">"Bivek Joshi"</span></div>
         <div><span className="text-[#9ca3af]">role:</span> <span className="text-[#ce9178]">"Full-Stack Developer"</span></div>
-        <div><span className="text-[#9ca3af]">years:</span> <span className="text-[#b5cea8]">4</span></div>
+        <div><span className="text-[#9ca3af]">years:</span> <span className="text-[#b5cea8]">{YEARS_OF_EXPERIENCE}</span></div>
         <div><span className="text-[#9ca3af]">caffeine:</span> <span className="text-[#b5cea8]">Infinity</span></div>
       </div>
 

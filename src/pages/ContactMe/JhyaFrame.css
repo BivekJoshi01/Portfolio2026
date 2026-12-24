@@ -1,0 +1,93 @@
+/* --jhya is the width of the lattice border, --reach how far beams pass it */
+.jhya {
+  --jhya: 20px;
+  --reach: 9px;
+  position: relative;
+  border: var(--jhya) solid #1b1614;
+  border-image: url("./jhya-frame.svg") 36 / 1 / 0 round;
+}
+
+@media (min-width: 1024px) {
+  .jhya {
+    --jhya: 32px;
+    --reach: 15px;
+  }
+}
+
+.jhya-beam,
+.jhya-wing,
+.jhya-carving,
+.jhya-toran,
+.jhya-lamp {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+.jhya-beam {
+  left: calc(0px - var(--jhya) - var(--reach));
+  width: calc(100% + 2 * (var(--jhya) + var(--reach)));
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55));
+}
+
+.jhya-lintel { bottom: calc(100% + var(--jhya) - 5px); }
+.jhya-sill { top: calc(100% + var(--jhya) - 5px); transform: scaleY(-1); }
+
+.jhya-carving {
+  left: 50%;
+  bottom: calc(100% + var(--jhya) - 8px);
+  width: min(190px, 60%);
+  transform: translateX(-50%);
+}
+
+.jhya-wing { width: var(--reach); }
+.jhya-wing-tl, .jhya-wing-bl { right: calc(100% + var(--jhya)); }
+.jhya-wing-tr, .jhya-wing-br { left: calc(100% + var(--jhya)); }
+.jhya-wing-tl, .jhya-wing-tr { top: calc(0px - var(--jhya)); }
+.jhya-wing-bl, .jhya-wing-br { bottom: calc(0px - var(--jhya)); }
+.jhya-wing-tr { transform: scaleX(-1); }
+.jhya-wing-bl { transform: scaleY(-1); }
+.jhya-wing-br { transform: scale(-1); }
+
+.jhya-toran {
+  left: 50%;
+  bottom: calc(100% + var(--jhya) + 18px);
+  width: 300px;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 18px rgba(255, 170, 60, 0.35));
+}
+
+.jhya-lamp {
+  bottom: calc(100% + var(--jhya) + 18px);
+  width: 40px;
+}
+.jhya-lamp-left { left: -8px; }
+.jhya-lamp-right { right: -8px; }
+
+@media (min-width: 1280px) {
+  .jhya-toran { width: 400px; }
+  .jhya-lamp { width: 48px; }
+}
+
+.jhya-letter {
+  animation: jhya-float 2.6s ease-in-out infinite alternate;
+}
+
+.jhya-flame {
+  transform-origin: 0 -33px;
+  animation: jhya-flicker 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes jhya-float {
+  to { transform: translateY(-9px); }
+}
+
+@keyframes jhya-flicker {
+  from { transform: scale(0.85, 0.8); }
+  to { transform: scale(1.05, 1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jhya-letter,
+  .jhya-flame { animation: none; }
+}

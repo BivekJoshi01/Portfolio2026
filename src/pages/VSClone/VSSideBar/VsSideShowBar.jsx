@@ -49,7 +49,7 @@ const ActivityButton = ({ item, active, onClick }) => {
 };
 
 const VsSideShowBar = () => {
-  const { activityPanel, setActivityPanel } = useVs();
+  const { activityPanel, selectActivity, sidePanelOpen } = useVs();
 
   return (
     <div className="flex flex-col h-full">
@@ -58,8 +58,8 @@ const VsSideShowBar = () => {
           <ActivityButton
             key={it.id}
             item={it}
-            active={activityPanel === it.id}
-            onClick={() => setActivityPanel(it.id)}
+            active={sidePanelOpen && activityPanel === it.id}
+            onClick={() => selectActivity(it.id)}
           />
         ))}
       </div>
@@ -68,8 +68,8 @@ const VsSideShowBar = () => {
           <ActivityButton
             key={it.id}
             item={it}
-            active={activityPanel === it.id}
-            onClick={() => setActivityPanel(it.id)}
+            active={sidePanelOpen && activityPanel === it.id}
+            onClick={() => selectActivity(it.id)}
           />
         ))}
       </div>

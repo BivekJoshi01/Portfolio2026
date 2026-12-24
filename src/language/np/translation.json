@@ -11,7 +11,7 @@
   "hi": "नमस्ते, म",
   "aboutDesc": "एक फ्रन्टएन्ड विकासकर्ता जसले आधुनिक, छिटो र सुन्दर वेब अनुभवहरू सिर्जना गर्दछ। म जटिल विचारहरूलाई सुरुचिपूर्ण, उच्च-प्रदर्शन प्रयोगकर्ता इन्टरफेसमा परिणत गर्नमा विशेषज्ञ छु।",
   "aboutObj": "मलाई सफा Code, सहज UX, र मानिसहरूले प्रयोग गर्न मन पराउने उत्पादनहरूको गहिरो ख्याल छ।",
-  "yearExperience": "अनुभव",
+  "yearExperience": "वर्षको अनुभव",
   "project": "परियोजनाहरू",
   "userImpacted": "प्रयोगकर्ता प्रभावित",
   "viewWork": "मेरो काम हेर्नुहोस्",
@@ -42,7 +42,7 @@
   "nav_experience": "अनुभव",
   "nav_contact": "सम्पर्क",
 
-  "footer_email": "📧 bvekjoshi03@gmail.com",
+  "footer_email": "📧 {{email}}",
   "footer_location": "📍 तंगाल ललितपुर-१९, नेपाल",
 
   "scroll_back_to_top": "माथि जानुहोस्",
@@ -50,7 +50,6 @@
   "stats_title": "संख्यामा",
   "stats_years_experience": "अनुभव वर्ष",
   "stats_projects_shipped": "परियोजनाहरू पठाइए",
-  "stats_happy_clients": "खुसी ग्राहकहरू",
   "stats_technologies": "प्रविधिहरू",
 
   "projects_title_my": "मेरो",
@@ -63,12 +62,13 @@
   "projects_filter_ecommerce": "इ-कमर्स",
   "projects_prev": "अघिल्लो परियोजना",
   "projects_next": "अर्को परियोजना",
+  "projects_view": "हेर्नुहोस्",
 
   "experience_title_journey": "मेरो यात्रा एक",
   "experience_title_role": "फ्रन्टएन्ड डेभलपरको रूपमा",
-  "experience_intro": "मैले Fintech Industryबाट यात्रा सुरु गरें र scalable applications design गर्न, जटिल business logic सम्हाल्न, र सुरक्षित, user-centric solutionहरू डेलिभर गर्न १ वर्ष बिताएँ। तलको timeline मेरो यात्राको हो।",
+  "experience_intro": "मैले Fintech Industryबाट यात्रा सुरु गरें र scalable applications design गर्न, जटिल business logic सम्हाल्न, र सुरक्षित, user-centric solutionहरू डेलिभर गर्न {{years}} वर्षभन्दा बढी समय बिताएको छु। तलको timeline मेरो यात्राको हो।",
 
-  "cmdk_placeholder": "कमाण्ड टाइप गर्नुहोस् वा खोज्नुहोस्… ('projects', 'theme' प्रयास गर्नुहोस्)",
+  "cmdk_placeholder": "कमाण्ड टाइप गर्नुहोस् वा खोज्नुहोस्… ('projects', 'contact' प्रयास गर्नुहोस्)",
   "cmdk_no_matches": "कुनै मिल्ने भेटिएन",
   "cmdk_group_navigation": "नेभिगेसन",
   "cmdk_group_actions": "कार्यहरू",
@@ -87,9 +87,6 @@
   "cmdk_open_vs_hint": "डेभलपर-शैलीको प्रोफाइल",
   "cmdk_download_cv": "CV डाउनलोड गर्नुहोस्",
   "cmdk_download_cv_hint": "PDF रिज्युम",
-  "cmdk_switch_to_light": "उज्यालो थिममा परिवर्तन गर्नुहोस्",
-  "cmdk_switch_to_dark": "अँध्यारो थिममा परिवर्तन गर्नुहोस्",
-  "cmdk_toggle_appearance": "रूप परिवर्तन गर्नुहोस्",
   "cmdk_switch_to_nepali": "भाषा नेपालीमा परिवर्तन गर्नुहोस्",
   "cmdk_switch_to_english": "भाषा अंग्रेजीमा परिवर्तन गर्नुहोस्",
   "cmdk_toggle_language": "भाषा परिवर्तन गर्नुहोस्",
@@ -139,4 +136,3 @@
   "music_repeat_one": "एउटा दोहोर्याउनुहोस्",
   "music_footer_note": "यस खण्डमा कुनै audio file प्रयोग गरिएको छैन। आवाज live synthesize गरिएको छ।"
 }
-

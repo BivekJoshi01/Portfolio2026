@@ -80,8 +80,8 @@ const ScrollProgress = () => {
           style={{
             width: `${progress}%`,
             background:
-              "linear-gradient(90deg, var(--primary, #7c3aed), var(--secondary, #06b6d4))",
-            boxShadow: "0 0 12px var(--primary, #7c3aed)",
+              "linear-gradient(90deg, var(--primary, #d9305f), var(--highlight))",
+            boxShadow: "0 0 12px var(--primary, #d9305f)",
           }}
           transition={{ ease: "linear", duration: 0.05 }}
         />
@@ -98,7 +98,7 @@ const ScrollProgress = () => {
             transition={{ type: "spring", stiffness: 300, damping: 22 }}
             className="fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full shadow-xl backdrop-blur-md hover:scale-110 active:scale-95 transition-transform"
             style={{
-              background: "var(--primary, #7c3aed)",
+              background: "var(--primary, #d9305f)",
               color: "#fff",
               boxShadow: "0 10px 30px rgba(0,0,0,0.35)",
             }}

@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from "react";
 
-const GridAnimation = ({ mode }) => {
+const GridAnimation = () => {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -34,8 +34,8 @@ const GridAnimation = ({ mode }) => {
         this.dir = Math.floor(Math.random() * 4);
         this.color =
           Math.random() > 0.5
-            ? "rgba(196, 145, 247, 0.8)"
-            : "rgba(176, 179, 252, 0.8)";
+            ? "rgba(238, 76, 123, 0.8)"
+            : "rgba(255, 181, 46, 0.8)";
 
         // This array stores the path to create the "fading" tail
         this.history = [];
@@ -75,17 +75,22 @@ const GridAnimation = ({ mode }) => {
         ctx.lineCap = "round";
         ctx.lineWidth = 1; // Keep the tail thin
 
-        this.history.forEach((seg, i) => {
-          // Fade alpha from 0 to 0.4 based on age
-          const alpha = i / this.history.length;
-          ctx.globalAlpha = alpha * 0.4;
-          ctx.strokeStyle = this.color;
+        ctx.strokeStyle = this.color;
 
+        // One stroke per run of 30 segments: the fade steps are too small to
+        // see, and it costs 20 strokes a frame instead of 600
+        const run = 30;
+        for (let start = 0; start < this.history.length; start += run) {
+          const end = Math.min(start + run, this.history.length);
+          // Fade alpha from 0 to 0.4 based on age
+          ctx.globalAlpha = ((start + end) / 2 / this.history.length) * 0.4;
           ctx.beginPath();
-          ctx.moveTo(seg.x1, seg.y1);
-          ctx.lineTo(seg.x2, seg.y2);
+          ctx.moveTo(this.history[start].x1, this.history[start].y1);
+          for (let i = start; i < end; i++) {
+            ctx.lineTo(this.history[i].x2, this.history[i].y2);
+          }
           ctx.stroke();
-        });
+        }
 
         // --- 2. DRAW THE "FAT HEAD" (Thick & Glowing) ---
         ctx.globalAlpha = 1.0;
@@ -127,19 +132,19 @@ const GridAnimation = ({ mode }) => {
       window.removeEventListener("resize", init);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [mode]);
+  }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className=""
-      style={{
-        position: "fixed",
-        inset: 0,
-        pointerEvents: "none",
-        background: mode === "dark" ? "#0a0a0c" : "#f9f1d6",
-      }}
-    />
+    <>
+      {/* Jatra.jsx fades the night in on scroll */}
+      <div className="sky" />
+      <div className="sky sky-night" />
+      <div className="sky sky-black" />
+      <canvas
+        ref={canvasRef}
+        style={{ position: "fixed", inset: 0, pointerEvents: "none" }}
+      />
+    </>
   );
 };
 

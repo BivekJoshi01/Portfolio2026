@@ -1,12 +1,10 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { setTheme } from "../../../redux/Reducer/themeSlice";
 import { setLanguage } from "../../../redux/Reducer/languageSlice";
 import { useVs } from "../useVs";
 
 const VsSettingsPanel = ({ panel }) => {
   const dispatch = useDispatch();
-  const mode = useSelector((s) => s.theme.mode);
   const lang = useSelector((s) => s.lang.lang);
   const { terminalOpen, setTerminalOpen, rightPanelOpen, setRightPanelOpen } =
     useVs();
@@ -40,28 +38,6 @@ const VsSettingsPanel = ({ panel }) => {
 
   return (
     <div className="px-3 py-2 text-[13px] space-y-4">
-      <div>
-        <div className="text-[11px] uppercase tracking-wider text-[#9ca3af] mb-1">
-          Color Theme
-        </div>
-        <div className="flex gap-2">
-          {["light", "dark"].map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => dispatch(setTheme(m))}
-              className={`flex-1 py-1 rounded text-[12px] capitalize ${
-                mode === m
-                  ? "bg-[#0e639c] text-white"
-                  : "bg-[#3c3c3c] text-[#cccccc] hover:bg-[#4c4c4c]"
-              }`}
-            >
-              {m}
-            </button>
-          ))}
-        </div>
-      </div>
-
       <div>
         <div className="text-[11px] uppercase tracking-wider text-[#9ca3af] mb-1">
           Language

@@ -1,82 +1,95 @@
 import React, { Suspense, useRef, useState, useEffect } from "react";
 import NavAppBar from "../components/NavAppBar/NavAppBar";
 import InnerLoader from "../components/Loader/InnerLoader";
-import { Outlet } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import Jatra from "../components/Jatra/Jatra";
+import { Outlet, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { CONTACT_EMAIL } from "../data/profile";
+
+// How long scrolling must pause before the navbar comes back
+const REST_MS = 350;
 
 const LandLayout = () => {
   const scrollContainerRef = useRef(null);
   const [showNav, setShowNav] = useState(true);
-  const lastScrollY = useRef(0);
+  const lastScroll = useRef({ target: null, top: 0 });
+  const { pathname } = useLocation();
   const { t } = useTranslation();
 
   useEffect(() => {
     const el = scrollContainerRef.current;
     if (!el) return;
 
-    const handleScroll = () => {
-      const current = el.scrollTop;
+    let restTimer;
 
-      // Hide when scrolling down
-      if (current > lastScrollY.current && current > 60) {
-        setShowNav(false);
-      }
-      // Show when scrolling up
-      else {
+    const handleScroll = ({ target }) => {
+      // Ignore small nested scrollers (playlist, textarea, ...)
+      if (target.clientHeight < window.innerHeight * 0.9) return;
+
+      clearTimeout(restTimer);
+      restTimer = setTimeout(() => setShowNav(true), REST_MS);
+
+      const current = target.scrollTop;
+      const last = lastScroll.current;
+      const previous = last.target === target ? last.top : 0;
+
+      // Near the top the navbar is always visible
+      if (current <= 60) {
         setShowNav(true);
+      } else {
+        // Ignore tiny moves: scroll snapping settles a few px backwards, which
+        // would otherwise read as a change of direction
+        if (Math.abs(current - previous) < 24) return;
+        // Hide when scrolling down, show when scrolling up
+        setShowNav(current < previous);
       }
 
-      lastScrollY.current = current;
+      lastScroll.current = { target, top: current };
     };
 
-    el.addEventListener("scroll", handleScroll);
-    return () => el.removeEventListener("scroll", handleScroll);
+    // Capture phase: the home page scrolls inside its own container
+    el.addEventListener("scroll", handleScroll, true);
+    return () => {
+      clearTimeout(restTimer);
+      el.removeEventListener("scroll", handleScroll, true);
+    };
   }, []);
+
+  useEffect(() => {
+    scrollContainerRef.current?.scrollTo({ top: 0 });
+    lastScroll.current = { target: null, top: 0 };
+    setShowNav(true);
+  }, [pathname]);
 
   return (
     <div
       ref={scrollContainerRef}
       className="w-full h-screen mx-auto overflow-y-scroll scrollbar-hide"
     >
+      <Jatra />
+
       {/* Sticky animated navbar */}
       <div className="flex items-center justify-center">
         <div className="fixed top-0 z-50 w-full max-w-7xl mx-auto">
-          <AnimatePresence mode="wait">
-            {showNav && (
-              <motion.div
-                key="navbar"
-                initial={{
-                  y: -120,
-                  opacity: 0,
-                  scale: 0.9,
-                  filter: "blur(6px)",
-                }}
-                animate={{
-                  y: 0,
-                  opacity: 1,
-                  scale: 1,
-                  filter: "blur(0px)",
-                }}
-                exit={{
-                  y: -80,
-                  opacity: 0,
-                  scale: 0.95,
-                  filter: "blur(4px)",
-                }}
-                transition={{
-                  type: "spring",
-                  stiffness: 260,
-                  damping: 22,
-                  mass: 0.8,
-                }}
-                // className="bg-amber-300/80 p-1 mt-1 rounded-xl shadow-xl"
-                className="p-1"
-              >
-                <NavAppBar />
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {/* Always mounted: an exit animation interrupted by a quick return
+              could leave the bar stuck off screen */}
+          <div
+            inert={!showNav}
+            className={`isolate p-1 transition duration-300 ease-out starting:-translate-y-28 starting:opacity-0 ${
+              showNav ? "" : "-translate-y-28 opacity-0"
+            }`}
+          >
+            {/* Dark fade, so the bar stays readable over page content */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute top-0 left-1/2 -z-10 h-28 w-screen -translate-x-1/2"
+              style={{
+                background:
+                  "linear-gradient(rgba(13, 8, 20, 0.96) 50%, rgba(13, 8, 20, 0.75) 75%, transparent)",
+              }}
+            />
+            <NavAppBar />
+          </div>
         </div>
       </div>
 
@@ -87,8 +100,8 @@ const LandLayout = () => {
         </Suspense>
       </div>
 
-      <div className="flex justify-center text-center">
-        {t("footer_email")} | {t("footer_location")}
+      <div className="px-16 pb-2 text-center text-sm sm:text-base">
+        {t("footer_email", { email: CONTACT_EMAIL })} | {t("footer_location")}
       </div>
     </div>
   );

@@ -25,7 +25,7 @@ const CButton = ({
     secondary:
       "bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-600",
     outline:
-      "border-2 border-[var(--primary)] text-[var(--primary)] bg-transparent hover:bg-[var(--primary)]/10",
+      "border-2 border-[var(--accent)] text-[var(--accent)] bg-transparent hover:bg-[var(--primary)]/10",
     ghost:
       "bg-transparent text-[var(--nav-text)] hover:bg-black/5 dark:hover:bg-white/10 text-[var(--nav-text)]",
     danger:

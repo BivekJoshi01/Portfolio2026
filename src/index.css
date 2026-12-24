@@ -3,13 +3,28 @@
 @import "swiper/css/navigation";
 @import "swiper/css/pagination";
 
+/* Make `dark:` follow the in-app theme toggle instead of the OS setting */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* global.css */
+/* Anek is drawn as one family across Latin and Devanagari, so both languages
+   share the same voice. */
+@theme {
+  --font-sans: "Anek Latin", "Anek Devanagari", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Anek Devanagari", ui-monospace, monospace;
+}
+
+@layer base {
+  h1,
+  h2 {
+    font-stretch: 118%;
+  }
+}
+
 .scrollbar-hide::-webkit-scrollbar {
-    display: none;
+  display: none;
 }
 
 .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

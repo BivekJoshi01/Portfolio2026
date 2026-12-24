@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import Logo from "../../assets/BivekJoshi.svg";
+import BrandLogo from "../BrandLogo/BrandLogo";
 
 const quotes = [
   "Crafting digital experiences...",
@@ -41,7 +42,6 @@ const Loader = ({ onComplete, waitFor }) => {
     Math.floor(Math.random() * (quotes.length - 1)),
   );
   const [isReady, setIsReady] = useState(false);
-  const [logoLoaded, setLogoLoaded] = useState(false);
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
 
@@ -51,13 +51,9 @@ const Loader = ({ onComplete, waitFor }) => {
     const minDuration = hasSeenIntro() ? MIN_DURATION_REPEAT : MIN_DURATION_FIRST;
     const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-    const logo = new Image();
-    logo.src = Logo;
-
     const assets = Promise.all([
       document.fonts?.ready,
       whenPageLoaded(),
-      logo.decode?.().catch(() => {}),
       waitFor,
     ]).catch(() => {});
 
@@ -118,31 +114,25 @@ const Loader = ({ onComplete, waitFor }) => {
         {/* Logo with a light sweep across it */}
         <motion.div
           initial={{ opacity: 0, scale: 0.92, filter: "blur(8px)" }}
-          animate={
-            logoLoaded
-              ? { opacity: 1, scale: 1, filter: "blur(0px)" }
-              : { opacity: 0, scale: 0.92, filter: "blur(8px)" }
-          }
+          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="relative w-40 sm:w-48 aspect-[793/564]"
+          className="relative w-60 sm:w-72 aspect-[1582/400]"
         >
-          <img
-            src={Logo}
-            alt={t("myFullName")}
-            onLoad={() => setLogoLoaded(true)}
-            className="w-full h-full object-contain select-none"
+          <BrandLogo
+            role="img"
+            aria-label={t("myFullName")}
+            className="w-full h-full select-none"
             style={{
               filter:
                 "drop-shadow(0 8px 28px color-mix(in srgb, var(--primary) 55%, transparent))",
             }}
-            draggable={false}
           />
           <motion.div
             aria-hidden
             className="absolute inset-0 pointer-events-none"
             style={{
-              WebkitMaskImage: `url(${Logo})`,
-              maskImage: `url(${Logo})`,
+              WebkitMaskImage: `url("${Logo}")`,
+              maskImage: `url("${Logo}")`,
               WebkitMaskSize: "contain",
               maskSize: "contain",
               WebkitMaskRepeat: "no-repeat",

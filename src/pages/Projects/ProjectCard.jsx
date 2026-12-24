@@ -31,12 +31,12 @@ const ProjectCard = ({ project, onHover, onLeave }) => {
             className="
               absolute bottom-3 right-3
               flex items-center gap-1.5
-              bg-amber-300 text-violet-700
+              bg-(--highlight) text-(--on-highlight)
               px-3 py-1.5 sm:px-4 sm:py-2
               rounded-2xl
               font-semibold text-xs sm:text-sm
               shadow-md
-              hover:bg-amber-400
+              hover:brightness-105
               hover:scale-105
               transition-all duration-300
             "
@@ -53,7 +53,7 @@ const ProjectCard = ({ project, onHover, onLeave }) => {
           {project?.title}
         </h3>
         <p className="mt-1 sm:mt-2 text-xs sm:text-sm">
-          {project?.info}
+          {project?.info || project?.description}
         </p>
       </div>
     </div>

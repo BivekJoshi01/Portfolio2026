@@ -18,7 +18,7 @@ export const experiences = [
     location:
       "Canberra 87 Anthony Rolfe Ave, Australia (Nepal Office: Kamladi, Kathmandu)",
     skills: [
-      "Legal Remit (Remittance Service Provide)",
+      "Legal Remit (Remittance Service Provider)",
       "Fly Lumbini (Flight Ticketing)",
     ],
     icon: "L",

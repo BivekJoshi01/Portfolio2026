@@ -3,11 +3,16 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { Code2, Briefcase, FolderGit2, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import {
+  PROJECT_COUNT,
+  USERS_IMPACTED,
+  YEARS_OF_EXPERIENCE,
+} from "../../data/profile";
 
 const STATS = [
-  { key: "stats_years_experience", value: 4, suffix: "+", icon: Briefcase },
-  { key: "stats_projects_shipped", value: 25, suffix: "+", icon: FolderGit2 },
-  { key: "stats_happy_clients", value: 18, suffix: "+", icon: Users },
+  { key: "stats_years_experience", value: YEARS_OF_EXPERIENCE, suffix: "+", icon: Briefcase },
+  { key: "stats_projects_shipped", value: PROJECT_COUNT, suffix: "+", icon: FolderGit2 },
+  { key: "userImpacted", value: USERS_IMPACTED / 1000, suffix: "K+", icon: Users },
   { key: "stats_technologies", value: 20, suffix: "+", icon: Code2 },
 ];
 
@@ -69,7 +74,7 @@ const StatsSection = () => {
             >
               <div
                 className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full opacity-30 blur-2xl transition-opacity group-hover:opacity-60"
-                style={{ background: "var(--primary, #7c3aed)" }}
+                style={{ background: "var(--primary, #d9305f)" }}
                 aria-hidden
               />
               <div className="flex items-center gap-2 mb-2 opacity-80">
@@ -80,7 +85,7 @@ const StatsSection = () => {
               </div>
               <div
                 className="text-3xl sm:text-4xl font-extrabold leading-none"
-                style={{ color: "var(--primary, #7c3aed)" }}
+                style={{ color: "var(--accent, #d9305f)" }}
               >
                 <Counter to={s.value} suffix={s.suffix} run={inView} />
               </div>

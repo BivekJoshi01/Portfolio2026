@@ -1,0 +1,123 @@
+.gallery-window.jhya {
+  --jhya: 20px;
+  --reach: 9px;
+}
+
+.gallery-window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  transition: transform 0.35s, box-shadow 0.35s;
+}
+
+/* Lamplight in the window you are looking at */
+a.gallery-window:is(:hover, :focus-visible) {
+  transform: translateY(-6px);
+  box-shadow: 0 0 46px -4px rgba(255, 165, 55, 0.5);
+}
+
+.gallery-picture {
+  --height: 230px;
+  position: relative;
+  height: var(--height);
+  overflow: hidden;
+  border-bottom: 3px solid #2b2420;
+  background: #fff;
+}
+
+.gallery-picture img {
+  width: 100%;
+  transition: transform 1.2s ease-out;
+}
+
+/* Tall screenshots walk down slowly, and come back quickly */
+.gallery-window:is(:hover, :focus-visible) .gallery-picture img {
+  transform: translateY(-38%);
+  transition: transform 9s linear;
+}
+
+.gallery-text {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 2.4rem 1.1rem 1.1rem;
+}
+
+.gallery-logo {
+  position: absolute;
+  top: -30px;
+  left: 1rem;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 56px;
+  padding: 6px 8px;
+  border: 2px solid #c98316;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.gallery-logo img {
+  position: absolute;
+  inset: 6px 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 12px);
+  object-fit: contain;
+}
+
+.gallery-tag {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+
+.gallery-view {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--highlight);
+  color: var(--on-highlight);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .gallery-wide {
+    flex-direction: row;
+  }
+
+  .gallery-wide .gallery-picture {
+    --height: 380px;
+    width: 62%;
+    border-right: 3px solid #2b2420;
+    border-bottom: 0;
+  }
+
+  .gallery-wide .gallery-text {
+    padding: 2rem 1.75rem 1.5rem;
+  }
+
+  .gallery-wide .gallery-logo {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 132px;
+    height: 70px;
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-window,
+  .gallery-window .gallery-picture img {
+    transform: none !important;
+    transition: none !important;
+  }
+}

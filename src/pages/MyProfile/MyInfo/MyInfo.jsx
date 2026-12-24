@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import TypeWriter from "../../../components/TypeWriter/TypeWriter";
 import NamePlate from "../../../components/NamePlate/NamePlate";
 import { useTranslation } from "react-i18next";
+import { LINKEDIN_URL } from "../../../data/profile";
 import "./MyInfo.css";
 
 const FLOAT_CONFIG = [
@@ -56,21 +57,21 @@ const MyInfo = () => {
         animate="animate"
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.98 }}
-        className="myinfo-link absolute right-0 top-20 z-20 cursor-pointer rounded-full px-6 py-2.5 text-sm font-semibold shadow-md backdrop-blur-sm transition-shadow duration-300 md:right-20"
+        className="myinfo-link absolute right-20 top-20 z-20 hidden cursor-pointer rounded-full px-6 py-2.5 text-sm font-semibold shadow-md backdrop-blur-sm transition-shadow duration-300 lg:block"
       >
         {t("viewCv")}
       </motion.a>
 
       {/* Floating: LinkedIn link */}
       <motion.a
-        href="https://www.linkedin.com/in/bivek-joshi-68b02b239/"
+        href={LINKEDIN_URL}
         target="_blank"
         rel="noopener noreferrer"
         variants={floatVariant(FLOAT_CONFIG[2].x, FLOAT_CONFIG[2].y, FLOAT_CONFIG[2].duration)}
         animate="animate"
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.98 }}
-        className="myinfo-link absolute bottom-51 left-10 z-20 cursor-pointer rounded-full px-6 py-2.5 text-sm font-semibold shadow-md backdrop-blur-sm transition-shadow duration-300 md:left-60"
+        className="myinfo-link absolute bottom-51 left-60 z-20 hidden cursor-pointer rounded-full px-6 py-2.5 text-sm font-semibold shadow-md backdrop-blur-sm transition-shadow duration-300 lg:block"
       >
         LinkedIn Profile
       </motion.a>
@@ -107,9 +108,30 @@ const MyInfo = () => {
         <p className="myinfo-muted text-lg font-medium">
           React Enthusiast <span className="myinfo-tagline-accent">⚛️</span> | Next.js Explorer
         </p>
-        <p className="myinfo-muted leading-relaxed italic">
+        {/* Narrow enough to leave the Jatra chariot its own space */}
+        <p className="myinfo-muted max-w-60 leading-relaxed italic sm:max-w-100">
           "{t("motto")}"
         </p>
+      </div>
+
+      {/* Small screens: static links, no room for the floating ones */}
+      <div className="flex flex-wrap gap-3 lg:hidden">
+        <a
+          href="/#/cv.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="myinfo-link rounded-full px-6 py-2.5 text-sm font-semibold"
+        >
+          {t("viewCv")}
+        </a>
+        <a
+          href={LINKEDIN_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="myinfo-link rounded-full px-6 py-2.5 text-sm font-semibold"
+        >
+          LinkedIn Profile
+        </a>
       </div>
     </div>
   );

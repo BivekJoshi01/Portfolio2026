@@ -37,7 +37,7 @@ const EducationPageLayout = () => {
 
           {/* Featured Card */}
           <div className="relative group overflow-hidden rounded-4xl lg:rounded-[2.5rem]  p-1 bg-(--primary-subtle)">
-            <div className="absolute -right-20 -top-20 w-64 h-64 bg-indigo-100/50 rounded-full blur-3xl group-hover:bg-indigo-200/50 transition-colors duration-700" />
+            <div className="absolute -right-20 -top-20 w-64 h-64 bg-(--glow-color) rounded-full blur-3xl group-hover:bg-(--primary)/30 transition-colors duration-700" />
 
             <div className="relative p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8">
@@ -51,10 +51,10 @@ const EducationPageLayout = () => {
 
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="px-3 py-1 bg-(--secondary) text-[10px] font-bold uppercase tracking-widest rounded-full">
+                    <span className="px-3 py-1 bg-(--secondary) text-(--on-secondary) text-[10px] font-bold uppercase tracking-widest rounded-full">
                       {t("latest")}
                     </span>
-                    <span className="text-(--primary) font-semibold tracking-wide text-sm">
+                    <span className="text-(--accent) font-semibold tracking-wide text-sm">
                       {featured.year}
                     </span>
                   </div>
@@ -69,7 +69,7 @@ const EducationPageLayout = () => {
                 </div>
               </div>
 
-              <p className="mt-8 sm:mt-10 text-base sm:text-lg leading-relaxed border-l-4 border-indigo-500 pl-6 sm:pl-8 italic">
+              <p className="mt-8 sm:mt-10 text-base sm:text-lg leading-relaxed border-l-4 border-(--primary) pl-6 sm:pl-8 italic">
                 "{featured.desc}"
               </p>
             </div>
@@ -80,7 +80,7 @@ const EducationPageLayout = () => {
             {rest?.map((edu, i) => (
               <div
                 key={i}
-                className="group relative bg-(--glow-color) border border-(--card-border) rounded-2xl sm:rounded-3xl p-5 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-500 overflow-hidden"
+                className="group relative bg-(--glow-color) border border-(--card-border) rounded-2xl sm:rounded-3xl p-5 hover:border-(--accent) hover:shadow-xl hover:shadow-(--primary)/10 transition-all duration-500 overflow-hidden"
               >
                 <div className="absolute top-0 right-0 p-4 opacity-[0.08] group-hover:opacity-[0.18] transition-opacity">
                   <img
@@ -95,7 +95,7 @@ const EducationPageLayout = () => {
                     {edu.year}
                   </span>
 
-                  <h3 className="text-xl sm:text-2xl font-bold text-(--secondary) leading-tight group-hover:text-indigo-600 transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-bold text-(--secondary) leading-tight group-hover:text-(--accent) transition-colors">
                     {edu.degree}
                   </h3>
 

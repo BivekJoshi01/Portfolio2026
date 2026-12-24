@@ -1,12 +1,16 @@
-import LegalLand from "../../assets/projects/LegalLand.png";
-import YejusPawLand from "../../assets/projects/YejusPawLand.png";
-import PMSLand from "../../assets/projects/PMSLand.png";
-import RenderLand from "../../assets/projects/RenderLand.png";
-import CafeBizarre from "../../assets/projects/CafeBizarre.png";
-import EvolvePharmaLand from "../../assets/projects/EvolvePharmaLand.png";
-import KYCLand from "../../assets/projects/KYCLand.png";
-import HRMSLand from "../../assets/projects/HRMSLand.png";
-import UniversalLand from "../../assets/projects/UniversalLand.png"
+import LegalLand from "../../assets/projects/LegalLand.webp";
+import YejusPawLand from "../../assets/projects/YejusPawLand.webp";
+import PMSLand from "../../assets/projects/PMSLand.webp";
+import RenderLand from "../../assets/projects/RenderLand.webp";
+import CafeBizarre from "../../assets/projects/CafeBizarre.webp";
+import EvolvePharmaLand from "../../assets/projects/EvolvePharmaLand.webp";
+import KYCLand from "../../assets/projects/KYCLand.webp";
+import HRMSLand from "../../assets/projects/HRMSLand.webp";
+import UniversalLand from "../../assets/projects/UniversalLand.webp"
+import BreastScanLand from "../../assets/projects/BreastScanLand.webp";
+import InvestCareLand from "../../assets/projects/InvestCareLand.webp";
+import ProbityLand from "../../assets/projects/ProbityLand.webp";
+import ArdentLand from "../../assets/projects/ArdentLand.webp";
 /*----------------------------LOGO---------------------------------------*/
 import LRLogo from "../../assets/Office/CompanyLogo/LRLogo.svg";
 import BizarreLogo from "../../assets/Office/CompanyLogo/BizarreLogo.png";
@@ -16,12 +20,16 @@ import RenderLogo from "../../assets/Office/CompanyLogo/RenderLogo.png";
 import DGTrade from "../../assets/Office/CompanyLogo/DGTrade.svg";
 import YejusPawLogo from "../../assets/Office/CompanyLogo/YejusPawLogo.png";
 import UniversalLogo from "../../assets/Office/CompanyLogo/UniversalLogo.jpeg"
+import BreastScanLogo from "../../assets/Office/CompanyLogo/BreastScanLogo.png";
+import InvestCareLogo from "../../assets/Office/CompanyLogo/InvestCareLogo.svg";
+import ProbityLogo from "../../assets/Office/CompanyLogo/ProbityLogo.svg";
+import ArdentLogo from "../../assets/Office/CompanyLogo/ArdentLogo.svg";
 
 export const ProjectList = [
   {
     title: "Legal Remit",
     info: "Remittance Service Provider",
-    description: "This is the first project card description.",
+    description: "Send money overseas from Australia",
     img: LegalLand,
     redirect_url: "https://legalremit.com/",
     companyLogo: LRLogo,
@@ -29,9 +37,49 @@ export const ProjectList = [
     tags: ["React", "Node.js", "Payments"],
   },
   {
+    title: "BreastScan",
+    info: "Breast Health and Screening Website",
+    description: "English and Nepali, with booking requests",
+    img: BreastScanLand,
+    redirect_url: "https://breastscan.health/",
+    companyLogo: BreastScanLogo,
+    category: "Web",
+    tags: ["Next.js", "Node.js", "Healthcare"],
+  },
+  {
+    title: "Invest Care",
+    info: "Investment Holding Company Website",
+    description: "Content managed in a custom-built CMS",
+    img: InvestCareLand,
+    redirect_url: "https://investcare.com.np/",
+    companyLogo: InvestCareLogo,
+    category: "Web",
+    tags: ["Next.js", "Node.js", "CMS"],
+  },
+  {
+    title: "Probity Advisory",
+    info: "Accounting Outsourcing Firm Website",
+    description: "Live 3D Earth linking London and Kathmandu",
+    img: ProbityLand,
+    redirect_url: "https://probityadvisory.co.uk/",
+    companyLogo: ProbityLogo,
+    category: "Web",
+    tags: ["React", "Three.js", "Accounting"],
+  },
+  {
+    title: "Ardent Technicals",
+    info: "Business Management Platform",
+    description: "Inventory, sales and accounts for many companies",
+    img: ArdentLand,
+    redirect_url: "https://ardenttechnicals.com.np/",
+    companyLogo: ArdentLogo,
+    category: "Enterprise",
+    tags: ["React", "Node.js", "SaaS"],
+  },
+  {
     title: "HRMS",
     info: "Human Resource Management System",
-    description: "This is the second project card description.",
+    description: "HR system built at DG HUB",
     img: HRMSLand,
     redirect_url: "https://dghub.io/",
     companyLogo: DGLogo,
@@ -40,8 +88,8 @@ export const ProjectList = [
   },
   {
     title: "Clients Portal",
-    info: "",
-    description: "Portfolio Management System",
+    info: "Portfolio Management System",
+    description: "Stock market data, watchlist and alerts",
     img: PMSLand,
     redirect_url: "",
     companyLogo: DGTrade,
@@ -50,8 +98,8 @@ export const ProjectList = [
   },
   {
     title: "KYC System",
-    info: "",
-    description: "This is the fourth project card description.",
+    info: "KYC and Account Opening System",
+    description: "KYC forms for individuals and companies",
     img: KYCLand,
     redirect_url: "",
     companyLogo: DGTrade,
@@ -59,9 +107,9 @@ export const ProjectList = [
     tags: ["React", "Compliance"],
   },
   {
-    title: "Bizarre Cafe",
-    info: "",
-    description: "This is the fifth project card description.",
+    title: "Café Bizarre",
+    info: "Cafe Website and Restaurant System",
+    description: "Orders, tables, inventory and sales reports",
     img: CafeBizarre,
     redirect_url: "https://cafebizarre.com.np/",
     companyLogo: BizarreLogo,
@@ -70,8 +118,8 @@ export const ProjectList = [
   },
   {
     title: "Render Education Consultancy",
-    info: "",
-    description: "This is the fifth project card description.",
+    info: "Education Consultancy Website",
+    description: "Study abroad site with a login portal",
     img: RenderLand,
     redirect_url: "https://render.edu.np/?i=1",
     companyLogo: RenderLogo,
@@ -80,18 +128,18 @@ export const ProjectList = [
   },
   {
     title: "Evolve Pharma",
-    info: "",
-    description: "Pet Care and Adoption E-commerce",
+    info: "Pharmaceutical Distributor Website",
+    description: "Products, news and careers, run from a CMS",
     img: EvolvePharmaLand,
     redirect_url: "https://evolvepharmanepal.com/",
     companyLogo: EvolveLogo,
-    category: "E-commerce",
-    tags: ["React", "Storefront"],
+    category: "Web",
+    tags: ["React", "CMS"],
   },
   {
     title: "Yejus Paw",
-    info: "",
-    description: "Pet Care and Adoption E-commerce",
+    info: "Pet Care and Adoption E-commerce",
+    description: "Pet food, grooming, training and adoption",
     img: YejusPawLand,
     redirect_url: "https://yejus-paw.onrender.com/",
     companyLogo: YejusPawLogo,
@@ -100,8 +148,8 @@ export const ProjectList = [
   },
   {
     title: "Universal Stationery Suppliers",
-    info: "",
-    description: "Inventery and Accounting",
+    info: "Inventory and Accounting",
+    description: "Stock, purchase, sales and ledger books",
     img: UniversalLand,
     redirect_url: "https://universalstationery.com.np/",
     companyLogo: UniversalLogo,
