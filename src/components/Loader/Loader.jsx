@@ -15,6 +15,8 @@ const quotes = [
 // First visit gets a short intro; reloads in the same session barely see it.
 const MIN_DURATION_FIRST = 1000;
 const MIN_DURATION_REPEAT = 400;
+// The sun over Patan is worth a moment on every load
+const MIN_DURATION_SUN = 1300;
 // Never hold the visitor longer than this, even on a slow network.
 const MAX_WAIT = 3500;
 const INTRO_SEEN_KEY = "introSeen";
@@ -34,7 +36,33 @@ const whenPageLoaded = () =>
         window.addEventListener("load", resolve, { once: true }),
       );
 
-const Loader = ({ onComplete, waitFor }) => {
+// Home page: the sun of the scene behind is the loader, this is the ring around
+// it. See HeroIntro.css
+const SunRing = ({ progress }) => (
+  <div
+    role="status"
+    aria-label="Loading"
+    className="fixed inset-0 z-40 grid place-items-center pointer-events-none"
+  >
+    <svg viewBox="0 0 100 100" className="w-[34vh] -rotate-90">
+      <circle cx="50" cy="50" r="48" fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="1" />
+      <circle
+        cx="50"
+        cy="50"
+        r="48"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        pathLength="100"
+        strokeDasharray="100"
+        strokeDashoffset={100 - progress}
+      />
+    </svg>
+  </div>
+);
+
+const Loader = ({ onComplete, waitFor, sun = false }) => {
   const { t } = useTranslation();
   const [progress, setProgress] = useState(0);
   // One quote per visit; the last one is reserved for "ready"
@@ -48,7 +76,8 @@ const Loader = ({ onComplete, waitFor }) => {
   // Resolve once fonts, the page and the first route chunk are in (or MAX_WAIT hits).
   useEffect(() => {
     let cancelled = false;
-    const minDuration = hasSeenIntro() ? MIN_DURATION_REPEAT : MIN_DURATION_FIRST;
+    let minDuration = hasSeenIntro() ? MIN_DURATION_REPEAT : MIN_DURATION_FIRST;
+    if (sun) minDuration = MIN_DURATION_SUN;
     const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
     const assets = Promise.all([
@@ -72,7 +101,7 @@ const Loader = ({ onComplete, waitFor }) => {
     return () => {
       cancelled = true;
     };
-  }, [waitFor]);
+  }, [waitFor, sun]);
 
   // Ease towards 90% while waiting, then sprint to 100% once ready.
   useEffect(() => {
@@ -93,6 +122,8 @@ const Loader = ({ onComplete, waitFor }) => {
     const timeout = setTimeout(() => onCompleteRef.current?.(), 350);
     return () => clearTimeout(timeout);
   }, [progress]);
+
+  if (sun) return <SunRing progress={progress} />;
 
   return (
     <div

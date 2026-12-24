@@ -8,6 +8,7 @@ import CommandPalette from "../components/CommandPalette/CommandPalette";
 
 // ---------- Normal Import ----------
 import LandLayout from "../pages/LandLayout";
+import { prepareHeroIntro, startHeroIntro } from "../pages/MyProfile/useHeroIntro";
 
 // lazy() that can also be fetched ahead of render via `.preload()`
 const lazyPage = (load) => Object.assign(lazy(load), { preload: load });
@@ -77,6 +78,8 @@ const preloadInitialPage = () => {
 const AppRoutes = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [initialPage] = useState(preloadInitialPage);
+  // Home page: the scene is there from the start and its sun is the loader
+  const [sunrise] = useState(prepareHeroIntro);
 
   return (
     <HashRouter>
@@ -85,22 +88,26 @@ const AppRoutes = () => {
         {isLoading && (
           <motion.div
             key="loader"
-            className="fixed inset-0 z-[9999]"
+            className={`fixed inset-0 ${sunrise ? "z-40 pointer-events-none" : "z-[9999]"}`}
             exit={{ opacity: 0, scale: 1.04 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
           >
             <Loader
               waitFor={initialPage}
-              onComplete={() => setIsLoading(false)}
+              sun={sunrise}
+              onComplete={() => {
+                startHeroIntro();
+                setIsLoading(false);
+              }}
             />
           </motion.div>
         )}
       </AnimatePresence>
 
-      {!isLoading && (
+      {(sunrise || !isLoading) && (
         <motion.main
           key="content"
-          initial={{ opacity: 0 }}
+          initial={sunrise ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4 }}
           className="w-full"

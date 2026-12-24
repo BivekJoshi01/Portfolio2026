@@ -178,6 +178,9 @@
 .patan-body { fill: var(--patan-body); }
 .patan-shade { fill: var(--patan-shade); }
 .patan-roof { fill: var(--patan-roof); }
+.patan-stone-body { fill: var(--patan-stone, var(--patan-body)); }
+.patan-stone-shade { fill: var(--patan-stone-shade, var(--patan-shade)); }
+.patan-stone-roof { fill: var(--patan-stone-roof, var(--patan-roof)); }
 .patan-hollow,
 .patan-inlay { fill: var(--patan-hollow); fill-rule: evenodd; }
 .patan-gold { fill: var(--patan-gold); }
@@ -350,12 +353,11 @@
 }
 
 .jatra:not([data-band]) .jatra-band,
-.jatra:not([data-finale]) :is(.jatra-bhoto, .jatra-return) {
+.jatra:not([data-finale]) .jatra-return {
   display: none;
 }
 
-.jatra-band-art,
-.jatra-bhoto-art {
+.jatra-band-art {
   display: block;
   width: 100%;
   height: 100%;
@@ -381,9 +383,16 @@
 
 /* ---------- Bhoto Jatra ---------- */
 
-/* In order: the chariot rolls in from the right (0-4s), the platform rises
-   (3.6s), the bhoto unfurls between the two men (4.6s) */
+/* In order: the chariot rolls in from the right (0-4s), turns to face front
+   (4-5.6s), two men step out of the shrine (5.6s), the bhoto unfurls between
+   them (6.6s). --turn is 0 side on, 1 facing front */
 @property --trip {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --turn {
   syntax: "<number>";
   inherits: true;
   initial-value: 1;
@@ -391,48 +400,76 @@
 
 .jatra-return {
   --tall: 80vh;
-  --stop: 15vw;
+  /* Middle of the space beside the contact form */
+  --stop: 25vw;
   --trip: 1;
+  --turn: 1;
+  /* What still shows of the side, and of the front */
+  --side: cos(var(--turn) * 90deg);
+  --front: sin(var(--turn) * 90deg);
   /* Mirrored, so the wheels turn the right way on their own */
   --roll: calc(var(--trip) * 95);
   left: var(--stop);
   bottom: 3vh;
   height: var(--tall);
   aspect-ratio: 540 / 985;
-  margin-left: calc(var(--tall) * -0.32);
+  margin-left: calc(var(--tall) * -0.32); /* centres the mirrored spire */
   opacity: var(--bhoto);
   transform: translate3d(calc((1 - var(--trip)) * 95vw + var(--mx) * -0.6vw), 0, 0);
-  animation: chariot-return 4s cubic-bezier(0.25, 0.1, 0.3, 1) both;
+  animation:
+    chariot-return 4s cubic-bezier(0.25, 0.1, 0.3, 1) both,
+    chariot-turn 1.6s 4s ease-in-out both;
 }
 
 .jatra-return .jatra-chariot-art {
   transform: scaleX(-1);
 }
 
-.jatra-bhoto {
-  /* The contact form stands over its right edge */
-  left: 45vw;
-  bottom: 5vh;
-  height: min(42vh, 34vw);
-  aspect-ratio: 900 / 520;
-  opacity: var(--bhoto);
-  transform: translate3d(calc(-50% + var(--mx) * 0.8vw), 0, 0);
+.jatra-return .rath-beam {
+  transform-origin: 205px 0;
+  transform: scaleX(var(--side));
 }
 
-.jatra-bhoto-art {
-  animation: bhoto-rise 1s 3.6s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+.jatra-return .rath-front {
+  transform-origin: 205px 0;
+  transform: scaleX(var(--front));
+}
+
+.jatra-return .rath-side-wheel {
+  transform: translateX(calc(var(--out) * var(--front))) scaleX(var(--side));
+}
+
+/* Riders go back into the shrine as it turns */
+.jatra-return .rath-rider {
+  opacity: var(--side);
+  transform: translateX(calc(var(--dx) * (var(--side) - 1)));
+}
+
+/* From the tip of the beam to the middle, and nearer to us */
+.jatra-return .rath-mask {
+  transform-origin: 486px 752px;
+  transform: translate(calc(281px * (var(--side) - 1)), calc(118px * var(--front)))
+    scale(calc(1 + 0.2 * var(--front)));
+}
+
+.bhoto-man {
+  animation: bhoto-step-out 1s 5.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.bhoto-lamp {
+  animation: bhoto-light 0.6s 5.6s ease-out both;
 }
 
 .bhoto-unfurl {
-  animation: bhoto-unfurl 0.9s 4.6s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  animation: bhoto-unfurl 0.9s 6.6s cubic-bezier(0.3, 1.4, 0.5, 1) both;
 }
 
 .bhoto-light {
-  animation: bhoto-light 1.6s 4.6s ease-out both;
+  animation: bhoto-light 1.6s 6.6s ease-out both;
 }
 
 .bhoto-vest {
-  transform-origin: 0 80px;
+  transform-origin: 205px 490px;
   animation: bhoto-show 2.6s ease-in-out infinite alternate;
 }
 
@@ -475,8 +512,13 @@
   from { --trip: 0; }
 }
 
-@keyframes bhoto-rise {
-  from { transform: translateY(115%); }
+@keyframes chariot-turn {
+  from { --turn: 0; }
+}
+
+@keyframes bhoto-step-out {
+  from { opacity: 0; transform: translateX(var(--from)); }
+  35% { opacity: 1; }
 }
 
 @keyframes bhoto-unfurl {
@@ -603,16 +645,11 @@
     height: 13vh;
   }
 
-  /* No room side by side: the chariot stops behind the bhoto */
+  /* No room side by side: the bhoto is held up below the form */
   .jatra-return {
-    --tall: 60vh;
+    --tall: 47vh;
     --stop: 50vw;
-  }
-
-  .jatra-bhoto {
-    left: 50vw;
-    bottom: 4vh;
-    height: min(38vh, 56vw);
+    bottom: 2vh;
   }
 
   .jatra-skyline {

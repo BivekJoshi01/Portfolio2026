@@ -1,8 +1,9 @@
 import React from "react";
 import NewarFigure, { CLOTH, SKIN } from "./NewarFigure";
 
-/* Bhoto Jatra, the end of the Machhindranath festival: the black jewelled vest
-   is held up from the platform for the crowd to see. */
+/* Bhoto Jatra, the end of the Machhindranath festival: two men step out of the
+   shrine onto the balcony of the chariot and hold up the black jewelled vest.
+   Drawn in the coordinates of Chariot.jsx: centre x 205, balcony floor y 795. */
 
 const f = (value) => +value.toFixed(1);
 
@@ -81,48 +82,42 @@ const Sukunda = () => (
 );
 
 const Bhoto = () => (
-  <svg className="jatra-bhoto-art" viewBox="-450 0 900 520">
+  <>
     <defs>
       <radialGradient id="bhoto-light">
-        <stop offset="0" stopColor="#ffc861" stopOpacity="0.6" />
-        <stop offset="0.45" stopColor="#ec7a2c" stopOpacity="0.22" />
+        <stop offset="0" stopColor="#ffc861" stopOpacity="0.75" />
+        <stop offset="0.45" stopColor="#ec7a2c" stopOpacity="0.25" />
         <stop offset="1" stopColor="#d9305f" stopOpacity="0" />
       </radialGradient>
     </defs>
-    <circle className="bhoto-light" cy="170" r="430" fill="url(#bhoto-light)" />
+    <circle className="bhoto-light" cx="205" cy="590" r="300" fill="url(#bhoto-light)" />
 
-    <g transform="translate(-190 178) scale(2)">
-      <Attendant />
+    <g className="bhoto-man" style={{ "--from": "110px" }}>
+      <g transform="translate(60 568) scale(1.75)">
+        <Attendant />
+      </g>
     </g>
-    <g transform="translate(190 178) scale(-2 2)">
-      <Attendant topi="dhaka" patuka="#f0e6d8" />
+    <g className="bhoto-man" style={{ "--from": "-110px" }}>
+      <g transform="translate(350 568) scale(-1.75 1.75)">
+        <Attendant topi="dhaka" patuka="#f0e6d8" />
+      </g>
     </g>
+
+    {/* Above the door, so Machhindranath stays in view */}
     <g className="bhoto-vest">
-      <g transform="translate(0 72) scale(1.25)">
+      <g transform="translate(205 482) scale(0.9)">
         <g className="bhoto-unfurl">
           <Vest />
         </g>
       </g>
     </g>
 
-    {/* Platform: carved rail, marigolds, lamps at the ends */}
-    <path d="M-340 372H340V520H-340Z" fill="#4a1c1c" />
-    <path d="M-356 360H356V378H-356Z" fill="#c98316" stroke="#6b3a10" strokeWidth="2" />
-    <path d="M-340 452H340V462H-340Z" fill="#c98316" />
-    {Array.from({ length: 11 }, (_, i) => (
-      <g key={i} transform={`translate(${-300 + i * 60} 416)`}>
-        <path d="M-22 30V0A22 22 0 0 1 22 0V30Z" fill="#2a0f14" stroke="#a8641c" strokeWidth="3" />
-        <path d="M0 -12L8 6L0 24L-8 6Z" fill="#d9305f" />
+    {[-12, 422].map((x) => (
+      <g key={x} className="bhoto-lamp">
+        <g transform={`translate(${x} 795) scale(0.6)`}><Sukunda /></g>
       </g>
     ))}
-    {Array.from({ length: 73 }, (_, i) => {
-      const x = -342 + i * 9.5;
-      const sag = Math.abs(Math.sin((i / 72) * Math.PI * 6)) * 20;
-      return <circle key={i} cx={f(x)} cy={f(380 + sag)} r="6" fill={i % 3 ? "#f5a623" : "#e2701c"} />;
-    })}
-    <g transform="translate(-320 360)"><Sukunda /></g>
-    <g transform="translate(320 360)"><Sukunda /></g>
-  </svg>
+  </>
 );
 
 export default Bhoto;

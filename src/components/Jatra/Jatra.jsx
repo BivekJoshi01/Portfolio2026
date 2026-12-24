@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import Bhoto from "./Bhoto";
 import Chariot from "./Chariot";
@@ -26,6 +26,8 @@ const Jatra = () => {
   const rootRef = useRef(null);
   const { pathname } = useLocation();
   const isHome = pathname === "/";
+  // Daylight is only there for the opening, see HeroIntro.css
+  const [opening] = useState(() => "intro" in document.documentElement.dataset);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -79,8 +81,12 @@ const Jatra = () => {
       const stage = document.querySelector("[data-jatra-stage]");
       // The home page scrolls inside the layout, which has a little scroll of its own
       const page = stage?.parentElement ?? target;
+      // While the projects are held on screen the scene waits for them
+      const held = page.querySelector("[data-held-scroll]");
+      const heldLength = Number(held?.dataset.heldScroll ?? 0);
+      const heldPassed = held ? clamp(-held.getBoundingClientRect().top, 0, heldLength) : 0;
       // Screens scrolled; without motion the scene stays put
-      goal.s = still.matches ? 0 : clamp(page.scrollTop / window.innerHeight, 0, 7);
+      goal.s = still.matches ? 0 : clamp((page.scrollTop - heldPassed) / window.innerHeight, 0, 7);
 
       // Narasimha is fully risen when the stats section fills the screen
       if (stage) {
@@ -98,8 +104,8 @@ const Jatra = () => {
         goal.night = clamp(1.1 - off * 1.4, 0, 1);
         // From there the moonlight drains away: pitch black by the music player
         const bandStage = page.querySelector("[data-band-stage]");
-        const toBand = offset(bandStage);
-        const passed = Math.max(0, -off);
+        const toBand = offset(bandStage) - (heldLength - heldPassed) / window.innerHeight;
+        const passed = Math.max(0, -off - heldPassed / window.innerHeight);
         goal.dark = passed / (passed + Math.max(0, toBand) || 1);
         // The band waits until the space below the player is on screen
         const below = bandStage.getBoundingClientRect().bottom / window.innerHeight - 1;
@@ -131,9 +137,11 @@ const Jatra = () => {
 
   return (
     <div ref={rootRef} className="jatra" data-home={isHome} aria-hidden>
+      {isHome && opening && <div className="jatra-day" />}
       <div className="jatra-sun" />
       {isHome && <Moonrise />}
       <PatanSkyline />
+      {isHome && opening && <PatanSkyline className="jatra-skyline-day" />}
 
       {isHome && (
         <>
@@ -143,21 +151,24 @@ const Jatra = () => {
           <div className="jatra-narasimha">
             <Narasimha />
           </div>
-          {/* The chariot comes back the other way, then the bhoto is shown */}
+          {/* The chariot comes back the other way, turns to face us, and the
+              bhoto is shown from it */}
           <div className="jatra-return">
-            <Chariot />
-          </div>
-          <div className="jatra-bhoto">
-            <Bhoto />
+            <Chariot>
+              <Bhoto />
+            </Chariot>
           </div>
         </>
       )}
 
-      <Crowd />
+      {/* People only on the home page; elsewhere the skyline stands alone */}
       {isHome && (
-        <div className="jatra-band">
-          <DhimeBand />
-        </div>
+        <>
+          <Crowd />
+          <div className="jatra-band">
+            <DhimeBand />
+          </div>
+        </>
       )}
     </div>
   );

@@ -3,7 +3,11 @@ import React from "react";
 /* Rato Machhindranath's rath, side on and heading right. Bottom to top: eyed
    wheels, the dhama beam with Hayagriva Bhairava at its tip and the pulling
    ropes, the gilt shrine, then the cane spire dressed in juniper.
-   Repeated ornament is merged into single paths to keep the DOM small. */
+   Repeated ornament is merged into single paths to keep the DOM small.
+
+   With children it can turn to face front: spire and shrine look the same from
+   both sides, so only the rath-* groups move, driven by --turn in Jatra.css.
+   The children stand on the balcony that comes out. */
 
 const CX = 205;
 const TOP_Y = 150;
@@ -280,7 +284,7 @@ const petals = range(26)
   .join("");
 
 const Beam = () => (
-  <>
+  <g className="rath-beam">
     {/* Pulling ropes, running forward into the crowd */}
     <path
       d="M474 814C560 866 680 920 860 972M458 830C550 886 670 940 840 990"
@@ -311,8 +315,12 @@ const Beam = () => (
     />
     <path d="M40 842H352C418 842 460 832 481 794M40 820H352C410 820 450 814 468 788" stroke={GOLD_DARK} strokeWidth="2.5" fill="none" />
     <path d="M388 813l4 34M414 809l9 33M438 799l15 30" stroke="#e0b46a" strokeWidth="6" />
+  </g>
+);
 
-    {/* Lotus plinth */}
+// Lotus plinth under the shrine
+const Plinth = () => (
+  <>
     <path d="M56 795H354V812H56Z" fill={GOLD_DARK} />
     <path d={petals} fill={GOLD} stroke={GOLD_LIGHT} strokeWidth="1" />
     <path d="M52 791H358V798H52Z" fill="url(#rath-gold)" />
@@ -376,7 +384,45 @@ const Wheel = ({ x }) => (
   </g>
 );
 
-const Chariot = () => (
+// Seen from the front: wheels edge-on, the axle, and the ropes coming forward
+const FrontWheels = () => (
+  <g className="rath-front">
+    <path d="M55 880H355V912H55Z" fill="url(#rath-wood)" stroke="#3c1614" strokeWidth="2" />
+    {[55, 355].map((x) => (
+      <g key={x} transform={`translate(${x} 898)`}>
+        <rect x="-25" y="-80" width="50" height="160" rx="13" fill="#5b2a1e" stroke="#2f0f18" strokeWidth="4" />
+        <path d="M-9 -78V78M9 -78V78" stroke="#2f0f18" strokeWidth="2.5" />
+        <path
+          d={range(8).flatMap((i) => [-17, 0, 17].map((dx) => dot(dx, -64 + i * 18.3, 2.4))).join("")}
+          fill="#c9b48c"
+        />
+      </g>
+    ))}
+    <path d="M186 880Q168 940 120 1000M224 880Q242 940 290 1000" stroke="#e0b46a" strokeWidth="9" fill="none" />
+    <path d="M186 880Q168 940 120 1000M224 880Q242 940 290 1000" stroke="#7a4d1c" strokeWidth="9" strokeDasharray="3 8" fill="none" />
+  </g>
+);
+
+const garland = ["", ""];
+range(61).forEach((i) => {
+  const sag = Math.abs(Math.sin((i / 60) * Math.PI * 6)) * 17;
+  garland[i % 3 ? 0 : 1] += dot(-28 + i * 7.77, 808 + sag, 4.6);
+});
+
+const Balcony = () => (
+  <g className="rath-front">
+    <path d="M-28 800H438V842H-28Z" fill="#4a1c1c" stroke="#2a0f14" strokeWidth="2" />
+    <path d={range(15).map((i) => `M${-2 + i * 29.6} 812l7 11l-7 11l-7 -11Z`).join("")} fill={RED} />
+    <path d="M-36 793H446V804H-36ZM-32 838H442V846H-32Z" fill="url(#rath-gold)" stroke={GOLD_DARK} strokeWidth="1.5" />
+    <path d={garland[0]} fill="#f5a623" />
+    <path d={garland[1]} fill="#e2701c" />
+  </g>
+);
+
+// --dx is how far a part stands from the middle of the chariot
+const off = (x) => ({ "--dx": `${x - CX}px`, transformOrigin: `${x}px 898px` });
+
+const Chariot = ({ children }) => (
   <svg className="jatra-chariot-art" viewBox="-20 0 540 985">
     <defs>
       <linearGradient id="rath-gold" x1="0" y1="0" x2="0" y2="1">
@@ -405,13 +451,28 @@ const Chariot = () => (
 
     <Spire />
     <Shrine />
+    {children && <FrontWheels />}
     <Beam />
-    <Rider x={74} y={793} coat="#2f63b8" cap={RED} reach="M6 -46L20 -58" />
-    <Rider x={336} y={793} coat={CREAM} cap="#3f8a57" reach="M-6 -46L-20 -60M6 -46L20 -34" />
-    <Rider x={400} y={813} coat={RED} cap={GOLD} reach="M6 -46L24 -66M-6 -46L-16 -32" />
-    <Bhairava />
-    <Wheel x={108} />
-    <Wheel x={300} />
+    <Plinth />
+    <g className="rath-rider" style={off(74)}>
+      <Rider x={74} y={793} coat="#2f63b8" cap={RED} reach="M6 -46L20 -58" />
+    </g>
+    <g className="rath-rider" style={off(336)}>
+      <Rider x={336} y={793} coat={CREAM} cap="#3f8a57" reach="M-6 -46L-20 -60M6 -46L20 -34" />
+    </g>
+    <g className="rath-rider" style={off(400)}>
+      <Rider x={400} y={813} coat={RED} cap={GOLD} reach="M6 -46L24 -66M-6 -46L-16 -32" />
+    </g>
+    {[108, 300].map((x) => (
+      <g key={x} className="rath-side-wheel" style={{ ...off(x), "--out": x < CX ? "-53px" : "55px" }}>
+        <Wheel x={x} />
+      </g>
+    ))}
+    {children && <Balcony />}
+    <g className="rath-mask">
+      <Bhairava />
+    </g>
+    {children}
   </svg>
 );
 

@@ -7,14 +7,26 @@ import React from "react";
    Chyasin Dega and Char Narayan.
 
    Every building writes into the same few tone layers, so the whole skyline is
-   eight paths however much detail it carries. Tones come from Jatra.css. */
+   a dozen paths however much detail it carries. Tones come from Jatra.css; stone
+   buildings have their own, which differ from brick only by day. */
 
 export const SKYLINE_WIDTH = 3600;
 const BASE = 400;
 
-const layers = { body: "", shade: "", roof: "", line: "", hollow: "", gold: "", inlay: "", glow: "" };
+// In painting order
+const TONES = [
+  "body", "stone-body", "shade", "stone-shade", "roof", "stone-roof",
+  "hollow", "gold", "inlay", "glow", "line",
+];
+const layers = Object.fromEntries(TONES.map((tone) => [tone, ""]));
+let stone = false;
 const add = (tone, d) => {
-  layers[tone] += d;
+  layers[stone && `stone-${tone}` in layers ? `stone-${tone}` : tone] += d;
+};
+const inStone = (build, x) => {
+  stone = true;
+  build(x);
+  stone = false;
 };
 
 const n = (value) => +value.toFixed(1);
@@ -386,9 +398,9 @@ const charNarayan = (x) => {
 };
 
 vishwanath(130);
-krishnaMandir(390);
-garudaPillar(548);
-kingColumn(628);
+inStone(krishnaMandir, 390);
+inStone(garudaPillar, 548);
+inStone(kingColumn, 628);
 bhimsen(800);
 talejuBell(984);
 palace(1262);
@@ -397,15 +409,15 @@ kumbheshwar(1790);
 mahabouddha(1985);
 goldenTemple(2210);
 machhindranath(2465);
-stupa(2730);
-chyasinDega(2985);
+inStone(stupa, 2730);
+inStone(chyasinDega, 2985);
 charNarayan(3210);
 bhimsen(3450);
 add("body", `M0 ${BASE - 6}H${SKYLINE_WIDTH}V${BASE}H0Z`);
 
-const PatanSkyline = () => (
-  <svg className="jatra-skyline" viewBox={`0 0 ${SKYLINE_WIDTH} ${BASE}`}>
-    {["body", "shade", "roof", "hollow", "gold", "inlay", "glow", "line"].map((tone) => (
+const PatanSkyline = ({ className = "" }) => (
+  <svg className={`jatra-skyline ${className}`} viewBox={`0 0 ${SKYLINE_WIDTH} ${BASE}`}>
+    {TONES.map((tone) => (
       <path key={tone} className={`patan-${tone}`} d={layers[tone]} />
     ))}
   </svg>

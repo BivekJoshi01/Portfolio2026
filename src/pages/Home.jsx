@@ -6,14 +6,20 @@ import EducationPageLayout from "./Education/EducationPageLayout";
 import StatsSection from "../components/Stats/StatsSection";
 import MusicPlayer from "../components/MusicPlayer/MusicPlayer";
 import JatraFinale from "./JatraFinale";
+import { useHeroIntro } from "./MyProfile/useHeroIntro";
 
 // Top padding keeps the fixed logo off the headings on small screens
 const SECTION =
   "min-h-[99vh] snap-start flex items-center justify-center pt-20 lg:pt-0";
 
 const Home = () => {
+  useHeroIntro();
+
   return (
-    <div className="h-[99vh] w-full overflow-y-scroll scrollbar-hide snap-y snap-proximity lg:snap-mandatory">
+    <div
+      data-page-scroll
+      className="hero-stage h-[99vh] w-full overflow-y-scroll scrollbar-hide snap-y snap-proximity lg:snap-mandatory"
+    >
       {/* Short windows: keep the hero badge below the navbar logo */}
       <section className={`${SECTION} lg:[@media(max-height:800px)]:pt-20`}>
         <MyProfile />
@@ -32,7 +38,8 @@ const Home = () => {
         <EducationPageLayout />
       </section>
 
-      <section className={SECTION}>
+      {/* Stays on screen until every project has scrolled past */}
+      <section className="snap-start">
         <Projects />
       </section>
 

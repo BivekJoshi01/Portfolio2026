@@ -1,0 +1,195 @@
+/* ---------- Page: words and globe on the left, the letter window on the right ---------- */
+.contact-page {
+  display: grid;
+  width: 100%;
+  gap: 5rem;
+  padding: 7rem 1rem 3rem;
+}
+
+/* The toran stands on the lintel, outside the frame */
+.contact-window {
+  min-width: 0;
+  padding-top: 8.5rem;
+}
+
+.contact-window .jhya-toran { width: 280px; }
+
+.contact-intro,
+.contact-map { min-width: 0; }
+
+@media (min-width: 640px) {
+  .contact-page { padding-inline: 1.5rem; }
+}
+
+@media (min-width: 1024px) {
+  .contact-page {
+    grid-template: "intro window" auto "map window" minmax(340px, 1fr) / 5fr 6fr;
+    gap: 4.5rem 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .contact-intro { grid-area: intro; }
+  .contact-window { grid-area: window; padding-top: 8rem; }
+  .contact-map { grid-area: map; }
+}
+
+/* ---------- Form ---------- */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  height: 100%;
+  padding: 1.5rem 1.1rem;
+  background: var(--card);
+}
+
+.contact-form-compact { gap: 0.9rem; }
+
+@media (min-width: 640px) {
+  .contact-form { padding: 1.75rem; }
+  .contact-form-compact { padding: 1.25rem 1.5rem; }
+}
+
+.contact-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.contact-field {
+  display: block;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(255, 226, 214, 0.38);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem; /* smaller makes iOS zoom in on focus */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.contact-field::placeholder { color: var(--nav-text-muted); opacity: 0.8; }
+.contact-field:hover { border-color: rgba(255, 226, 214, 0.6); }
+
+.contact-field:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+/* The message takes whatever height the window has left */
+.contact-message {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.contact-message .contact-field { flex: 1; resize: none; }
+
+.contact-topic {
+  padding: 0.5rem 0.95rem;
+  border: 1px solid rgba(255, 226, 214, 0.38);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.contact-topic:hover { border-color: var(--accent); }
+
+.contact-topic:has(:checked) {
+  border-color: var(--highlight);
+  background: var(--highlight);
+  color: var(--on-highlight);
+  font-weight: 600;
+}
+
+.contact-send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.contact-send:hover { background: color-mix(in srgb, var(--primary) 85%, #000); }
+
+/* ---------- Links and small buttons ---------- */
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.5rem 0.6rem 0.5rem 1rem;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  transition: border-color 0.2s;
+}
+
+.contact-link:hover { border-color: var(--accent); }
+
+.contact-small-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid rgba(255, 226, 214, 0.38);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.contact-small-button:hover { border-color: var(--accent); color: var(--accent); }
+
+.contact-topic:has(:focus-visible),
+.contact-send:focus-visible,
+.contact-small-button:focus-visible,
+.contact-link a:focus-visible,
+a.contact-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Globe and map ---------- */
+.contact-place {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg);
+}
+
+.contact-place-view {
+  position: relative;
+  flex: 1;
+  min-height: 250px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, var(--glow-color), transparent 70%);
+}
+
+/* OrbitControls blocks touch scrolling; let the page scroll past the globe */
+.contact-place-view * { touch-action: pan-y !important; }
+
+.contact-place-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--card-border);
+  background: var(--card);
+}

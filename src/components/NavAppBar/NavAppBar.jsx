@@ -10,7 +10,7 @@ import "./NavAppBar.css";
 import ModeLanguage from "../../pages/ModeLanguage";
 import MobileMenuOption from "./MobileMenuOption";
 
-const NavAppBar = () => {
+const NavAppBar = ({ onLogoClick }) => {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const { t } = useTranslation();
@@ -43,15 +43,18 @@ const NavAppBar = () => {
     >
       {/* Decorative glow — desktop only */}
       <div
-        className="nav-glow pointer-events-none absolute -left-20 -top-20 hidden h-64 w-64 rounded-full blur-[100px] md:block"
+        className="hero-nav-item nav-glow pointer-events-none absolute -left-20 -top-20 hidden h-64 w-64 rounded-full blur-[100px] md:block"
         aria-hidden
       />
 
       {/* Logo */}
       <button
         type="button"
-        onClick={() => goTo("/")}
-        className="flex h-20 items-center cursor-pointer select-none transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-(--primary) focus-visible:ring-offset-2"
+        onClick={() => {
+          goTo("/");
+          onLogoClick?.();
+        }}
+        className="hero-logo flex h-20 items-center cursor-pointer select-none transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-(--primary) focus-visible:ring-offset-2"
         aria-label="Go to home"
       >
         <BrandLogo className="h-12 sm:h-14" aria-hidden />
@@ -59,7 +62,7 @@ const NavAppBar = () => {
 
       {/* Desktop: pill nav */}
       <ul
-        className="nav-pill hidden items-center gap-0.5 rounded-full border backdrop-blur-xl lg:flex"
+        className="hero-nav-item nav-pill hidden items-center gap-0.5 rounded-full border backdrop-blur-xl lg:flex"
         style={{ padding: "6px 6px" }}
       >
         {NAV_ITEMS.map(({ name, path }) => (
@@ -81,7 +84,7 @@ const NavAppBar = () => {
       </ul>
 
       {/* Desktop: CTA */}
-      <div className="hidden lg:flex gap-3.5 items-center">
+      <div className="hero-nav-item hidden lg:flex gap-3.5 items-center">
         <button
           type="button"
           onClick={() => {
@@ -114,7 +117,7 @@ const NavAppBar = () => {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="nav-pill mr-2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border backdrop-blur-xl lg:hidden"
+        className="hero-nav-item nav-pill mr-2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border backdrop-blur-xl lg:hidden"
         style={{ color: "var(--nav-text)" }}
         aria-label={t("nav_menu")}
         aria-expanded={isOpen}

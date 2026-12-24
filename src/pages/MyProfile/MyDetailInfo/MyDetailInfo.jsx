@@ -9,6 +9,7 @@ const MyDetailInfo = () => {
   const inputRef = useRef(null);
   const didMount = useRef(false);
   const terminalRef = useRef(null);
+  const windowRef = useRef(null);
 
   const navigate = useNavigate();
 
@@ -48,7 +49,9 @@ const MyDetailInfo = () => {
     didMount.current = true;
 
     setLines([]);
-    typeLinesSequentially(initialLines);
+    // Type once the window has come in, see HeroIntro.css
+    const arriving = windowRef.current.getAnimations().map((a) => a.finished);
+    Promise.allSettled(arriving).then(() => typeLinesSequentially(initialLines));
   }, []);
 
   const handleCommand = (command) => {
@@ -125,7 +128,8 @@ const MyDetailInfo = () => {
 
   return (
     <div
-      className={`font-mono text-sm rounded-md overflow-hidden h-104 flex flex-col cursor-text ${
+      ref={windowRef}
+      className={`hero-terminal font-mono text-sm rounded-md overflow-hidden h-104 flex flex-col cursor-text ${
         mode === "bash"
           ? "bg-black text-green-400"
           : "bg-[#300A24] text-gray-200"

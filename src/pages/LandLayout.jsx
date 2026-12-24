@@ -61,6 +61,16 @@ const LandLayout = () => {
     setShowNav(true);
   }, [pathname]);
 
+  // Already on the home page the route does not change, so scroll it here.
+  // Home scrolls inside its own container as well as this one.
+  const scrollToTop = () => {
+    const page = scrollContainerRef.current;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    [page, page?.querySelector("[data-page-scroll]")].forEach((el) =>
+      el?.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" }),
+    );
+  };
+
   return (
     <div
       ref={scrollContainerRef}
@@ -70,7 +80,7 @@ const LandLayout = () => {
 
       {/* Sticky animated navbar */}
       <div className="flex items-center justify-center">
-        <div className="fixed top-0 z-50 w-full max-w-7xl mx-auto">
+        <div className="hero-stage fixed top-0 z-50 w-full max-w-7xl mx-auto">
           {/* Always mounted: an exit animation interrupted by a quick return
               could leave the bar stuck off screen */}
           <div
@@ -82,13 +92,13 @@ const LandLayout = () => {
             {/* Dark fade, so the bar stays readable over page content */}
             <div
               aria-hidden
-              className="pointer-events-none absolute top-0 left-1/2 -z-10 h-28 w-screen -translate-x-1/2"
+              className="hero-nav-shade pointer-events-none absolute top-0 left-1/2 -z-10 h-28 w-screen -translate-x-1/2"
               style={{
                 background:
                   "linear-gradient(rgba(13, 8, 20, 0.96) 50%, rgba(13, 8, 20, 0.75) 75%, transparent)",
               }}
             />
-            <NavAppBar />
+            <NavAppBar onLogoClick={scrollToTop} />
           </div>
         </div>
       </div>

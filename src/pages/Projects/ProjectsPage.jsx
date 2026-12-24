@@ -82,7 +82,7 @@ const ProjectsPage = () => {
       </p>
       <ProjectFilter active={category} onChange={setCategory} />
 
-      <ul className="mt-9 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
+      <ul className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
         <AnimatePresence mode="popLayout" initial={false}>
           {shown.map((project, i) => (
             <Window key={project.title} project={project} index={i} wide={isWide(i)} />

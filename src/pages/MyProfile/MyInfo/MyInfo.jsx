@@ -18,6 +18,9 @@ const TYPEWRITER_TEXTS = [
   "Modern Web Design",
 ];
 
+// Turn of a line in the opening, see HeroIntro.css
+const turn = (i) => ({ "--i": i });
+
 const MyInfo = () => {
   const { t } = useTranslation();
 
@@ -43,7 +46,8 @@ const MyInfo = () => {
       <motion.div
         variants={floatVariant(FLOAT_CONFIG[0].x, FLOAT_CONFIG[0].y, FLOAT_CONFIG[0].duration)}
         animate="animate"
-        className="myinfo-greeting absolute left-10 top-0 z-10 rounded-full border px-4 py-1.5 text-xs uppercase tracking-widest backdrop-blur-md"
+        style={turn(5)}
+        className="hero-line myinfo-greeting absolute left-10 top-0 z-10 rounded-full border px-4 py-1.5 text-xs uppercase tracking-widest backdrop-blur-md"
       >
         {t("greeting")}
       </motion.div>
@@ -57,7 +61,8 @@ const MyInfo = () => {
         animate="animate"
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.98 }}
-        className="myinfo-link absolute right-20 top-20 z-20 hidden cursor-pointer rounded-full px-6 py-2.5 text-sm font-semibold shadow-md backdrop-blur-sm transition-shadow duration-300 lg:block"
+        style={turn(6)}
+        className="hero-line myinfo-link absolute right-20 top-20 z-20 hidden cursor-pointer rounded-full px-6 py-2.5 text-sm font-semibold shadow-md backdrop-blur-sm transition-shadow duration-300 lg:block"
       >
         {t("viewCv")}
       </motion.a>
@@ -71,28 +76,29 @@ const MyInfo = () => {
         animate="animate"
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.98 }}
-        className="myinfo-link absolute bottom-51 left-60 z-20 hidden cursor-pointer rounded-full px-6 py-2.5 text-sm font-semibold shadow-md backdrop-blur-sm transition-shadow duration-300 lg:block"
+        style={turn(7)}
+        className="hero-line myinfo-link absolute bottom-51 left-60 z-20 hidden cursor-pointer rounded-full px-6 py-2.5 text-sm font-semibold shadow-md backdrop-blur-sm transition-shadow duration-300 lg:block"
       >
         LinkedIn Profile
       </motion.a>
 
       {/* Main heading */}
       <div className="relative z-0 space-y-2">
-        <h1 className="myinfo-heading text-7xl font-black tracking-tight opacity-95 md:text-8xl">
+        <h1 style={turn(0)} className="hero-line myinfo-heading text-7xl font-black tracking-tight opacity-95 md:text-8xl">
           {t("hello")}
           <span className="myinfo-heading-accent italic">.</span>
         </h1>
-        <h2 className="myinfo-muted ml-2 text-2xl font-extralight uppercase tracking-[0.3em]">
+        <h2 style={turn(1)} className="hero-line myinfo-muted ml-2 text-2xl font-extralight uppercase tracking-[0.3em]">
           {t("I")}
         </h2>
       </div>
 
-      <div className="relative z-10 -ml-2">
+      <div style={turn(2)} className="hero-line relative z-10 -ml-2">
         <NamePlate />
       </div>
 
       {/* TypeWriter block */}
-      <div className="group relative mt-4 max-w-fit">
+      <div style={turn(3)} className="hero-line group relative mt-4 max-w-fit">
         <div className="myinfo-typewriter-inner relative rounded-xl px-4 py-2 text-lg font-semibold tracking-tight md:text-xl">
           <TypeWriter
             text={TYPEWRITER_TEXTS}
@@ -104,7 +110,7 @@ const MyInfo = () => {
       </div>
 
       {/* Tagline & quote */}
-      <div className="myinfo-quote-border mt-6 space-y-4 pl-4">
+      <div style={turn(4)} className="hero-line myinfo-quote-border mt-6 space-y-4 pl-4">
         <p className="myinfo-muted text-lg font-medium">
           React Enthusiast <span className="myinfo-tagline-accent">⚛️</span> | Next.js Explorer
         </p>
@@ -115,7 +121,7 @@ const MyInfo = () => {
       </div>
 
       {/* Small screens: static links, no room for the floating ones */}
-      <div className="flex flex-wrap gap-3 lg:hidden">
+      <div style={turn(5)} className="hero-line flex flex-wrap gap-3 lg:hidden">
         <a
           href="/#/cv.pdf"
           target="_blank"

@@ -1,10 +1,11 @@
 import React from "react";
 import "./JhyaFrame.css";
 
-/* Ankhi jhyal, the carved lattice window of Newar houses, around a panel. The
-   lattice border itself is jhya-frame.svg, applied by the `jhya` class; <Beams>
-   adds the lintel and sill that reach past it. With `toran`, a gilded arch stands on the lintel; under it a letter
-   rests on a lotus. Decoration only: it never takes clicks. */
+/* Ankhi jhyal, the black carved window of Newar houses, around a panel. The
+   frame itself is jhya-frame.svg, applied by the `jhya` class; <Beams> adds the
+   stepped cornice, the sill and the ears that reach past it, and the round
+   lattice eye. With `toran`, a gilded arch stands on the cornice; under it a
+   letter rests on a lotus. Decoration only: it never takes clicks. */
 
 const WOOD = "#4a1c1c";
 const DARK = "#24090e";
@@ -14,64 +15,40 @@ const LIGHT = "#f0b43c";
 const range = (count) => Array.from({ length: count }, (_, i) => i);
 const f = (value) => +value.toFixed(1);
 
-// Curved wing beside the jamb, drawn for the top left corner
-const Wing = ({ corner }) => (
-  <svg className={`jhya-wing jhya-wing-${corner}`} viewBox="0 0 16 84">
-    <path d="M0 0H16V84Q15 66 9 56Q3 48 7 38Q11 30 5 24Q0 18 0 0Z" fill="#1b1614" stroke="#54473d" />
-    <path d="M12.5 4V62M4 8Q5 18 9 22Q13 30 10.5 40Q8 48 12 55" stroke="#4a3e35" strokeWidth="1.2" fill="none" />
-    <circle cx="8" cy="10" r="2.4" fill="#b58a50" />
-  </svg>
+// Lattice crossings that fall inside the eye
+const EYE_GRID = [-12, -6, 0, 6, 12];
+const EYE_DOTS = EYE_GRID.flatMap((x) =>
+  EYE_GRID.filter((y) => Math.hypot(x, y) < 15).map((y) => [x, y]),
 );
 
-// Plain black beam, stepped like the real ones
-const Beam = ({ place }) => (
-  <svg className={`jhya-beam jhya-${place}`} height="24">
-    <rect width="100%" height="24" fill="#1b1614" />
-    <rect width="100%" height="1.2" fill="#6a5a4c" />
-    <rect y="7" width="100%" height="1.6" fill="#050303" />
-    <rect y="8.6" width="100%" height="0.8" fill="#4a3e35" />
-    <rect y="18" width="100%" height="1.6" fill="#050303" />
-    <rect y="23" width="100%" height="1" fill="#3a302a" />
-  </svg>
-);
-
-const VINE =
-  "M22 14C34 2 44 4 46 13C47 20 38 21 38 15M46 13C54 24 66 22 68 13C69 6 60 5 60 11M68 13C76 20 88 18 98 12";
-const LEAVES =
-  "M31 7Q33 0 40 1Q38 7 31 7ZM54 20Q58 25 64 24Q62 18 54 20ZM76 16Q79 8 86 8Q84 15 76 16ZM98 12L108 11L99 16Z";
-
-// The one carved piece: a lotus with a vine to each side
-const Carving = () => (
-  <svg className="jhya-carving" viewBox="-112 -8 224 38">
-    <path d="M-30 28Q-34 -4 0 -7Q34 -4 30 28Z" fill="#1b1614" stroke="#6a5a4c" />
-    {[1, -1].map((side) => (
-      <g key={side} transform={`scale(${side} 1)`}>
-        <path d={VINE} fill="none" stroke="#a07a48" strokeWidth="2" strokeLinecap="round" />
-        <path d={LEAVES} fill="#a07a48" />
-      </g>
+// The round lattice the window is named after
+const Eye = () => (
+  <svg className="jhya-eye" viewBox="-24 -24 48 48">
+    <circle r="23" fill="#14181c" stroke="#4b565f" />
+    <circle r="19.5" fill="none" stroke="#6f7c86" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="0 4.08" />
+    <circle r="16.5" fill="#39434b" />
+    <path d="M-12 -11V11M-6 -15V15M0 -16V16M6 -15V15M12 -11V11M-11 -12H11M-15 -6H15M-16 0H16M-15 6H15M-11 12H11" stroke="#14181c" strokeWidth="1.6" />
+    {EYE_DOTS.map(([x, y]) => (
+      <circle key={`${x},${y}`} cx={x} cy={y} r="1.5" fill="#fff" />
     ))}
-    {[-66, 66, -34, 34, 0].map((lean) => (
-      <path
-        key={lean}
-        transform={`translate(0 23) rotate(${lean})`}
-        d="M0 0Q-8 -12 0 -25Q8 -12 0 0Z"
-        fill={lean ? "#8a6638" : "#c99a58"}
-        stroke="#0d0a09"
-        strokeWidth="1.2"
-      />
-    ))}
-    <circle cy="22" r="3.4" fill="#ffc861" />
   </svg>
 );
 
 export const Beams = () => (
   <div className="absolute inset-0 pointer-events-none" aria-hidden>
     {["tl", "tr", "bl", "br"].map((corner) => (
-      <Wing key={corner} corner={corner} />
+      <span key={corner} className={`jhya-ear jhya-ear-${corner}`} />
     ))}
-    <Beam place="lintel" />
-    <Carving />
-    <Beam place="sill" />
+    <div className="jhya-lintel">
+      <span className="jhya-teeth" />
+      <span className="jhya-panels" />
+      <span className="jhya-leaves" />
+    </div>
+    <Eye />
+    <div className="jhya-sill">
+      <span className="jhya-leaves" />
+      <span className="jhya-foot" />
+    </div>
   </div>
 );
 

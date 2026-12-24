@@ -6,7 +6,7 @@ const InnerLoader = () => {
     <div
       role="status"
       aria-live="polite"
-      className="w-full min-h-[60vh] flex flex-col items-center justify-center gap-4"
+      className="inner-loader w-full min-h-[60vh] flex flex-col items-center justify-center gap-4"
     >
       <div className="relative w-12 h-12">
         <span className="absolute inset-0 rounded-full border-2 border-transparent border-t-(--primary) border-l-(--secondary) animate-spin" />

@@ -1,6 +1,7 @@
 .gallery-window.jhya {
   --jhya: 20px;
   --reach: 9px;
+  --row: 10px;
 }
 
 .gallery-window {
@@ -22,7 +23,7 @@ a.gallery-window:is(:hover, :focus-visible) {
   position: relative;
   height: var(--height);
   overflow: hidden;
-  border-bottom: 3px solid #2b2420;
+  border-bottom: 3px solid #2b333a;
   background: #fff;
 }
 
@@ -96,7 +97,7 @@ a.gallery-window:is(:hover, :focus-visible) {
   .gallery-wide .gallery-picture {
     --height: 380px;
     width: 62%;
-    border-right: 3px solid #2b2420;
+    border-right: 3px solid #2b333a;
     border-bottom: 0;
   }
 
