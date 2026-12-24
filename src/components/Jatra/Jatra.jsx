@@ -97,6 +97,9 @@ const Jatra = () => {
       }
       // Off stage, Narasimha and the fire are not rendered at all
       root.toggleAttribute("data-stage", now.n > 0.01);
+      // The play waits for its audience, and starts over once it has been left
+      if (now.n > 0.7) root.setAttribute("data-act", "");
+      else if (now.n <= 0.01) root.removeAttribute("data-act");
       root.toggleAttribute("data-band", now.band > 0.01);
       // The chariot sets off once the last screen is in view and the sun is up,
       // and may start over only after it has been left

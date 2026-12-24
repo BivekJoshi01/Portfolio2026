@@ -49,13 +49,7 @@ const MyAboutInfo = () => {
       </p>
 
       {/* Skill Pills */}
-      <div
-        className="
-          flex flex-wrap
-          gap-2 sm:gap-3 md:gap-4
-          mb-8 md:mb-10
-        "
-      >
+      <div className="flex flex-wrap gap-2 mb-8">
         {[
           "React",
           "Tailwind CSS",
@@ -64,43 +58,21 @@ const MyAboutInfo = () => {
           "REST APIs",
           "Performance",
         ].map((skill) => (
-          <span
-            key={skill}
-            className="
-              px-4 sm:px-5
-              py-1.5 sm:py-2
-              rounded-full
-              bg-(--card)
-              shadow border
-              text-xs sm:text-sm
-              font-medium text-(--secondary) dark:text-(--accent)
-              hover:scale-105 transition
-            "
-          >
+          <span key={skill} className="about-chip">
             {skill}
           </span>
         ))}
       </div>
 
       {/* Stats Strip */}
-      <div
-        className="
-          flex items-stretch
-          gap-2 sm:gap-3
-          mb-10 md:mb-12
-          bg-(--panel) border border-(--card-border)
-          rounded-2xl
-          px-3 sm:px-4
-          py-5
-          shadow
-          max-w-lg
-        "
-      >
-        <Stat value={YEARS_OF_EXPERIENCE} suffix="+" label={t("yearExperience")} />
-        <Divider />
-        <Stat value={PROJECT_COUNT} suffix="+" label={t("project")} />
-        <Divider />
-        <Stat value={USERS_IMPACTED} suffix="+" label={t("userImpacted")} isLarge />
+      <div className="about-panel mb-8 md:mb-10 max-w-lg">
+        <div className="flex items-stretch gap-2 sm:gap-3 px-3 sm:px-4 py-5">
+          <Stat value={YEARS_OF_EXPERIENCE} suffix="+" label={t("yearExperience")} />
+          <Divider />
+          <Stat value={PROJECT_COUNT} suffix="+" label={t("project")} />
+          <Divider />
+          <Stat value={USERS_IMPACTED} suffix="+" label={t("userImpacted")} isLarge />
+        </div>
       </div>
 
       {/* CTA Buttons */}
@@ -112,36 +84,14 @@ const MyAboutInfo = () => {
       >
         <a
           href="#projects"
-          className="
-            flex-auto sm:flex-none
-            px-5 sm:px-8
-            py-3.5 sm:py-4
-            text-base font-semibold
-            bg-(--primary) text-white
-            rounded-xl
-            shadow-lg
-            hover:scale-105
-            transition-transform
-            text-center
-          "
+          className="about-button about-button-main"
         >
           {t("viewWork")} →
         </a>
 
         <a
           href="#contact-me"
-          className="
-            flex-auto sm:flex-none
-            px-5 sm:px-8
-            py-3.5 sm:py-4
-            text-base font-semibold
-            bg-(--panel)
-            border-2 border-(--secondary)
-            rounded-xl
-            hover:scale-105
-            transition
-            text-center
-          "
+          className="about-button"
         >
           {t("contactMe")}
         </a>
@@ -177,8 +127,8 @@ const Stat = ({ value, suffix = "", label, isLarge = false }) => {
 
   return (
     <div className="text-center min-w-0 flex-1">
-      <motion.div className="text-xl sm:text-2xl font-bold text-(--secondary)">
-        {display} {suffix}
+      <motion.div className="text-2xl sm:text-3xl font-bold text-(--accent)">
+        {display}{suffix}
       </motion.div>
       <div className="text-xs sm:text-sm">{label}</div>
     </div>
@@ -186,6 +136,6 @@ const Stat = ({ value, suffix = "", label, isLarge = false }) => {
 };
 
 // Divider Component
-const Divider = () => <div className="w-px bg-gray-300/50" />;
+const Divider = () => <div className="w-px bg-(--brass)/30" />;
 
 export default MyAboutInfo;

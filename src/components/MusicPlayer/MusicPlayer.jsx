@@ -20,6 +20,7 @@ import { useTranslation } from "react-i18next";
 import { TRACKS } from "./tracks";
 import { useAudioEngine } from "./useAudioEngine";
 import { useFavorites } from "./useFavorites";
+import SoundToggle from "./SoundToggle";
 import Visualizer from "./Visualizer";
 import { DrumHead, Instrument } from "./Instruments";
 import "./MusicPlayer.css";
@@ -31,6 +32,24 @@ const fmt = (s) => {
   return `${m}:${r.toString().padStart(2, "0")}`;
 };
 
+// Set when the visitor turns the music off, so the next visit starts silent
+const OFF_KEY = "music_off";
+const isTurnedOff = () => {
+  try {
+    return localStorage.getItem(OFF_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+const rememberOff = (off) => {
+  try {
+    if (off) localStorage.setItem(OFF_KEY, "1");
+    else localStorage.removeItem(OFF_KEY);
+  } catch {
+    // ignore storage errors (private mode, quota)
+  }
+};
+
 const REPEAT_MODES = ["off", "all", "one"];
 
 const MusicPlayer = () => {
@@ -39,7 +58,7 @@ const MusicPlayer = () => {
   const favorites = useFavorites();
   const [filter, setFilter] = useState("all"); // "all" | "favorites"
   const [shuffle, setShuffle] = useState(false);
-  const [repeat, setRepeat] = useState("off"); // off | all | one
+  const [repeat, setRepeat] = useState("one"); // off | all | one
   const [hoverPct, setHoverPct] = useState(null);
 
   // Refs to keep state stable inside engine's onEnded callback
@@ -91,6 +110,7 @@ const MusicPlayer = () => {
     volume,
     muted,
     analyserRef,
+    whenAllowed,
     playTrack,
     pause,
     resume,
@@ -114,6 +134,20 @@ const MusicPlayer = () => {
     engineStopRef.current = stop;
   }, [playTrack, stop]);
 
+  // Dhime baja plays from the hero on, unless the visitor turned it off before
+  const [waiting, setWaiting] = useState(false);
+  const whenAllowedRef = useRef(whenAllowed);
+  useEffect(() => {
+    if (isTurnedOff()) return;
+    setWaiting(true);
+    return whenAllowedRef.current(() => enginePlayTrackRef.current(TRACKS[0]));
+  }, []);
+  useEffect(() => {
+    if (!isPlaying) return;
+    setWaiting(false);
+    rememberOff(false);
+  }, [isPlaying]);
+
   const visibleTracks = useMemo(() => {
     if (filter === "favorites") return TRACKS.filter((tr) => favorites.has(tr.id));
     return TRACKS;
@@ -134,6 +168,7 @@ const MusicPlayer = () => {
       playTrack(activeTrack);
     } else if (isPlaying) {
       pause();
+      rememberOff(true);
     } else {
       resume();
     }
@@ -181,6 +216,13 @@ const MusicPlayer = () => {
       className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12"
       aria-label={t("music_section_label")}
     >
+      <SoundToggle
+        track={activeTrack}
+        isPlaying={isPlaying}
+        waiting={waiting}
+        onToggle={handlePrimary}
+      />
+
       <div className="flex items-end justify-between mb-6 flex-wrap gap-3">
         <div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
@@ -207,6 +249,7 @@ const MusicPlayer = () => {
         className="baja relative grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_360px] gap-4 rounded-2xl overflow-hidden px-3 sm:px-5 py-7 sm:py-8"
         style={{ "--cloth": activeTrack.cloth, "--accent": activeTrack.accent }}
         data-playing={isPlaying || undefined}
+        data-music-control
       >
         <span className="baja-lace baja-lace-top" aria-hidden />
         <span className="baja-lace baja-lace-bottom" aria-hidden />

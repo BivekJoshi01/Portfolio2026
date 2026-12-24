@@ -258,8 +258,8 @@
 /* Rises from behind the crowd at the stats section */
 .jatra-narasimha {
   left: 50%;
-  bottom: 2vh;
-  height: 43vh;
+  bottom: 5vh;
+  height: 42vh;
   aspect-ratio: 1400 / 640;
   opacity: var(--n);
   transform: translate3d(calc(-50% + var(--mx) * 1.2vw), calc((1 - var(--n)) * 130%), 0)
@@ -279,6 +279,114 @@
 
 .jatra[data-ropai] .jatra-narasimha * {
   animation: none;
+}
+
+/* ---------- The play: pillar, king, Prahlad. See KartikPlay.jsx ----------
+   0-2.6s the king strikes the paper pillar, 2.6s Narasimha tears out of it,
+   3.2s the king falls. Without animation only the end is seen */
+.act {
+  animation: 5s linear both paused;
+}
+
+.jatra-narasimha :is(.fire-puff, .fire-spark, .fire-powder, .fire-glow) {
+  animation-play-state: paused;
+}
+
+.jatra[data-act] :is(.act, .fire-puff, .fire-spark, .fire-powder, .fire-glow) {
+  animation-play-state: running;
+}
+
+/* Musicians here play whether the player does or not */
+.jatra-narasimha :is(.band-player, .band-arm, .band-cymbal, .band-horn) {
+  animation-play-state: running;
+}
+
+.nara-emerge { transform-origin: 0 260px; animation-name: play-emerge; }
+.play-pillar { opacity: 0; transform-origin: 60px 230px; animation-name: play-pillar; }
+.play-scrap { opacity: 0; animation-name: play-scrap; }
+.play-flash { opacity: 0; animation-name: play-flash; }
+.play-glare { opacity: 0; animation-name: play-glare; }
+.play-faint { animation-name: play-faint; }
+
+/* Fallen back, sword lowered */
+.play-king {
+  transform-origin: 0 110px;
+  transform: translate(8px, 10px) rotate(-15deg);
+  animation-name: play-king;
+}
+.play-sword {
+  transform-origin: 20px 14px;
+  transform: rotate(98deg);
+  animation-name: play-sword;
+}
+
+.play-prahlad {
+  transform-origin: 0 90px;
+  animation: play-bow 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes play-emerge {
+  0%, 51% { opacity: 0; transform: scale(0.3, 0.55); animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1); }
+  54% { opacity: 1; }
+  63% { opacity: 1; transform: scale(1.1); animation-timing-function: ease-in-out; }
+  70%, 100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes play-pillar {
+  0%, 22% { opacity: 1; transform: rotate(0); }
+  24% { transform: translateX(5px) rotate(0.8deg); }
+  26%, 42% { transform: rotate(0); }
+  44% { transform: translateX(7px) rotate(1.4deg); }
+  46%, 51% { opacity: 1; transform: rotate(0); animation-timing-function: ease-in; }
+  60% { opacity: 1; }
+  68%, 100% { opacity: 0; transform: translate(150px, 40px) rotate(58deg); }
+}
+
+@keyframes play-scrap {
+  0%, 51% { opacity: 0; transform: none; }
+  52% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(0.1, 0.7, 0.4, 1); }
+  72% { opacity: 1; transform: translate(var(--fx), var(--fy)) rotate(var(--spin)); animation-timing-function: ease-in; }
+  100% { opacity: 0; transform: translate(calc(var(--fx) * 1.15), calc(var(--fy) + 190px)) rotate(calc(var(--spin) * 1.6)); }
+}
+
+@keyframes play-flash {
+  0%, 49% { opacity: 0; transform: scale(0.4); }
+  55% { opacity: 1; transform: scale(1.5); }
+  80%, 100% { opacity: 0; transform: scale(1.5); }
+}
+
+/* 100px here is 190 of the scene: he starts beside the pillar */
+@keyframes play-king {
+  0%, 12% { transform: translateX(62px); }
+  22% { transform: translateX(70px) rotate(5deg); }
+  32% { transform: translateX(62px); }
+  42% { transform: translateX(70px) rotate(5deg); }
+  51% { transform: translateX(62px); animation-timing-function: ease-out; }
+  64% { transform: translateX(0) rotate(-7deg); }
+  72% { transform: translateX(0) rotate(-3deg); animation-timing-function: ease-in; }
+}
+
+@keyframes play-sword {
+  0%, 12% { transform: rotate(-24deg); }
+  22% { transform: rotate(42deg); }
+  32% { transform: rotate(-24deg); }
+  42% { transform: rotate(42deg); }
+  51%, 70% { transform: rotate(-10deg); }
+}
+
+@keyframes play-glare {
+  0%, 74% { opacity: 1; }
+  78%, 100% { opacity: 0; }
+}
+
+@keyframes play-faint {
+  0%, 74% { opacity: 0; }
+  78%, 100% { opacity: 1; }
+}
+
+@keyframes play-bow {
+  from { transform: rotate(0); }
+  to { transform: rotate(-5deg) translateY(2px); }
 }
 
 .nara-dance {
@@ -302,7 +410,7 @@
 .fire-powder,
 .fire-glow {
   opacity: 0;
-  animation: fire-puff 5s calc(1s + var(--at) + var(--late, 0s)) ease-out infinite;
+  animation: fire-puff 5s calc(2.6s + var(--at) + var(--late, 0s)) ease-out infinite;
 }
 
 .fire-puff {
@@ -803,6 +911,11 @@
   to { transform: scale(1.05, 1.15); }
 }
 
+/* Short windows: his crown stays clear of the cards above */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .jatra-narasimha { height: 36vh; }
+}
+
 /* One column: a smaller chariot to the right of the quote, gone by About */
 @media (max-width: 1023px) {
   .jatra-chariot {
@@ -814,7 +927,7 @@
 
   .jatra-narasimha {
     height: 30vh;
-    bottom: 1vh;
+    bottom: 4vh;
   }
 
   .jatra-moon {

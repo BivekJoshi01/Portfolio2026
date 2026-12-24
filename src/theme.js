@@ -30,4 +30,9 @@ export const theme = {
   "--glow-color": "rgba(217, 48, 95, 0.25)",
   "--primary-subtle": "rgba(255, 226, 214, 0.1)",
   "--card-border": "rgba(255, 226, 214, 0.18)",
+  // Fittings and lettering on lacquered wood: player, projects, about me
+  "--brass": "#e0a83a",
+  "--brass-light": "#ffdf94",
+  "--brass-dark": "#8a5a16",
+  "--cream": "#f8ecd6",
 };

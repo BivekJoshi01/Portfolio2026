@@ -31,7 +31,7 @@ const Home = () => {
       </section>
 
       {/* Narasimha rises behind this section, see Jatra.jsx */}
-      <section className={SECTION} data-jatra-stage>
+      <section className={`${SECTION} pb-[12vh] lg:pb-[17vh]`} data-jatra-stage>
         <StatsSection />
       </section>
 

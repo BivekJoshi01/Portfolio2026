@@ -175,8 +175,8 @@ const Burst = () => (
 );
 
 const SIDES = [
-  { place: "translate(392 24)", at: "0s", topi: "bhadgaunle", patuka: "#d9305f", edge: "#c98316" },
-  { place: "translate(-392 24) scale(-1 1)", at: "2.5s", topi: "dhaka", patuka: "#f0e6d8", edge: "#b8405f" },
+  { place: "translate(455 24)", at: "0s", topi: "bhadgaunle", patuka: "#d9305f", edge: "#c98316" },
+  { place: "translate(-455 24) scale(-1 1)", at: "2.5s", topi: "dhaka", patuka: "#f0e6d8", edge: "#b8405f" },
 ];
 
 const KartikFire = () =>

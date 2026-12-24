@@ -1,0 +1,18 @@
+/* Plain plates with one brass line; Narasimha behind them is ornament enough */
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(224, 168, 58, 0.32);
+  border-top: 2px solid var(--brass);
+  border-radius: 4px 4px 14px 14px;
+  background: linear-gradient(rgba(28, 21, 33, 0.95), rgba(19, 13, 24, 0.95));
+}
+.stat-number {
+  color: var(--accent);
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}

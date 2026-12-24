@@ -248,6 +248,39 @@ export const useAudioEngine = ({ onEnded } = {}) => {
     [ensureContext, ensureAudioElement, stopScheduler, stopFile]
   );
 
+  // ---------- Start with the page ----------
+  // Calls onReady once the browser lets the page make sound: at once where that
+  // is allowed, otherwise on the first click, tap or key anywhere. Player
+  // controls (data-music-control) are left out, they start the music themselves.
+  // Returns a function that gives up waiting.
+  const whenAllowed = useCallback(
+    (onReady) => {
+      const ctx = ensureContext();
+      const events = ["pointerdown", "pointerup", "click", "keydown"];
+
+      const giveUp = () => {
+        ctx.removeEventListener("statechange", check);
+        events.forEach((name) => window.removeEventListener(name, unlock, true));
+      };
+      const check = () => {
+        if (ctx.state !== "running") return;
+        giveUp();
+        // The visitor may have picked a track in the meantime
+        if (!trackRef.current) onReady();
+      };
+      const unlock = (e) => {
+        if (e.target.closest?.("[data-music-control]")) return;
+        ctx.resume().then(check, () => {});
+      };
+
+      ctx.addEventListener("statechange", check);
+      events.forEach((name) => window.addEventListener(name, unlock, true));
+      check();
+      return giveUp;
+    },
+    [ensureContext]
+  );
+
   // ---------- Public API ----------
   const playTrack = useCallback(
     (track) => {
@@ -397,6 +430,7 @@ export const useAudioEngine = ({ onEnded } = {}) => {
 
   // Cleanup
   useEffect(() => {
+    const sources = mediaSourceMapRef.current;
     return () => {
       stopScheduler();
       stopFile();
@@ -412,6 +446,11 @@ export const useAudioEngine = ({ onEnded } = {}) => {
           // ignore
         }
       }
+      // A remount starts afresh, a closed context cannot be used again
+      ctxRef.current = null;
+      audioElRef.current = null;
+      trackRef.current = null;
+      sources.clear();
     };
   }, [stopScheduler, stopFile]);
 
@@ -423,6 +462,7 @@ export const useAudioEngine = ({ onEnded } = {}) => {
     volume,
     muted,
     analyserRef,
+    whenAllowed,
     playTrack,
     pause,
     resume,

@@ -1,63 +1,53 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { FiExternalLink } from "react-icons/fi";
+import "./Projects.css";
+
+// The brocade tells the kind of project
+const CLOTH = {
+  Fintech: "#7d2430",
+  Web: "#28325f",
+  Enterprise: "#2f4d2e",
+  "E-commerce": "#7a480e",
+};
 
 const ProjectCard = ({ project, onHover, onLeave }) => {
-  const openProject = () => {
-    if (project?.redirect_url) {
-      window.open(project.redirect_url, "_blank", "noopener,noreferrer");
-    }
-  };
+  const { t } = useTranslation();
+  const { title, info, description, img, category, redirect_url: url } = project;
 
   return (
     <div
-      className="group bg-(--card) border border-(--card-border) rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden"
+      className="paubha"
+      style={{ "--cloth": CLOTH[category] ?? CLOTH.Fintech }}
       onMouseEnter={onHover}
       onMouseLeave={onLeave}
     >
-      {/* Image wrapper */}
-      <div className="relative h-60 sm:h-72 md:h-80 overflow-hidden">
-        <img
-          src={project.img}
-          alt={project.title}
-          // Tall screenshots: unpacked in the background, not in the middle of a scroll
-          decoding="async"
-          className="
-            absolute top-0 left-0 w-full
-            transition-transform duration-[9000ms] ease-linear
-            group-hover:-translate-y-[40%]
-          "
-        />
-        {project?.redirect_url && (
-          <button
-            onClick={openProject}
-            className="
-              absolute bottom-3 right-3
-              flex items-center gap-1.5
-              bg-(--highlight) text-(--on-highlight)
-              px-3 py-1.5 sm:px-4 sm:py-2
-              rounded-2xl
-              font-semibold text-xs sm:text-sm
-              shadow-md
-              hover:brightness-105
-              hover:scale-105
-              transition-all duration-300
-            "
-          >
-            View
-            <FiExternalLink className="text-sm sm:text-base" />
-          </button>
-        )}
+      <span className="paubha-rod" aria-hidden />
+      <div className="paubha-cloth">
+        <div className="paubha-picture">
+          {/* Tall screenshots: unpacked in the background, not in the middle of a scroll */}
+          <img src={img} alt={title} decoding="async" />
+        </div>
+        <div className="paubha-text">
+          <div className="min-w-0">
+            <h3 className="text-lg sm:text-xl font-bold leading-snug">{title}</h3>
+            <p className="text-sm text-(--accent)">{info || description}</p>
+          </div>
+          {url && (
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="paubha-view"
+              aria-label={`${t("projects_view")}: ${title}`}
+            >
+              {t("projects_view")}
+              <FiExternalLink aria-hidden />
+            </a>
+          )}
+        </div>
       </div>
-
-      {/* Content */}
-      <div className="p-4 sm:p-5">
-        <h3 className="text-lg sm:text-xl font-semibold">
-          {project?.title}
-        </h3>
-        <p className="mt-1 text-sm sm:text-base text-(--nav-text-muted)">
-          {project?.info || project?.description}
-        </p>
-      </div>
+      <span className="paubha-rod" aria-hidden />
     </div>
   );
 };

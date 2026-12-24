@@ -1,8 +1,10 @@
 import React from "react";
 import KartikFire from "./KartikFire";
+import KartikPlay, { PaperPillar } from "./KartikPlay";
 
 /* Narasimha as danced in Patan's Kartik Naach: gilt mukut, flaming mane, roaring
-   mask, brocade costume and raised claws, between two fire throwers.
+   mask, brocade costume and raised claws, between two fire throwers. The story
+   around him is in KartikPlay.jsx.
    Symmetrical parts are drawn once, on the right, and mirrored. The pupils
    follow the pointer through --mx / --my. */
 
@@ -266,13 +268,17 @@ const Narasimha = () => (
     </defs>
 
     <KartikFire.Glow />
-    <g className="nara-dance">
-      <Mirrored>
-        <Arm />
-      </Mirrored>
-      <Costume />
-      <Mask />
+    <g className="act nara-emerge">
+      <g className="nara-dance">
+        <Mirrored>
+          <Arm />
+        </Mirrored>
+        <Costume />
+        <Mask />
+      </g>
     </g>
+    <PaperPillar />
+    <KartikPlay />
     <KartikFire />
   </svg>
 );

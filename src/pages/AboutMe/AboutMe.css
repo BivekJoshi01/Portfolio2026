@@ -1,0 +1,117 @@
+/* About me: a portrait, thin brass lines and one strip of Dhaka weave. Keep it
+   plain: flowers, garlands or a lit ring around the photo of a person read as a
+   memorial. Brass colours come from theme.js. */
+
+.about-panel {
+  overflow: hidden;
+  border: 1px solid rgba(224, 168, 58, 0.32);
+  border-radius: 14px;
+  background: linear-gradient(#1c1521, #130d18);
+}
+
+.about-card { box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.8); }
+
+.about-photo {
+  display: block;
+  width: 176px;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  /* A gap of card colour, then one thin brass line */
+  box-shadow: 0 0 0 6px #1a131f, 0 0 0 7.5px var(--brass);
+}
+
+/* Desktop: the dashed path around the card, with the social links on it */
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  max-width: 560px;
+  height: 530px;
+  transform: translate(-50%, -50%);
+}
+.orbit > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.orbit ellipse {
+  fill: none;
+  stroke: var(--brass);
+  stroke-opacity: 0.5;
+  stroke-width: 1.5;
+  stroke-dasharray: 7 7;
+  vector-effect: non-scaling-stroke;
+}
+.orbit-stop { position: absolute; translate: -50% -50%; }
+.orbit .social {
+  width: 50px;
+  height: 50px;
+  font-size: 1.3rem;
+  animation: about-float 6s ease-in-out infinite;
+}
+@keyframes about-float { 50% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .orbit .social { animation: none; }
+}
+
+/* The weave of the topi, as thin as a hem */
+.dhaka {
+  display: block;
+  height: 10px;
+  background: #170c10 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' shape-rendering='crispEdges'%3E%3Cpath d='M20 0h8v4h8v4h8v8h-8v4h-8v4h-8v-4h-8v-4H4V8h8V4h8z' fill='%23c42a55'/%3E%3Cpath d='M20 4h8v4h4v8h-4v4h-8v-4h-4V8h4z' fill='%23ff9a2e'/%3E%3Cpath d='M20 8h8v8h-8z' fill='%23170c10'/%3E%3Cpath d='M22 10h4v4h-4z' fill='%23fff4dc'/%3E%3Cpath d='M0 0h8v4H4v4H0zM48 0h-8v4h4v4h4zM0 24h8v-4H4v-4H0zM48 24h-8v-4h4v-4h4z' fill='%23ffc764'/%3E%3C/svg%3E") center / 20px 10px;
+}
+
+.about-chip {
+  padding: 0.35rem 0.95rem;
+  border: 1px solid rgba(224, 168, 58, 0.32);
+  border-radius: 999px;
+  background: #1a131f;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.social {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(224, 168, 58, 0.4);
+  border-radius: 50%;
+  color: var(--brass-light);
+  background-color: #1a131f;
+  font-size: 1.05rem;
+  transition: color 0.2s, background-color 0.2s;
+}
+.social:hover {
+  color: #1a131f;
+  background-color: var(--brass);
+}
+
+.about-button {
+  flex: 1 1 auto;
+  padding: 0.85rem 1.9rem;
+  border: 1px solid var(--brass);
+  border-radius: 10px;
+  background: #1a131f;
+  font-weight: 600;
+  text-align: center;
+  transition: color 0.2s, background-color 0.2s;
+}
+.about-button:hover { background-color: #2b202f; }
+.about-button-main {
+  color: #1a131f;
+  background: var(--brass);
+}
+.about-button-main:hover { background-color: var(--brass-light); }
+@media (min-width: 640px) { .about-button { flex: none; } }
+
+:is(.social, .about-button):focus-visible {
+  outline: 2px solid var(--brass-light);
+  outline-offset: 3px;
+}

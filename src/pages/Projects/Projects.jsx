@@ -72,17 +72,17 @@ const Projects = () => {
             <div className="flex shrink-0 gap-2 sm:gap-3">
               <button
                 onClick={() => step(-1)}
-                className="bg-(--primary) text-white rounded-full p-3 font-bold sm:p-2"
+                className="project-arrow"
                 aria-label={t("projects_prev")}
               >
-                <ChevronLeft size={16} />
+                <ChevronLeft size={20} />
               </button>
               <button
                 onClick={() => step(1)}
-                className="bg-(--primary) text-white rounded-full p-3 font-bold sm:p-2"
+                className="project-arrow"
                 aria-label={t("projects_next")}
               >
-                <ChevronRight size={16} />
+                <ChevronRight size={20} />
               </button>
             </div>
           </div>
@@ -139,7 +139,7 @@ const Projects = () => {
                   exit={{ opacity: 0, y: -10, scale: 0.95 }}
                   transition={{ duration: 0.4, ease: "easeOut", delay: 0.15 }}
                 >
-                  <div className="h-[50px] sm:h-[60px] min-w-[100px] sm:min-w-[150px] w-[100px]">
+                  <div className="project-logo">
                     <img
                       src={hoveredProject.companyLogo}
                       alt={hoveredProject.title}
@@ -148,7 +148,7 @@ const Projects = () => {
                   </div>
                 </motion.div>
 
-                <div className="relative bg-(--highlight) border border-white/5 px-2 sm:px-4 py-0.5 sm:py-1 rounded-xl tracking-tight text-(--on-highlight) text-xs sm:text-sm">
+                <div className="project-note relative text-xs sm:text-sm">
                   <TypeWriter
                     text={[hoveredProject?.description]}
                     typingSpeed={75}

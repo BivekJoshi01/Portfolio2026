@@ -8,6 +8,7 @@ import {
   USERS_IMPACTED,
   YEARS_OF_EXPERIENCE,
 } from "../../data/profile";
+import "./Stats.css";
 
 const STATS = [
   { key: "stats_years_experience", value: YEARS_OF_EXPERIENCE, suffix: "+", icon: Briefcase },
@@ -66,28 +67,14 @@ const StatsSection = () => {
               initial={{ opacity: 0, y: 24 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: i * 0.08, ease: "easeOut" }}
-              className="group relative overflow-hidden rounded-2xl border p-4 sm:p-5 backdrop-blur-md transition-transform hover:-translate-y-1"
-              style={{
-                borderColor: "var(--card-border)",
-                background: "var(--panel)",
-              }}
+              className="stat"
             >
-              <div
-                className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full opacity-30 blur-2xl transition-opacity group-hover:opacity-60"
-                style={{ background: "var(--primary, #d9305f)" }}
-                aria-hidden
-              />
-              <div className="flex items-center gap-2 mb-2">
-                <Icon size={16} className="shrink-0" />
-                <span className="text-xs font-medium uppercase tracking-wide sm:text-sm">
-                  {label}
-                </span>
-              </div>
-              <div
-                className="text-3xl sm:text-4xl font-extrabold leading-none"
-                style={{ color: "var(--accent, #d9305f)" }}
-              >
+              <div className="stat-number">
                 <Counter to={s.value} suffix={s.suffix} run={inView} />
+              </div>
+              <div className="flex items-start gap-2 text-sm sm:text-base leading-snug">
+                <Icon size={16} className="mt-0.5 shrink-0 text-(--brass)" aria-hidden />
+                {label}
               </div>
             </motion.div>
           );

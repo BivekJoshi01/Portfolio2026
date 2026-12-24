@@ -19,6 +19,7 @@ const Visualizer = ({ analyserRef, isPlaying, accent = "#ffb52e" }) => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let bins = null;
     let frame = 0;
+    let onScreen = true;
 
     const listen = () => {
       const analyser = isPlaying ? analyserRef?.current : null;
@@ -77,8 +78,11 @@ const Visualizer = ({ analyserRef, isPlaying, accent = "#ffb52e" }) => {
     };
 
     const loop = (time) => {
-      listen();
-      paint(time);
+      // Music plays on every section, the strings show on one
+      if (onScreen) {
+        listen();
+        paint(time);
+      }
       frame = isPlaying || swing.some((v) => v > REST) ? requestAnimationFrame(loop) : 0;
     };
 
@@ -91,11 +95,16 @@ const Visualizer = ({ analyserRef, isPlaying, accent = "#ffb52e" }) => {
     };
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
+    const watcher = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+    });
+    watcher.observe(canvas);
     resize();
     frame = requestAnimationFrame(loop);
 
     return () => {
       observer.disconnect();
+      watcher.disconnect();
       cancelAnimationFrame(frame);
     };
   }, [analyserRef, isPlaying, accent]);

@@ -7,7 +7,7 @@ import NewarFigure, { CLOTH, SKIN } from "./NewarFigure";
 
 const sleeve = { stroke: CLOTH, strokeWidth: 9, fill: "none", strokeLinecap: "round", strokeLinejoin: "round" };
 
-const Dhime = () => (
+export const Dhime = () => (
   <>
     <path d="M-30 32H30V68H-30Z" fill="#7d2a26" />
     <path d="M-30 37H30M-30 63H30" stroke="#d99a2b" strokeWidth="3" />
@@ -28,7 +28,7 @@ const Dhime = () => (
   </>
 );
 
-const Bhusya = () => (
+export const Bhusya = () => (
   <>
     {[-1, 1].map((side) => (
       <g key={side} transform={`scale(${side} 1)`}>
@@ -43,7 +43,7 @@ const Bhusya = () => (
   </>
 );
 
-const Muhali = () => (
+export const Muhali = () => (
   <>
     <path d="M-2 -4L2 -4L7 34L-7 34Z" fill="#4a2218" />
     <path d="M-7 33H7L14 47Q0 53 -14 47Z" fill="#e0a02f" stroke="#7a4a12" strokeWidth="1.4" />
@@ -55,7 +55,7 @@ const Muhali = () => (
 );
 
 // Long copper horn, blown up over the crowd
-const Ponga = () => (
+export const Ponga = () => (
   <g className="band-horn">
     <path d="M1 -6Q18 -46 22 -92T42 -172L49 -170Q34 -130 29 -90T5 -4Z" fill="#c9762e" stroke="#7a3f12" strokeWidth="1.2" />
     <path d="M42 -171Q38 -186 34 -192Q50 -198 62 -186Q53 -180 49 -169Z" fill="#e0a02f" stroke="#7a4a12" strokeWidth="1.4" />

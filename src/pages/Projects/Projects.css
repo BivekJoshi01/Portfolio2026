@@ -1,0 +1,147 @@
+/* Projects on the home page: each one hangs like a paubha, a Newar scroll
+   painting, on brocade between two brass-tipped rods. --cloth is set per
+   category in ProjectCard.jsx. */
+.paubha {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--cream);
+}
+
+/* Turned wood with a brass knob at each end */
+.paubha-rod {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  height: 14px;
+  border-radius: 7px;
+  background:
+    linear-gradient(90deg, var(--brass-dark), var(--brass-light) 7px, var(--brass) 12px, var(--brass-dark) 16px, transparent 16px calc(100% - 16px), var(--brass-dark) calc(100% - 16px), var(--brass) calc(100% - 12px), var(--brass-light) calc(100% - 7px), var(--brass-dark)),
+    linear-gradient(#7a4526, #4a2414 55%, #241009);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45);
+}
+
+.paubha-cloth {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: -3px 10px;
+  padding: 15px 12px 14px;
+  border-inline: 2px solid var(--brass-dark);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' fill='none' stroke='%23ffdf94' stroke-opacity='.2'%3E%3Cpath d='M14 8Q17 11 14 14Q11 11 14 8ZM14 20Q17 17 14 14Q11 17 14 20ZM8 14Q11 17 14 14Q11 11 8 14ZM20 14Q17 17 14 14Q17 11 20 14Z'/%3E%3Cpath d='M0 3L3 0M25 0L28 3M28 25L25 28M3 28L0 25'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.3), transparent 12% 88%, rgba(0, 0, 0, 0.3)),
+    var(--cloth);
+  transition: box-shadow 0.35s;
+}
+
+/* The painting, edged in red and gold like the silk mount of a paubha */
+.paubha-picture {
+  position: relative;
+  height: 14rem;
+  overflow: hidden;
+  border: 2px solid var(--brass);
+  outline: 3px solid #a3262f;
+  box-shadow: 0 0 0 4px var(--brass-dark);
+  background: #fff;
+}
+@media (min-width: 640px) { .paubha-picture { height: 15.5rem; } }
+@media (min-width: 768px) { .paubha-picture { height: 17rem; } }
+
+.paubha-picture img {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  transition: transform 1.2s ease-out;
+}
+/* Tall screenshots walk down slowly, and come back quickly */
+.paubha:is(:hover, :focus-within) .paubha-picture img {
+  transform: translateY(-40%);
+  transition: transform 9s linear;
+}
+.paubha:is(:hover, :focus-within) .paubha-cloth {
+  box-shadow: 0 0 36px -4px rgba(255, 165, 55, 0.5);
+}
+
+/* Plain lacquer under the words, so the brocade never runs behind them */
+.paubha-text {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 14px;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--brass-dark);
+  background: linear-gradient(#2c1413, #190b0d);
+}
+
+.paubha-view,
+.project-arrow,
+.project-pill {
+  color: #2a1208;
+  background: linear-gradient(160deg, var(--brass-light), var(--brass) 50%, #b87a20);
+}
+
+.paubha-view {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: filter 0.2s;
+}
+
+.project-arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--brass-dark), 0 4px 12px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+:is(.paubha-view, .project-arrow):hover { filter: brightness(1.12); }
+
+.project-tabs {
+  padding: 4px;
+  border: 1px solid rgba(224, 168, 58, 0.35);
+  border-radius: 999px;
+  color: var(--cream);
+  background: rgba(25, 11, 13, 0.88);
+}
+.project-tabs [aria-selected="true"] { color: #2a1208; }
+.project-tabs [aria-selected="false"]:hover { color: var(--brass-light); }
+
+:is(.paubha-view, .project-arrow, .project-tabs button):focus-visible {
+  outline: 2px solid var(--brass-light);
+  outline-offset: 2px;
+}
+
+/* Logo and description of the project under the mouse */
+.project-logo {
+  width: 120px;
+  height: 58px;
+  margin-left: auto;
+  padding: 6px 10px;
+  border: 2px solid var(--brass);
+  border-radius: 8px;
+  background: #fff;
+}
+.project-note {
+  margin-top: 8px;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid var(--brass-dark);
+  border-radius: 999px;
+  color: var(--cream);
+  background: #2c1413;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paubha .paubha-picture img { transform: none !important; transition: none; }
+}

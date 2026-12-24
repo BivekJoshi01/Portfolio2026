@@ -2,10 +2,6 @@
    body, cream lacing between brass bands, brass fittings. --cloth and --accent
    come from the playing track, see tracks.js */
 .baja {
-  --brass: #e0a83a;
-  --brass-light: #ffdf94;
-  --brass-dark: #8a5a16;
-  --cream: #f8ecd6;
   --line: rgba(224, 168, 58, 0.28);
   color: var(--cream);
   border: 1px solid var(--brass-dark);
@@ -125,6 +121,37 @@
   .baja-side { border-left: 1px solid var(--line); padding-left: 1rem; }
 }
 
+/* Turns the music on and off from every section */
+.baja-toggle {
+  position: fixed;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 4px 14px 4px 4px;
+  border: 1px solid #8a5a16;
+  border-radius: 999px;
+  color: #f8ecd6;
+  background: linear-gradient(#2c1413, #190b0d);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.baja-toggle:hover { border-color: #ffdf94; }
+.baja-toggle:focus-visible { outline: 2px solid #ffdf94; outline-offset: 2px; }
+.baja-toggle > svg:last-child { color: #ffdf94; }
+.baja-toggle .baja-drum { width: 38px; box-shadow: none; }
+
+/* Phones: only the drum and the icon once the hint has done its job */
+@media (max-width: 639px) {
+  .baja-toggle { left: 1rem; bottom: 1rem; }
+  .baja-toggle:not([data-waiting]) .baja-toggle-label { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .baja :is(.baja-rim, .baja-skin, .baja-ripple, .baja-tile svg) { animation: none !important; }
+  :is(.baja, .baja-toggle) :is(.baja-rim, .baja-skin, .baja-ripple, .baja-tile svg) { animation: none !important; }
 }
