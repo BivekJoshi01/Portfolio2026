@@ -5,23 +5,24 @@ import SocialLink from "./SocialLink";
 import { socials } from "./MeInfo";
 import "./AboutMe.css";
 
-// Where each link sits on the path, in degrees clockwise from the right
-const STOPS = [205, -14, 164, 22, 104];
-const onPath = (degrees) => {
-  const angle = (degrees * Math.PI) / 180;
-  return {
-    left: `${(50 + 50 * Math.cos(angle)).toFixed(1)}%`,
-    top: `${(50 + 50 * Math.sin(angle)).toFixed(1)}%`,
-  };
-};
+// Where each link sits on the hand-drawn line, in % of its width and height
+const STOPS = [
+  [4.4, 35.7],
+  [94.8, 25.5],
+  [4.4, 71.4],
+  [96.1, 71.4],
+  [56.8, 99.5],
+];
 
 const Orbit = () => (
   <div className="orbit max-lg:hidden">
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
-      <ellipse cx="50" cy="50" rx="50" ry="50" />
-    </svg>
+    <div className="orbit-line" aria-hidden />
     {socials.map((item, i) => (
-      <div key={item.name} className="orbit-stop" style={onPath(STOPS[i])}>
+      <div
+        key={item.name}
+        className="orbit-stop"
+        style={{ left: `${STOPS[i][0]}%`, top: `${STOPS[i][1]}%` }}
+      >
         <SocialLink item={item} style={{ animationDelay: `${i * -1.2}s` }} />
       </div>
     ))}
