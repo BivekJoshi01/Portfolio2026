@@ -1,36 +1,43 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Check, Copy, Send } from "lucide-react";
+import { Check, Copy, Mail, Send } from "lucide-react";
 import { CONTACT_EMAIL } from "../../data/profile";
+import sendMessage from "./sendMessage";
 import useCopy from "./useCopy";
 import "./ContactMe.css";
 
 const MESSAGE_LIMIT = 1000;
 const TOPICS = ["project", "job", "hello"];
-const EMPTY_FORM = { name: "", email: "", topic: TOPICS[0], message: "" };
+// website: hidden from people, only bots fill it in
+const EMPTY_FORM = { name: "", email: "", topic: TOPICS[0], message: "", website: "" };
 
 // The contact form. compact: tighter, for the end of the home page
 const ContactCard = ({ compact = false }) => {
   const { t } = useTranslation();
   const [form, setForm] = useState(EMPTY_FORM);
-  const [opened, setOpened] = useState(false);
+  const [status, setStatus] = useState("idle"); // sending, sent, busy or failed
   const [copied, copy] = useCopy();
 
   const handle = (e) => {
     const { name, value } = e.target;
     setForm((f) => ({ ...f, [name]: value }));
-    setOpened(false);
+    if (status !== "sending") setStatus("idle");
   };
 
   const subject = `${t(`contact_topic_${form.topic}`)}: ${form.name.trim()}`;
   const body = `${form.message.trim()}\n\n${form.name.trim()} (${form.email.trim()})`;
 
-  const onSubmit = (e) => {
+  // When it cannot be sent from here, the visitor still has the text and can mail it
+  const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const notSent = status === "failed" || status === "busy";
+
+  const onSubmit = async (e) => {
     e.preventDefault();
-    // Opens the visitor's mail app with everything filled in. The page cannot
-    // tell whether one exists, so the text stays and can be copied instead.
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setOpened(true);
+    if (status === "sending") return;
+    setStatus("sending");
+    const result = await sendMessage(form);
+    if (result === "sent") setForm(EMPTY_FORM);
+    setStatus(result);
   };
 
   return (
@@ -66,6 +73,7 @@ const ContactCard = ({ compact = false }) => {
             className="contact-field"
             name="name"
             required
+            maxLength={100}
             autoComplete="name"
             value={form.name}
             onChange={handle}
@@ -97,28 +105,52 @@ const ContactCard = ({ compact = false }) => {
           placeholder={t(`contact_message_${form.topic}`)}
           value={form.message}
           onChange={handle}
+          readOnly={status === "sending"}
         />
       </label>
 
+      <input
+        className="hidden"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden
+        value={form.website}
+        onChange={handle}
+      />
+
       <div>
-        <button type="submit" className="contact-send">
+        <button type="submit" className="contact-send" disabled={status === "sending"}>
           <Send size={18} aria-hidden />
-          {t("contact_send")}
+          {t(status === "sending" ? "contact_sending" : "contact_send")}
         </button>
         <div role="status" className="mt-3 min-h-10 text-sm">
-          {opened ? (
+          {status === "sent" && (
+            <p className="flex items-center gap-2 font-semibold">
+              <Check size={18} className="shrink-0 text-(--accent)" aria-hidden />
+              {t("contact_sent")}
+            </p>
+          )}
+          {notSent && (
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-              <p className="flex-1 basis-56">{t("contact_opened")}</p>
-              <button
-                type="button"
-                className="contact-small-button"
-                onClick={() => copy(`${CONTACT_EMAIL}\n${subject}\n\n${body}`)}
-              >
-                {copied ? <Check size={15} aria-hidden /> : <Copy size={15} aria-hidden />}
-                {t(copied ? "contact_copied" : "contact_copy_message")}
-              </button>
+              <p className="flex-1 basis-56">{t(`contact_${status}`)}</p>
+              <div className="flex gap-2">
+                <a className="contact-small-button" href={mailto}>
+                  <Mail size={15} aria-hidden />
+                  {t("contact_open_mail")}
+                </a>
+                <button
+                  type="button"
+                  className="contact-small-button"
+                  onClick={() => copy(`${CONTACT_EMAIL}\n${subject}\n\n${body}`)}
+                >
+                  {copied ? <Check size={15} aria-hidden /> : <Copy size={15} aria-hidden />}
+                  {t(copied ? "contact_copied" : "contact_copy")}
+                </button>
+              </div>
             </div>
-          ) : (
+          )}
+          {(status === "idle" || status === "sending") && (
             <p className="opacity-90">{t("contact_send_hint")}</p>
           )}
         </div>

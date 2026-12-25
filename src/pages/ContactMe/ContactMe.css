@@ -122,6 +122,7 @@
   transition: background 0.2s;
 }
 
+.contact-send:disabled { cursor: progress; opacity: 0.7; }
 .contact-send:hover { background: color-mix(in srgb, var(--primary) 85%, #000); }
 
 /* ---------- Links and small buttons ---------- */
